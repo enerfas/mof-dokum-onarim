@@ -1,0 +1,413 @@
+"""Istekci yanıt ve model yedeği sınamaları; ağ isteği göndermez."""
+
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import urllib.error
+
+import dokum
+
+
+class SorTest(unittest.TestCase):
+    def setUp(self):
+        self.gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(self.gecici.cleanup)
+        self.klasor = Path(self.gecici.name)
+        self.yamalar = [
+            patch.object(dokum, "anahtar_oku", return_value="sahte"),
+            patch.object(dokum.urllib.request, "urlopen",
+                         side_effect=AssertionError("gerçek ağ isteği yasak")),
+            patch.object(dokum.kota, "izin", return_value=True),
+            patch.object(dokum.time, "sleep"),
+            patch.object(dokum, "KULLANIM_LOG", self.klasor / "kullanim.log"),
+            patch.object(dokum.kota, "YOL", self.klasor / "kota.json"),
+            patch.object(dokum.Istekci, "_calisma_kapali", set()),
+            patch.object(dokum.Istekci, "_calisma_kota_kapali", set()),
+            patch.object(dokum.Istekci, "_calisma_ardisik_503", {}),
+            patch.object(dokum.Istekci, "_calisma_son_ses", {}),
+            patch.object(dokum.Istekci, "_calisma_thinking_kapali", set()),
+            patch.object(dokum.Istekci, "_calisma_hakem_kota_doldu", False),
+        ]
+        for yama in self.yamalar:
+            yama.start()
+            self.addCleanup(yama.stop)
+        self.istekci = dokum.Istekci(1, self.klasor)
+
+    @staticmethod
+    def cevap(metin=None, finish="STOP", parts=True, ses=False, token=None):
+        icerik = {"parts": [{"audioTranscription": {"text": metin}}] if ses
+                  else [{"text": metin}]} if parts else {}
+        return io.BytesIO(json.dumps({"candidates": [{"finishReason": finish,
+                                                      "content": icerik}],
+                                    "usageMetadata": {"promptTokenCount": token} if token else {}}).encode())
+
+    @staticmethod
+    def kota_hatasi(*quota_ids, mesaj="quota PerDay limit: 0", retry_delay="2s"):
+        govde = {"error": {"message": mesaj, "details": [
+            {"violations": [{"quotaId": q, "quotaValue": "18",
+                             "quotaMetric": "requests"} for q in quota_ids]},
+            {"retryDelay": retry_delay}]}}
+        return urllib.error.HTTPError("sahte", 429, "kota", {},
+                                      io.BytesIO(json.dumps(govde).encode()))
+
+    def test_parts_yoksa_siradaki_model(self):
+        with patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=[self.cevap(finish="SAFETY", parts=False), self.cevap("tamam")]) as ac:
+            model, metin = self.istekci.sor(None, "B", ["m1", "m2"], "istem")
+        self.assertEqual((model, metin), ("m2", "tamam"))
+        self.assertEqual(ac.call_count, 2)
+        self.assertEqual(self.istekci.kullanim[0]["finishReason"], "SAFETY")
+
+    def test_kesik_json_siradaki_model(self):
+        with patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=[self.cevap('{"yarim":"'), self.cevap('{"tam": true}')]) as ac:
+            model, veri = self.istekci.sor(None, "hakem", ["m1", "m2"], "istem", json_cevap=True)
+        self.assertEqual((model, veri), ("m2", {"tam": True}))
+        self.assertEqual(ac.call_count, 2)
+        self.assertEqual(json.loads(ac.call_args_list[0].args[0].data)["generationConfig"]["maxOutputTokens"], 65536)
+
+    def test_iki_503_sonrasi_model_degiser(self):
+        cagri = []
+
+        def sahte(req, timeout):
+            model = req.full_url.split("/models/")[1].split(":")[0]
+            cagri.append(model)
+            if model == "m1":
+                raise urllib.error.HTTPError(req.full_url, 503, "yoğun", {}, io.BytesIO("yoğun".encode()))
+            return self.cevap("tamam")
+
+        with patch.object(dokum.urllib.request, "urlopen", side_effect=sahte), \
+             patch.object(dokum.time, "sleep") as bekle:
+            for _ in range(2):
+                self.assertEqual(self.istekci.sor(None, "B", ["m1", "m2"], "istem")[0], "m2")
+            self.assertIn("m1", self.istekci.kapali)
+            diger_bolum = dokum.Istekci(2, self.klasor)
+            self.assertEqual(diger_bolum.sor(None, "B", ["m1", "m2"], "istem")[0], "m2")
+            with self.assertRaises(RuntimeError):
+                self.istekci.sor(None, "B", ["m1"], "istem")
+        self.assertEqual(cagri, ["m1", "m1", "m2", "m1", "m1", "m2", "m2"])
+        self.assertEqual([x.args[0] for x in bekle.call_args_list], [20, 20])
+
+    def test_b_uc_kat_uzun_gecersiz(self):
+        self.assertTrue(dokum.cokuyor("kelime " * 300, 100))
+        self.assertFalse(dokum.cokuyor("kelime " * 100, 100))
+
+    def test_dakikalik_429_ayni_modelde_yeniden_dener(self):
+        hata = urllib.error.HTTPError("sahte", 429, "kota", {}, io.BytesIO(
+            b'{"error":{"message":"token limit: 10000", "details":[{"retryDelay":"2s"}]}}'))
+        cevap = io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP",
+            "content": {"parts": [{"audioTranscription": {"text": "tamam"}}]}}]}).encode())
+        with patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=[hata, cevap]) as ac, \
+             patch.object(dokum.time, "sleep") as bekle, \
+             patch.object(dokum.kota, "doldur") as doldur:
+            self.assertEqual(self.istekci.sor(None, "A-0", [dokum.TRANSKRIPT]),
+                             (dokum.TRANSKRIPT, "tamam"))
+        self.assertEqual(ac.call_count, 2)
+        bekle.assert_called_once_with(7.0)
+        doldur.assert_not_called()
+        self.assertNotIn(dokum.TRANSKRIPT, self.istekci.kapali)
+        self.assertEqual(self.istekci.kullanim[0]["beklemeler"][0]["neden"], "dakikalik_429")
+
+    def test_karisik_ihlaller_dakikalik_ve_kayit_tam(self):
+        hata = self.kota_hatasi("RequestsPerDay", "TokensPerMinute",
+                                mesaj="quota PerDay limit: 0 " + "x" * 5100)
+        with patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=[hata, self.cevap("tamam")]) as ac, \
+             patch.object(dokum.time, "sleep") as bekle, \
+             patch.object(dokum.kota, "doldur") as doldur:
+            self.assertEqual(self.istekci.sor(None, "A-0", [dokum.TRANSKRIPT], "istem"),
+                             (dokum.TRANSKRIPT, "tamam"))
+        self.assertEqual(ac.call_count, 2)
+        bekle.assert_called_once_with(7.0)
+        doldur.assert_not_called()
+        kayit = json.loads(self.istekci.kullanim_yolu.read_text(encoding="utf-8"))[0]
+        self.assertEqual([x["quotaId"] for x in kayit["ihlaller"]],
+                         ["RequestsPerDay", "TokensPerMinute"])
+        self.assertEqual(kayit["ihlaller"][1]["quotaValue"], "18")
+        self.assertEqual(kayit["ihlaller"][1]["quotaMetric"], "requests")
+        self.assertEqual(kayit["retryDelay"], "2s")
+        self.assertEqual(len(kayit["hata"]), len("HTTP 429: ") + 5000)
+
+    def test_gunluk_429_teyitle_kota_doldu(self):
+        self.assertTrue(dokum.gunluk_429('{"error":{"message":"quota PerDay limit: 0"}}'))
+        self.assertFalse(dokum.gunluk_429('{"error":{"message":"limit: 0"}}'))
+        with patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=[self.kota_hatasi("RequestsPerDay"),
+                                       self.kota_hatasi("RequestsPerDay")]) as ac, \
+             patch.object(dokum.time, "sleep") as bekle, \
+             patch.object(dokum.kota, "doldur") as doldur:
+            with self.assertRaises(dokum.KotaDoldu):
+                self.istekci.sor(None, "C-0", [dokum.TRANSKRIPT])
+        self.assertEqual(ac.call_count, 2)
+        bekle.assert_called_once_with(65)
+        doldur.assert_called_once_with(dokum.TRANSKRIPT)
+        self.assertIn(dokum.TRANSKRIPT, self.istekci.kapali)
+        self.assertEqual(len(self.istekci.kullanim), 2)
+        self.assertEqual(self.istekci.kullanim[0]["beklemeler"][0]["neden"],
+                         "gunluk_429_teyit")
+
+    def test_gunluk_429_teyitte_basari(self):
+        with patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=[self.kota_hatasi("RequestsPerDay"),
+                                       self.cevap("tamam")]) as ac, \
+             patch.object(dokum.time, "sleep") as bekle, \
+             patch.object(dokum.kota, "doldur") as doldur:
+            self.assertEqual(self.istekci.sor(None, "C-0", [dokum.TRANSKRIPT], "istem"),
+                             (dokum.TRANSKRIPT, "tamam"))
+        self.assertEqual(ac.call_count, 2)
+        bekle.assert_called_once_with(65)
+        doldur.assert_not_called()
+        self.assertNotIn(dokum.TRANSKRIPT, self.istekci.kapali)
+
+    def test_b_yetmis_dakika_bes_parca(self):
+        self.assertEqual(dokum.parca_plan(70 * 60, "B"),
+                         [(0, 840), (840, 840), (1680, 840), (2520, 840), (3360, 840)])
+
+    def test_b_kirk_dakika_uc_parca(self):
+        self.assertEqual(dokum.parca_plan(40 * 60, "B"),
+                         [(0, 800), (800, 800), (1600, 800)])
+
+    def test_eski_b_parcalari_onbellekten_kullanilir(self):
+        (self.klasor / "B_00.txt").write_text("eski ilk", encoding="utf-8")
+        (self.klasor / "B_01.txt").write_text("eski son", encoding="utf-8")
+        with patch.object(dokum, "parcala") as kes:
+            metin = dokum.metinleri_uret(self.istekci, self.klasor / "ses.m4a",
+                                         40 * 60, self.klasor, "B")
+        self.assertEqual(metin, "eski ilk eski son")
+        kes.assert_not_called()
+        self.assertFalse((self.klasor / "B_plan_900.json").exists())
+
+    def test_ses_zaman_asimi_ve_bilinmeyen_limit(self):
+        ses = self.klasor / "parca.mp3"
+        ses.write_bytes(b"sahte ses")
+        with patch.object(dokum.urllib.request, "urlopen", side_effect=lambda *a, **k: self.cevap("tamam")) as ac, \
+             patch.object(dokum.time, "monotonic", return_value=0), \
+             patch.object(dokum.time, "sleep") as bekle:
+            for _ in range(2):
+                self.istekci.sor(ses, "B-0", ["m1"], "istem", parca_suresi_sn=3000)
+        self.assertEqual([c.kwargs["timeout"] for c in ac.call_args_list], [580, 580])
+        bekle.assert_not_called()
+
+    def test_transcribe_token_hizina_gore_bekler(self):
+        ses = self.klasor / "parca.mp3"
+        ses.write_bytes(b"sahte ses")
+        saat = iter([0, 10, 10])
+        with patch.object(dokum.urllib.request, "urlopen", side_effect=[
+                self.cevap("ilk", ses=True, token=30000),
+                self.cevap("ikinci", ses=True)]) as ac, \
+             patch.object(dokum.time, "monotonic", side_effect=lambda: next(saat)), \
+             patch.object(dokum.time, "sleep") as bekle:
+            self.istekci.sor(ses, "A-0", [dokum.TRANSKRIPT], parca_suresi_sn=1200)
+            self.istekci.sor(ses, "A-1", [dokum.TRANSKRIPT], parca_suresi_sn=1200)
+        self.assertEqual(ac.call_count, 2)
+        bekle.assert_called_once_with(175)
+        self.assertEqual(self.istekci.kullanim[1]["beklemeler"][0]["neden"], "ses_token_araligi")
+
+    def test_a_max_tokens_iki_yariya_bolunur(self):
+        ses = self.klasor / "ses.m4a"
+        ses.write_bytes(b"ses")
+
+        def parcala(_, hedef, bas, uzunluk):
+            hedef.write_bytes(f"{bas}-{uzunluk}".encode())
+
+        with patch.object(dokum, "parcala", side_effect=parcala) as kes, \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=[
+                 self.cevap(finish="MAX_TOKENS", ses=True),
+                 self.cevap("ilk yarı", ses=True),
+                 self.cevap("ikinci yarı", ses=True)]) as ac:
+            metin = dokum.metinleri_uret(self.istekci, ses, 600, self.klasor, "A")
+        self.assertEqual(metin, "ilk yarı ikinci yarı")
+        self.assertEqual([c.args[2:] for c in kes.call_args_list],
+                         [(0, 600), (0, 300), (300, 300)])
+        self.assertEqual(ac.call_count, 3)
+        self.assertEqual((self.klasor / "A_00a.txt").read_text(encoding="utf-8").strip(), "ilk yarı")
+        self.assertEqual((self.klasor / "A_00b.txt").read_text(encoding="utf-8").strip(), "ikinci yarı")
+        self.assertEqual((self.klasor / "A_tam.txt").read_text(encoding="utf-8").strip(), metin)
+
+    def test_thinking_400_alansiz_tekrar(self):
+        hata = urllib.error.HTTPError("sahte", 400, "INVALID_ARGUMENT", {}, io.BytesIO(
+            b'{"error":{"status":"INVALID_ARGUMENT","message":"thinkingConfig unsupported"}}'))
+        model = "gemini-3.5-flash"
+        with patch.object(dokum.urllib.request, "urlopen", side_effect=[
+                hata, self.cevap("tamam"), self.cevap("sonra")]) as ac:
+            self.istekci.sor(None, "B-0", [model], "istem")
+            self.istekci.sor(None, "B-1", [model], "istem")
+        configler = [json.loads(c.args[0].data)["generationConfig"] for c in ac.call_args_list]
+        self.assertEqual(configler[0]["thinkingConfig"], {"thinkingLevel": "low"})
+        self.assertTrue(all("thinkingConfig" not in c for c in configler[1:]))
+        self.assertTrue(all(c["maxOutputTokens"] == 65536 for c in configler))
+
+    def test_gemini_2_thinking_budget_sifir(self):
+        with patch.object(dokum.urllib.request, "urlopen", return_value=self.cevap("tamam")) as ac:
+            self.istekci.sor(None, "B-0", ["gemini-2.5-flash"], "istem")
+        config = json.loads(ac.call_args.args[0].data)["generationConfig"]
+        self.assertEqual(config["thinkingConfig"], {"thinkingBudget": 0})
+
+    def test_429_token_siniri_kaydedilir(self):
+        govde = {"error": {"message": "rate limit", "details": [
+            {"violations": [{"quotaId": "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+                             "quotaValue": "12000", "quotaMetric": "tokens"}]},
+            {"retryDelay": "1s"}]}}
+        hata = urllib.error.HTTPError("sahte", 429, "kota", {},
+                                      io.BytesIO(json.dumps(govde).encode()))
+        model = "gemini-3-flash-preview"
+        with patch.object(dokum.urllib.request, "urlopen", side_effect=[hata, self.cevap("tamam")]):
+            self.istekci.sor(None, "B-0", [model], "istem")
+        self.assertEqual(dokum.kota.girdi_token_dk(model), 12000)
+        self.assertEqual(json.loads(dokum.kota.YOL.read_text(encoding="utf-8"))[
+            dokum.kota.TOKEN_LIMITLERI_ALANI][model], 12000)
+
+    def test_a_ikinci_bolunme_de_max_tokens_ise_hata(self):
+        ses = self.klasor / "ses.m4a"
+        ses.write_bytes(b"ses")
+        def parcala(_, hedef, bas, uzunluk):
+            hedef.write_bytes(b"parca")
+        with patch.object(dokum, "parcala", side_effect=parcala), \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=[
+                 self.cevap(finish="MAX_TOKENS", ses=True) for _ in range(3)]):
+            with self.assertRaisesRegex(RuntimeError, "iki kez bölündükten sonra MAX_TOKENS"):
+                dokum.metinleri_uret(self.istekci, ses, 600, self.klasor, "A")
+
+    def hakem_verisi(self, adet):
+        kelimeler = [f"kelime{i}" for i in range(adet + 2)]
+        uzlasi = " ".join(kelimeler)
+        (self.klasor / "A.txt").write_text(uzlasi, encoding="utf-8")
+        (self.klasor / "A_tam.txt").write_text(uzlasi, encoding="utf-8")
+        farklar = [{"sira": i, "a_sira": i, "once": "", "A": kelimeler[i],
+                    "B": f"baska{i}", "C": f"ucuncu{i}"} for i in range(adet)]
+        ses = self.klasor / "ses.m4a"
+        ses.write_bytes(b"sahte kaynak")
+        return ses, uzlasi, farklar
+
+    def test_hakem_uc_fark_tek_istek_alti_parca(self):
+        ses, uzlasi, farklar = self.hakem_verisi(3)
+        govdeler = []
+
+        def sahte(req, timeout):
+            govde = json.loads(req.data)
+            govdeler.append(govde)
+            self.assertLess(timeout, 300)
+            return self.cevap(json.dumps([
+                {"kimlik": str(i), "secim": 1, "duyulan": f"kelime{i}", "emin": .9}
+                for i in range(3)]))
+
+        def kes(_, hedef, bas, uzunluk):
+            self.assertGreater(uzunluk, 0)
+            self.assertLessEqual(uzunluk, 30)
+            hedef.write_bytes(f"{bas}:{uzunluk}".encode())
+
+        with patch.object(dokum, "parcala", side_effect=kes) as parcala, \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=sahte) as ac:
+            sonuc = dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
+        self.assertEqual(ac.call_count, 1)
+        self.assertEqual(parcala.call_count, 3)
+        self.assertEqual([c.args[2] for c in parcala.call_args_list], [0, 9, 33])
+        parcalar = govdeler[0]["contents"][0]["parts"]
+        self.assertEqual(len(parcalar), 6)
+        self.assertEqual([list(p) for p in parcalar],
+                         [["text"], ["inline_data"]] * 3)
+        self.assertTrue(all("KESİT" in p["text"] for p in parcalar[::2]))
+        self.assertTrue(all(p["inline_data"]["mime_type"] == "audio/mp3"
+                            for p in parcalar[1::2]))
+        self.assertEqual([sonuc[str(i)]["karar"] for i in range(3)],
+                         [f"kelime{i}" for i in range(3)])
+
+    def test_hakem_otuz_fark_iki_istek(self):
+        ses, uzlasi, farklar = self.hakem_verisi(30)
+        boyutlar = []
+
+        def sahte(req, timeout):
+            parcalar = json.loads(req.data)["contents"][0]["parts"]
+            boyutlar.append((sum("text" in p for p in parcalar),
+                             sum("inline_data" in p for p in parcalar)))
+            kimlikler = [p["text"].split("KESİT ", 1)[1].split(":", 1)[0]
+                         for p in parcalar if "text" in p]
+            return self.cevap(json.dumps([{"kimlik": k, "secim": 1, "emin": .9}
+                                          for k in kimlikler]))
+
+        with patch.object(dokum, "parcala", side_effect=lambda _, hedef, bas, uzunluk:
+                          hedef.write_bytes(b"kesit")), \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=sahte) as ac:
+            sonuc = dokum.hakemlik(self.istekci, ses, 1200, self.klasor, uzlasi, farklar)
+        self.assertEqual(ac.call_count, 2)
+        self.assertEqual(boyutlar, [(25, 25), (5, 5)])
+        self.assertEqual(len(sonuc), 30)
+
+    def test_hakem_basarisiz_bolum_devam_eder(self):
+        veri = self.klasor / "veri"
+        veri.mkdir()
+        kok = self.klasor / "kok"
+        kok.mkdir()
+        (kok / "envanter.json").write_text('{"1":{"video":"sahte"}}', encoding="utf-8")
+        fark = {"sira": 1, "a_sira": 1, "once": "alpha", "A": "beta",
+                "B": "delta", "C": "epsilon"}
+
+        def metin(_, ses, sure, klasor, harf, *args):
+            deger = {"A": "alpha beta gamma", "B": "alpha delta gamma",
+                     "C": "alpha epsilon gamma"}[harf]
+            (klasor / f"{harf}.txt").write_text(deger, encoding="utf-8")
+            return deger
+
+        with patch.object(dokum, "VERI", veri), patch.object(dokum, "KOK", kok), \
+             patch.object(dokum, "ses_ve_sure", return_value=(self.klasor / "ses.m4a", 100)), \
+             patch.object(dokum, "metinleri_uret", side_effect=metin), \
+             patch.object(dokum, "oyla", return_value=("alpha beta gamma", [fark],
+                          {"fark": 1, "A": 0, "B": 0, "altyazi": 0, "cozulmedi": 1})), \
+             patch.object(dokum, "parcala", side_effect=lambda _, hedef, bas, uzunluk:
+                          hedef.write_bytes(b"kesit")), \
+             patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=lambda *a, **k: self.cevap("geçersiz")) as ac, \
+             patch.object(dokum, "durum_yaz") as durum:
+            dokum.bolum_isle(1, sakla=True)
+        bolum = veri / "1"
+        self.assertEqual(ac.call_count, 4)
+        self.assertEqual(json.loads((bolum / "hakem.json").read_text(encoding="utf-8"))["_durum"],
+                         "yapilamadi")
+        self.assertIn("⟦?beta|delta⟧", (bolum / "uzlasi_son.txt").read_text(encoding="utf-8"))
+        durum.assert_called_once()
+        self.assertEqual(durum.call_args.args[1], "tamam")
+
+    def test_hakem_model_sayac_sirasi(self):
+        sayac = {"gemini-3.1-flash-lite": 4, "gemini-3-flash-preview": 2,
+                 "gemini-3.8-flash": 2, "gemini-3.5-flash": 9}
+        with patch.object(dokum.kota, "sayilar", return_value=sayac), \
+             patch.object(dokum.kota, "tavan", return_value=20):
+            self.assertEqual(dokum.hakem_model_sirasi(),
+                             ["gemini-3-flash-preview", "gemini-3.8-flash",
+                              "gemini-3.1-flash-lite", "gemini-3.5-flash"])
+
+    def test_hakem_a_parca_zamanlari(self):
+        (self.klasor / "A.txt").write_text("bir iki üç dört", encoding="utf-8")
+        (self.klasor / "A_00.txt").write_text("bir iki", encoding="utf-8")
+        (self.klasor / "A_01.txt").write_text("üç dört", encoding="utf-8")
+        zamanlar, esleme = dokum.hakem_zamanlari(self.klasor, 6000, "bir iki üç dört")
+        self.assertEqual(zamanlar, [0, 1500, 3000, 4500])
+        self.assertEqual(esleme[2], 2)
+
+    def test_hakem_kota_ayni_calismada_tekrar_sormaz(self):
+        ses, uzlasi, farklar = self.hakem_verisi(1)
+        with patch.object(dokum, "parcala", side_effect=lambda _, hedef, bas, uzunluk:
+                          hedef.write_bytes(b"kesit")), \
+             patch.object(self.istekci, "sor", side_effect=dokum.KotaDoldu("günlük sınır")) as sor:
+            ilk = dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
+            ikinci = dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
+        self.assertEqual(sor.call_count, 1)
+        self.assertEqual(ilk["_durum"], "yapilamadi")
+        self.assertEqual(ikinci["_durum"], "yapilamadi")
+        with patch.object(dokum.Istekci, "_calisma_hakem_kota_doldu", False), \
+             patch.object(dokum, "parcala", side_effect=lambda _, hedef, bas, uzunluk:
+                          hedef.write_bytes(b"kesit")), \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=lambda *a, **k:
+                          self.cevap('[{"kimlik":"0","secim":1,"emin":0.9}]')) as ac:
+            yeni = dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
+        self.assertEqual(ac.call_count, 1)
+        self.assertNotIn("_durum", yeni)
+        self.assertEqual(yeni["0"]["karar"], "kelime0")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

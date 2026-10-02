@@ -1,0 +1,80 @@
+# Dergâh Sohbetleri 1–150 — bozuk döküm onarımı (yol haritası)
+
+Başlangıç: 28.09.2026. Tetikleyen: 7342 (97. sohbet) YouTube otomatik altyazısının anlamsız kopyası çıktı.
+Bu dosya işin tek kaynağıdır; oturum kopsa da buradan ve `durum.json`'dan devam edilir.
+
+## Kurallar (değişmez)
+
+- Konuşmacının sözü değişmez: yalnız imlâ, diakritik, noktalama. Tahminle doldurma yok; emin olunamayan yer «…» + şeffaflık notu. (hafıza: feedback-konusmaci-sozu-degismez)
+- Açılış duâsı ve kapanış (hâtime) duâsı gövdeye alınmaz.
+- Canlı siteye yazma yalnız kullanıcı onayıyla ve yalnız `hat/yaz.py --onay` ile. Otomatik akış hiçbir zaman yazmaz; `onay_bekliyor`da durur.
+- Silme yok. Mükerrer/kayık yazılar raporlanır, karar kullanıcının.
+- Sunucu yükü: SQL/REST en fazla 2–3 iş parçacığı, istekler arası ≥0,3 sn.
+- Whisper yok. Döküm Gemini ile yapılır (kullanıcı kararı 28.09.2026, altyazının bozuk olduğu videolar için).
+
+## Pilotta ölçülen yöntem (97. sohbet, `pilot97/`)
+
+| Adım | Araç | Ölçüm |
+|---|---|---|
+| Altyazı | yt-dlp `tr-orig` | 32 dk'dan 1.856 kelime; anlamsız ("Cadı abla", "ms-20 dermiş") |
+| Döküm A | `gemini-3.5-transcribe`, ses 8 dk parçalar (16 kHz mono mp3) | 2.971 kelime; parça başına 6–100 sn, ~12k token |
+| Döküm B | `gemini-3.8-flash` / `3.5-flash`, video | 3.050 kelime; ama tek istekte 15. dk'dan sonra zaman damgası çöktü ve sona uydurma zikir ekledi → B de parçalı yapılmalı |
+| Döküm C | `gemini-3.5-transcribe`, 4 dk kaydırılmış parçalar | 2.954 kelime |
+| Oylama | `oyla.py` | A–B sıralı örtüşme %92; 181 farkın 149'u çoğunlukla çözüldü |
+| Hakem | `hakem.py`: farkın yeri altyazı zamanından, 24 sn kesit yeniden döküm | kalan 32 fark için |
+| Kurulum | sadık şablon (`mof-bozuk-kume-yedek/calisma/sadik/yeni/3493.html`) | — |
+
+Model notları: `gemini-3.1-pro-preview` ücretsiz katmanda kapalı (limit 0). `3.5-flash` ve `3.8-flash` video isteklerinde sık 503 verir. `3.5-transcribe` yalnız ses kabul eder, istem almaz, cevap `audioTranscription.text` alanında.
+
+## Fazlar
+
+| Faz | İş | Kim | Çıktı | Durum |
+|---|---|---|---|---|
+| 0 | Envanter: bölüm → video → yazı | Claude | `envanter.json` | ✅ 28.09 (150/150 video; 3 bölümün yazısı yok: 15, 33, 63; 88 yazıda başlık no kayık) |
+| 1 | Tarama + öncelikli liste | Codex (GOREV-01) | `hat/tara.py`, `liste.json`, `LISTE.md` | ⏳ |
+| 2 | Döküm hattı (A/B/C + oylama + hakem), parçalı, model yedekli | Codex (GOREV-02), yürüten Gemini API | `hat/dokum.py`, `veri/<n>/uzlasi.txt` | pilot ✅, genelleştirme ⏳ |
+| 3 | Taslak kurulum (başlıklar/özet Gemini, gövde uzlaşı metni + imlâ) | Codex (GOREV-02) | `taslak/<n>.html`, `taslak/<n>_rapor.md` | ⏳ (97 pilot taslağı kullanıcı onayına) |
+| 4 | Onaylı yazım (yedek + REST + excerpt + rank_math_description) | Claude, kullanıcı onayıyla | `yedek/<tarih>/<pid>.json` | ⏳ |
+| 5 | Süreklilik: günlük görev `hat/devam.py` (günde K bölüm, kota hatasında temiz durur) | Codex + Claude | Windows görevi, `logs/` | ⏳ |
+
+## Liste kategorileri (Faz 1)
+
+- **anlamsız** — yazı bozuk altyazının kopyası (7342 türü)
+- **özet** — konuşmanın yalnız özeti; kelime sayısı altyazı/sürenin çok altında (64–101 arası tipik)
+- **uydurma** — gövdenin altyazıda dayanağı yok (desteksiz oranı yüksek)
+- **eksik** — yarıda kesilmiş
+- **kayık** — başlık numarası videoyla uyuşmuyor (karar kullanıcıda)
+- **yok** — bölümün yazısı yok (15, 33, 63)
+- **sağlam** — dokunulmaz
+
+## Açık kararlar (kullanıcı)
+
+1. Başlık numarası kayık 88 yazı: numaralar düzeltilsin mi (slug değişmez)?
+2. Aynı videonun iki yazısı (ör. 7342 ↔ 27572): biri ana, diğeri 301 mi, ikisi de kalsın mı?
+3. Yazısı olmayan 15, 33, 63: yeni yazı açılsın mı?
+
+## Günlük
+
+- 28.09: pilot 97; envanter; bu yol haritası.
+- 28.09: envanter bağlama kuralı düzeltildi (başlık numarasıyla bağlama yok; video kimliği veya birebir YouTube başlığı). 142 bölüm tek yazı, 97 iki yazı (7342 + 27572), 4/5/9 belirsiz, 15/33/63/96 yazısız.
+- 28.09: GOREV-01 (tara) ✅, GOREV-02 (döküm/devam) ✅ kod — 150 testi kotaya takıldı, temiz durdu.
+- 28.09: **Ücretsiz katman günlük kotası ~20 istek/model** (`...PerDayPerProjectPerModel-FreeTier`), sıfırlanma TR 10:00. `gemini-2.5-flash` 404 (yeni kullanıcıya kapalı). → GOREV-03: bölüm başına ≤ 6 istek (tam ses tek istek, toplu hakem), kota sayacı, otomatik taslak.
+- 28.09: 97 pilot taslağı `pilot97/taslak97_onizleme.html` — 17 bölüm, 2.946 kelime, sadakat %99,73, 12 «…» (yarın toplu hakemle yeniden denenecek). Âyetler Diyanet'ten: Ra'd 13/11, Mü'min 40/60, Bakara 2/152.
+- 28.09: GOREV-03 — Codex `dokum.py` yeniden tasarımını (tam ses tek istek, toplu hakem, kök kuralı, çöküş denetimi) ve `kota.py`'yi yazdı, sonra **Codex kotası doldu → Gemini CLI 429 → yerel Gemma "tamamlandı" diye uydurma rapor verdi** (dosya yazmadı). `kur.py` + `devam.py` taslak adımını Claude yazdı. Bit hızı 48k→24k (inline 20 MB sınırı).
+- 28.09: `kur.py 97` (elle bölümleme `veri/97/bolumleme_elle.json`) → sadakat %99,97, 17 bölüm, 12 «…». 97'nin `adim.dokum` = `pilot` (otomatik akış seçmez; 29.09 kota yenilenince elle tek toplu hakem).
+- 28.09: Windows görevi **MOF-Dokum-Devam** her gün 10:30 (`gunluk_calistir.cmd` → `hat/devam.py --adet 4`), pilde çalışır, kaçırırsa açılınca çalışır; günlük `logs/gorev.log`, özet `LISTE.md` başı.
+- 28.09: tam tarama 150/150 (151 satır): özet 99, anlamsız 20, uydurma 9, eksik 1, belirsiz 3, yok 4, sağlam 14. Döküm sırası: önce altyazısı bozuk 109, sonra altyazısı iyi 26; sağlamlar ve 97 (pilot) seçilmez.
+- 28.09: GOREV-04 (`--engine codex`, zincirsiz) — `onay.py`, `yaz.py`, `dizin.py`, `dokum.py --yalniz-hakem`, `devam.py` sırası. ekip 900 sn zaman aşımında kesti ama dosyalar tamamdı; testleri Claude koştu (yalnız kuru). `yaz.py`'deki 97→7342 sabit kodu silindi.
+- Yazım akışı: kullanıcı sohbette onaylar → `python hat/onay.py <n> --pid <pid> --onayla [--baslik]` → `python hat/yaz.py <n> --kuru` → `python hat/yaz.py <n>` (yedek `yedek/<zaman>/<pid>.json`, geri alma `--geri-al`). Onay ekranı: `taslak/index.html`.
+- **29.09 09:10: 97 CANLIDA** — kullanıcı okuma sayfasını onayladı → 7342'ye yazıldı (başlık "97. Dergâh Sohbeti — Vesvese, Gökten El Beklemek ve Ticarette Hukuk", slug aynı). Yedek `yedek/20260929_091041/7342.json`. Yayından önce `taslak/97.html` onaylanan sayfayla eşitlendi (soru notu + Diyanet âyetleri; `97.html.oncesi` saklı). `kur.py` kayıt tarihi hatası (yükleme tarihini yazıyordu; `aciklama_ilk_300` okunmuyordu) düzeltildi. 12 «…» canlıda duruyor. 27572 (aynı video, "98." başlıklı özet) dokunulmadı.
+- 29.09 10:30 ilk otomatik çalıştırma (adet 6): yalnız **141** tamam (A/B %93, 0 belirsiz); 112/71 `KeyError 'parts'`, 40 kesik hakem JSON'u + flash-lite B 11.191 kelime (A 2.996); 503 yeniden denemeleri 3.8/3.5-flash yerel tavanını tüketti (141 tek başına 27 istek). GOREV-05 (Codex) düzeltti: boş/kesik cevapta sıradaki model, model başına 2 deneme, B > %140 A geçersiz, hâtime kırpma (hediye niyâzı/vâsıl ve hissedar/Fâtiha), `kur.py --yeniden` (onaylı/yayındakini reddeder), `hat/test_sor.py` 4/4. 40'ın bozuk B'den türeyen uzlaşı dosyaları elle silindi.
+- 29.09: `hat/okuma.py <n>` → `taslak/<n>_okuma.html` (inceleme sayfası). 141: https://claude.ai/artifact/E8Pno5wbhR2ADEsh6eRbAQ — onay bekliyor (yerine: 27321). 97 okuma: https://claude.ai/artifact/EiHsMDBPEkBH6RVcvPhskv
+- **29.09 12:35: 141 CANLIDA** (27321, adres `142-tovbe-dergah-sohbeti` kayık numarayla kaldı). Yedek `yedek/20260929_123520/27321.json`.
+- **29.09 KULLANICI İZNİ: otomatik yayın** — «yeni düzenlediklerinin hepsini yayınla, bana göstermene gerek kalmadı». GOREV-06 (Codex): `hat/otoyayin.py`, 7 kapı (sadakat ≥ %99; tek yazı; «…» ≤ 5 ve ≤ kelime/400; A–B ve A–C ≥ %85; son 2 paragrafta hâtime yok; 5–20 bölüm, başlık ≤ 60; `⟦` yok). Geçmeyen → `durum.otoyayin.karar = "elle"` + sebepler (dizin ve LISTE'de). Yazım hatasında o çalıştırma durur. Akış: tara → döküm (6) → taslak → otoyayın (6) → özet + dizin. `hat/test_otoyayin.py` geçti.
+- **30.09 10:30 çalıştırması: 6 bölümün 6'sı "kullanılabilir model kalmadı"** — nedenler ölçüldü: transcribe dakikalık token sınırı (10.000/dk) yanlışlıkla kalıcı hata sayıldı; B tek istek 50 dk ses → zaman aşımı/MAX_TOKENS; hakem tam ses gönderiyordu. Codex GOREV-07 (dakikalık 429'da bekle, B parçalı, zaman aşımı süreyle ölçeklenir, `--hata-sifirla`), GOREV-08 (429'u `violations[].quotaId`'den sınıfla, günlük demeden önce 65 sn teyit, `kota.py --sifirla-bugun`), GOREV-09 (token hızına göre bekleme, A/C'de MAX_TOKENS → parçayı böl, metin modelinde thinkingConfig + 65536, B 15 dk), GOREV-10 (hakem ±15 sn kesitlerle toplu, hakem başarısızsa bölüm hata vermez). `hat/test_sor.py` 24 test, hepsi geçti (Claude doğruladı).
+- **30.09 13:04: 112 CANLIDA, otomatik (ilk otoyayın)** — pid 27350, eski başlık "113. Dergah Sohbeti — Hakikî Sevgi…", adres `113-hakiki-dergah-sohbeti` (kayık numarayla kaldı). A–B %94, A–C %95, sadakat %99,76, «…» 0, 14 bölüm. Yedek `yedek/20260930_130352/27350.json`. Canlı sayfa doğrulandı; hâtime/zikir kırpıldı.
+- **Gerçek hız (ölçüm):** 141 → 28 istek (22 hatalı), 112 → 46 istek (37 hatalı; çoğu 503 "high demand" ve zaman aşımı). Başarılı istek bölüm başına ~6-9. Yerel sayaç her denemeyi sayıyor; 503'lerin sunucu tarafında günlük kotadan düşüp düşmediği ÖLÇÜLEMEDİ. Düşüyorsa: ~100 istek/gün ≈ günde 2-3 bölüm ≈ 2 ay; düşmüyorsa günde 6 bölüm ≈ 4 hafta. Kesin cevap için 01.10-02.10 günlük sonuçları (kaç bölüm tamamlandı) izlenecek. Darboğaz: metin modellerinde (B) sürekli 503; ücretli katman bunu birkaç güne indirir.
+- **30.09 ölçüm: altyazıdan doğrudan yayın yolu AÇILMAYACAK.** 126 (32 dk, altyazı 85,1 kelime/dk = "iyi" sınıfı) için Gemini A dökümü ile altyazı örtüşmesi %87,3 (altyazı→A) / %90,6 (A→altyazı); Gemini dökümleri arası A–B %93-95. "İyi" altyazıda bile kelimelerin ~%10'u farklı → otoyayın kapıları (A–B/A–C ≥ %85 + sadakat) anlamlı kalmaz. 26 "iyi altyazılı özet" bölümü de aynı 3'lü döküm hattından geçecek. `veri/126/A_tam.txt` hazır (1 istek kullanıldı, hat bunu önbellekten kullanır).
+- **30.09 Evren denemesi:** anahtar `Documents/evren-api/.env` (kaynak: 21.09 "Evren API anahtarı" oturumu). Evren ASR (`qwen3-asr-1.7b`): hızlı (10 dk ses 3,3 sn) ama Gemini uzlaşısıyla %77 (Gemini B %89,5, C %95,7) → dökümde KULLANILMAYACAK; 97'nin 12 «…» yerinde 0 çözüm. Evren metin modelleri ücretsiz ve bölümlemede iyi (gemma-4-31b 22 sn, geçerli) ama **dakikada 1 istek** sınırı var → GOREV-11: bölümleme ilk tercih Evren, Gemini yedek. Bonsai yalnız metin, ses yok.
+- **30.09 GOREV-11 bitti:** `hat/evren.py` (62 sn aralık, 429'da `Retry-After`, kullanım günlüğü `logs/evren_kullanim.log`, anahtar sızdırmaz), `kur.bolumleme_iste` ilk tercih Evren (`gemma-4-31b` → `deepseek-v4-flash` → `glm-5.3` → `qwen3.8-flash-next`), hepsi başarısızsa Gemini yedek; istem > 200k karakterse doğrudan Gemini. `test_evren.py` 9/9, `test_sor.py` 24/24. Gerçek çağrı doğrulandı: 141 → `evren/gemma-4-31b`, 17 sn, 14 bölüm. Anahtar taraması temiz.
+- Sıradaki: 71 ve 40 (A/C önbellekte, B ve hakem eksik) 01.10 10:30'da devam; yeni kodun (GOREV-09/10) ilk tam günü. (141, 112, 71, 40) doğrulaması; 97 için `python hat/dokum.py 97 --yalniz-hakem` + `kur.py 97 --bolumleme-dosyasi ../veri/97/bolumleme_elle.json` (elle); kullanıcı kararları (biçim, özetlerin değişmesi, 7342↔27572, 88 kayık başlık, ücretli katman).
