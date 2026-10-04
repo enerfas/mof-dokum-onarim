@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-02 10:49:59 | tarandı=[] | döküm_tamam=[71, 40, 34] | taslak=[71, 40, 34] | hata=[] | kota=32: A-00: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[71, 40, 34] elle=[] | evren_istek=3 | TOPLAM döküm 5/150, taslak 6, onay bekleyen 144
+Son çalıştırma: 2026-10-04 11:38:47 | tarandı=[] | döküm_tamam=[32, 28, 27] | taslak=[32, 28, 27] | hata=['30: B-03: kullanılabilir model kalmadı', '29: B-03: kullanılabilir model kalmadı', '24: B-04: kullanılabilir model kalmadı', 'otoyayın 32: yaz() başarısız döndü; yazım veya doğrulama hatası'] | kota=None | yayınlanan=[] elle=[32:yazım/doğrulama hatası: yaz() başarısız döndü; yazım veya doğrulama hatası] hata=32: yaz() başarısız döndü; yazım veya doğrulama hatası | evren_istek=3 | TOPLAM döküm 8/150, taslak 9, onay bekleyen 143
+
 
 
 
