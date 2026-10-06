@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-05 11:43:30 | tarandı=[] | döküm_tamam=[29, 23, 21] | taslak=[29, 23, 21] | hata=['30: B-03: kullanılabilir model kalmadı', '24: B-04: kullanılabilir model kalmadı', '18: A-01b: kullanılabilir model kalmadı'] | kota=None | yayınlanan=[29, 28, 21] elle=[32:önceki yazım/doğrulama hatası; elle inceleme gerekli, 27:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 23:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=3 | TOPLAM döküm 11/150, taslak 12, onay bekleyen 140
+Son çalıştırma: 2026-10-06 11:22:54 | tarandı=[] | döküm_tamam=[] | taslak=[] | hata=['30: B-03: kullanılabilir model kalmadı', '24: B-04: kullanılabilir model kalmadı', '18: A-01b: kullanılabilir model kalmadı', '17: B-02: kullanılabilir model kalmadı', '16: B-03: kullanılabilir model kalmadı', '14: B-02: kullanılabilir model kalmadı'] | kota=None | yayınlanan=[] elle=[32:önceki yazım/doğrulama hatası; elle inceleme gerekli, 27:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 23:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=0 | TOPLAM döküm 11/150, taslak 12, onay bekleyen 140
+
 
 
 
