@@ -78,3 +78,23 @@ Model notları: `gemini-3.1-pro-preview` ücretsiz katmanda kapalı (limit 0). `
 - **30.09 Evren denemesi:** anahtar `Documents/evren-api/.env` (kaynak: 21.09 "Evren API anahtarı" oturumu). Evren ASR (`qwen3-asr-1.7b`): hızlı (10 dk ses 3,3 sn) ama Gemini uzlaşısıyla %77 (Gemini B %89,5, C %95,7) → dökümde KULLANILMAYACAK; 97'nin 12 «…» yerinde 0 çözüm. Evren metin modelleri ücretsiz ve bölümlemede iyi (gemma-4-31b 22 sn, geçerli) ama **dakikada 1 istek** sınırı var → GOREV-11: bölümleme ilk tercih Evren, Gemini yedek. Bonsai yalnız metin, ses yok.
 - **30.09 GOREV-11 bitti:** `hat/evren.py` (62 sn aralık, 429'da `Retry-After`, kullanım günlüğü `logs/evren_kullanim.log`, anahtar sızdırmaz), `kur.bolumleme_iste` ilk tercih Evren (`gemma-4-31b` → `deepseek-v4-flash` → `glm-5.3` → `qwen3.8-flash-next`), hepsi başarısızsa Gemini yedek; istem > 200k karakterse doğrudan Gemini. `test_evren.py` 9/9, `test_sor.py` 24/24. Gerçek çağrı doğrulandı: 141 → `evren/gemma-4-31b`, 17 sn, 14 bölüm. Anahtar taraması temiz.
 - Sıradaki: 71 ve 40 (A/C önbellekte, B ve hakem eksik) 01.10 10:30'da devam; yeni kodun (GOREV-09/10) ilk tam günü. (141, 112, 71, 40) doğrulaması; 97 için `python hat/dokum.py 97 --yalniz-hakem` + `kur.py 97 --bolumleme-dosyasi ../veri/97/bolumleme_elle.json` (elle); kullanıcı kararları (biçim, özetlerin değişmesi, 7342↔27572, 88 kayık başlık, ücretli katman).
+
+- **07.10 (şef oturumu) — hat 06.10'da HİÇ ilerlemedi (0 döküm); neden kota DEĞİL, üç ayrı hata bulundu ve düzeltildi:**
+  1. **Çöküş denetimi zikirle biten kayıtlarda yanlış reddediyordu** (`dokum.py`). Denetim A sözcüklerini süreyle orantılı
+     bölüyordu; kayıt sonunda 10–15 dk zikir varsa zikirden önceki B parçası «çok» (14, 16, 17, 30), son parça «az» (24)
+     diye ÜÇ modelde de reddediliyor, günlük görev aynı bölümleri yeniden deneyip kotayı tüketiyordu («kullanılabilir model
+     kalmadı» satırlarının gerçek nedeni buydu; 24 ve 30 `hata_sayisi` 3'e ulaşıp kuyruktan düşmüştü). Yeni `b_olcutler()`:
+     alt ölçüt = min(düz pay, altyazı ZAMANINA göre pay), üst ölçüt = max(düz, ağır, o aralıktaki altyazı sözcükleri);
+     dökümde `[zikir]`/`[sessizlik]` işareti varsa alt sınır A'da kalan sözcüğe iner. Bugüne dek kabul edilmiş 40 parçanın
+     hepsi yeni sınırlardan da geçiyor (geriye dönük ölçüldü). Reddedilen döküm artık nedeni ile `veri/N/_red/` altına
+     yazılıyor, günlükte «döküm reddedildi — az/çok/tekrar» görünüyor.
+  2. **Döküm modeli boş cevap dönünce bölüm kilitleniyordu** (18: A-01b, `finishReason=STOP`, içerik yok, iki gün üst üste).
+     Artık `BosDokum` → parça ikiye bölünüp yeniden denenir (MAX_TOKENS ile aynı yol). Ayrıca önceki çalışmada bölünmüş
+     parçanın BÜTÜNÜ yeniden istenmiyor (18'de her gün 51 bin token boşa gidiyordu). **Zikir kuyruğu:** döküm modeli
+     konuşma olmayan parçaya da boş döner (17: C-02b); altyazı o aralıkta seyrekse (`konusma_seyrek()`: yoğunluk kayıt
+     ortalamasının %70'inden az) parça BOŞ kabul edilir, bölünmez. Konuşma varken boş dönerse (18) bölünerek denenir.
+  3. **32'nin «yazım/doğrulama hatası» YANLIŞ ALARMDI** (`yaz.py`). Yazı 04.10 11:38'de siteye doğru yazılmış (pid 29129,
+     SQL gövde = taslak); canlı sayfa denetimi ilk başlıktaki düz kesmeyi arıyordu, WordPress onu kıvrık yazıyor
+     («Allâh’a»). `tipografi_norm()` eklendi; 32 yalnız okuyarak yeniden doğrulandı ve `yazim=tamam` yapıldı.
+  Sınama: `hat/test_sor.py` (+8), `hat/test_yaz.py` (yeni) — 36 test geçiyor. Gerçek deneme: 17. sohbet (B-02 924, B-03 309 sözcük;
+  ilk denemede C-02b boş döküme takıldı → zikir kuyruğu kuralı eklendi). 14, 16, 17, 18, 24, 30 `--hata-sifirla` ile kuyruğa geri alındı.

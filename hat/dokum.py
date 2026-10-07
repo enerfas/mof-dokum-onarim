@@ -49,6 +49,10 @@ class MaxTokens(RuntimeError):
     pass
 
 
+class BosDokum(RuntimeError):
+    """Döküm modeli hata vermeden (finishReason=STOP) boş cevap döndürdü; parça bölünerek yeniden denenir."""
+
+
 def anahtar_oku():
     yol = Path("C:/Users/HQ/Documents/gemini-mcp/.env")
     for satir in yol.read_text(encoding="utf-8").splitlines():
@@ -168,12 +172,32 @@ def uzlasi_son_uret(klasor):
     return kararsiz
 
 
-def cokuyor(metin, a_kelime):
-    if not a_kelime or not a_kelime * .70 <= len(words(metin)) <= a_kelime * 1.40:
-        return True
+ISARETLI = re.compile(r"\[(zikir|sessizlik|ilahi|müzik|muzik|dua)[^\]]*\]", re.I)
+
+
+def cokus_nedeni(metin, a_kelime, a_alt=None, a_ust=None):
+    """B dökümü çökmüş mü (özet/eksik ya da uzayıp tekrara düşmüş)? Geçerliyse None, değilse nedeni.
+
+    a_kelime: aynı aralık için A'dan kestirilen sözcük sayısı. a_alt / a_ust verilirse alt ve üst sınır
+    onlardan hesaplanır (bkz. b_olcutler); verilmezse ikisi de a_kelime'dir."""
+    if not a_kelime:
+        return "beklenen sözcük sayısı yok"
+    n = len(words(metin))
+    alt = .70 * (a_kelime if a_alt is None else a_alt)
+    ust = 1.40 * (a_kelime if a_ust is None else a_ust)
+    if n < alt:
+        return f"az: {n} sözcük < {alt:.0f}"
+    if n > ust:
+        return f"çok: {n} sözcük > {ust:.0f}"
     cumleler = [norm(x) for x in re.split(r"(?<=[.!?])\s+", metin) if x.strip()]
-    return any(cumleler[i] and len(set(cumleler[i:i+5])) == 1
-               for i in range(max(0, len(cumleler)-4)))
+    if any(cumleler[i] and len(set(cumleler[i:i+5])) == 1
+           for i in range(max(0, len(cumleler)-4))):
+        return "aynı cümle art arda 5 kez"
+    return None
+
+
+def cokuyor(metin, a_kelime):
+    return cokus_nedeni(metin, a_kelime) is not None
 
 
 def ses_zaman_asimi(parca_suresi_sn):
@@ -358,6 +382,10 @@ class Istekci:
                         self._kaydet(model, adim, usage, str(e), finish_reason, beklemeler)
                         if finish_reason == "MAX_TOKENS" and adim.startswith(("A-", "C-")):
                             raise MaxTokens(f"{adim}: finishReason=MAX_TOKENS") from e
+                        if (finish_reason == "STOP" and adim.startswith(("A-", "C-"))
+                                and (isinstance(e, KeyError) or "boş döküm" in str(e))):
+                            # 18. sohbet (05–06.10.2026): 17 dakikalık konuşma parçasına iki gün üst üste boş cevap
+                            raise BosDokum(f"{adim}: model boş döküm döndürdü") from e
                         print(f"{self.n} {adim} {model}: geçersiz yanıt ({e}), sıradaki model", flush=True)
                         break
                     self._kaydet(model, adim, usage, finish_reason=finish_reason,
@@ -480,6 +508,67 @@ def a_kelime_aralik(klasor, sure, bas, uzunluk, toplam):
                for (a_bas, a_uz), yol in parcalar)
 
 
+def altyazi_zamanlari(klasor):
+    """Zamanlı YouTube altyazısı → [(saniye, sözcük sayısı)]. Altyazının SÖZÜ bozuk olabilir ama ZAMANI
+    güvenilirdir: konuşmanın kayıt içindeki dağılımını (sondaki zikir/sessizlik dahil) gösterir."""
+    yol = klasor / "altyazi_zamanli.txt"
+    if not yol.is_file():
+        return []
+    cikti = []
+    for satir in yol.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\[(\d+):(\d\d):(\d\d)\]\s*(.*)", satir)
+        if m:
+            cikti.append((int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]), len(m[4].split())))
+    return cikti
+
+
+def konusma_seyrek(zaman, sure, bas, uzunluk):
+    """Altyazı zamanlarına göre bu aralıkta konuşma seyrek mi (zikir/sessizlik)? Ölçüt: aralığın altyazı
+    yoğunluğu kaydın ortalamasının %70'inden az (ölçüm 07.10.2026: zikir dilimleri %10–67, konuşma %85+).
+    Altyazı yoksa ya da çok kısaysa karar verilmez (False)."""
+    toplam = sum(k for _, k in zaman)
+    if not sure or uzunluk <= 0 or toplam < 200:
+        return False
+    burada = sum(k for t, k in zaman if bas <= t < bas + uzunluk)
+    return burada / uzunluk < .70 * toplam / sure
+
+
+def b_olcutler(klasor, sure, toplam, plan):
+    """Her B parçası için (düz, alt ölçüt, üst ölçüt) — çöküş denetiminin sınırları bunlardan çıkar.
+
+    düz  = A sözcüklerinin süreyle orantılı payı (a_kelime_aralik; konuşma kayda eşit yayılmış sayılır).
+    ağır = A sözcüklerinin altyazı zamanlarına göre payı. Kayıt zikirle bitiyorsa düz pay yanıltır:
+           07.10.2026'da 14/16/17/30'un zikirden önceki parçası «çok», 24'ün son parçası «az» diye üç
+           modelde de reddediliyor, aynı bölümler her gün yeniden denenip kuyruğu tıkıyordu.
+    alt ölçüt = min(düz, ağır); üst ölçüt = max(düz, ağır, o aralıktaki altyazı sözcükleri).
+    Altyazı yoksa ya da çok seyrekse (A'nın %35'inden az sözcük) üçü de düz paydır."""
+    duz = [a_kelime_aralik(klasor, sure, bas, uz, toplam) for bas, uz in plan]
+    zaman = altyazi_zamanlari(klasor)
+    a_plan = parca_plan(sure, "A")
+    a_yol = [klasor / ("A_tam.txt" if len(a_plan) == 1 else f"A_{i:02d}.txt")
+             for i in range(len(a_plan))]
+    if (not toplam or sum(k for _, k in zaman) < .35 * toplam
+            or any(not yol.is_file() for yol in a_yol)):
+        return [(d, d, d) for d in duz]
+
+    def say(bas, bit):
+        return sum(k for t, k in zaman if bas <= t < bit)
+
+    a_soz = [len(words(yol.read_text(encoding="utf-8"))) for yol in a_yol]
+    sonuc = []
+    for (bas, uz), d in zip(plan, duz):
+        agir = 0.0
+        for (a_bas, a_uz), n in zip(a_plan, a_soz):
+            k_bas, k_bit = max(bas, a_bas), min(bas + uz, a_bas + a_uz)
+            if k_bit <= k_bas:
+                continue
+            butun = say(a_bas, a_bas + a_uz)
+            agir += (n * say(k_bas, k_bit) / butun if butun >= 50
+                     else n * (k_bit - k_bas) / a_uz)
+        sonuc.append((d, min(d, agir), max(d, agir, say(bas, bas + uz))))
+    return sonuc
+
+
 def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
     eski_b = klasor / "B_tam.txt"
     if harf == "B" and eski_b.is_file() and eski_b.stat().st_size:
@@ -495,30 +584,63 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
         elif not plan_yolu.exists():
             yaz_json(plan_yolu, {"parca_siniri_sn": 900})
 
+    olcut = ({f"B_{i:02d}": (i, *o) for i, o in enumerate(b_olcutler(klasor, sure, a_kelime, plan))}
+             if harf == "B" else {})
+
+    def b_denetimi(ad):
+        """Bu B parçasının çöküş denetimi; reddedilen dökümü nedeni ile `_red/` altına bırakır."""
+        i, duz, alt, ust = olcut[ad]
+        onceki = sum(len(words(p.read_text(encoding="utf-8")))
+                     for p in (klasor / f"B_{j:02d}.txt" for j in range(i)) if p.is_file())
+        # A'da henüz karşılığı çıkmamış sözcük (%10 pay: A ile B'nin sözcük sayımı birebir tutmaz). Döküm
+        # «[zikir]» / «[sessizlik]» diyorsa az sözcük bununla açıklanır; eksik kalırsa A-B-C uzlaşısı yakalar.
+        kalan = max(0.0, .90 * a_kelime - onceki - sum(o[2] for o in list(olcut.values())[i+1:]))
+
+        def denetle(metin):
+            neden = cokus_nedeni(metin, duz, min(alt, kalan) if ISARETLI.search(metin) else alt, ust)
+            if neden:
+                red = klasor / "_red"
+                red.mkdir(exist_ok=True)
+                yaz_metin(red / f"{ad}_{len(list(red.glob(ad + '_*.txt'))):02d}.txt",
+                          f"# {neden}\n{metin.strip()}\n")
+                print(f"{istemci.n} {ad.replace('_', '-')}: döküm reddedildi — {neden}", flush=True)
+            return neden is None
+        return denetle
+
     def parcayi_uret(bas, uzunluk, ad, hedef, derinlik=0):
         if hedef.is_file() and hedef.stat().st_size:
             return hedef.read_text(encoding="utf-8").strip()
         gecici = klasor / f"_{ad}.mp3"
         try:
-            parcala(ses, gecici, bas, uzunluk)
             try:
+                if (harf in "AC" and derinlik < 2
+                        and any((klasor / f"{ad}{ek}.txt").is_file() for ek in "ab")):
+                    # Önceki çalışmada bölünmüş: bütünü yeniden isteme (yine MAX_TOKENS olur, kota boşa gider)
+                    raise MaxTokens(f"{ad}: önceki çalışmada bölünmüştü")
+                parcala(ses, gecici, bas, uzunluk)
                 model, metin = istemci.sor(
                     gecici, ad.replace("_", "-"),
                     [TRANSKRIPT] if harf in "AC" else METIN_MODELLERI,
                     None if harf in "AC" else ISTEM,
-                    dogrula=(lambda t, beklenen=a_kelime_aralik(
-                        klasor, sure, bas, uzunluk, a_kelime):
-                        not cokuyor(t, beklenen)) if harf == "B" else None,
+                    dogrula=b_denetimi(ad) if harf == "B" else None,
                     parca_suresi_sn=uzunluk)
-            except MaxTokens as e:
-                if harf not in "AC" or derinlik >= 2:
-                    raise RuntimeError(f"{ad}: iki kez bölündükten sonra MAX_TOKENS") from e
-                yari = uzunluk / 2
-                metinler = [parcayi_uret(bas + j * yari, yari, f"{ad}{ek}",
-                                         klasor / f"{ad}{ek}.txt", derinlik + 1)
-                            for j, ek in enumerate("ab")]
-                metin = " ".join(metinler)
-                model = TRANSKRIPT
+            except (MaxTokens, BosDokum) as e:
+                if isinstance(e, BosDokum) and konusma_seyrek(altyazi_zamanlari(klasor), sure, bas, uzunluk):
+                    # Kayıt sonundaki zikir/sessizlik: döküm modeli boş döner (17: C-02b). Altyazı da o aralıkta
+                    # seyrekse parça boş kabul edilir; konuşma varken boş dönerse aşağıda bölünerek yeniden denenir.
+                    print(f"{istemci.n} {ad.replace('_', '-')}: boş döküm, altyazıya göre konuşma yok — boş kabul edildi",
+                          flush=True)
+                    metin, model = "", TRANSKRIPT
+                elif harf not in "AC" or derinlik >= 2:
+                    raise RuntimeError(f"{ad}: iki kez bölündükten sonra "
+                                       f"{'MAX_TOKENS' if isinstance(e, MaxTokens) else 'boş döküm'}") from e
+                else:
+                    yari = uzunluk / 2
+                    metinler = [parcayi_uret(bas + j * yari, yari, f"{ad}{ek}",
+                                             klasor / f"{ad}{ek}.txt", derinlik + 1)
+                                for j, ek in enumerate("ab")]
+                    metin = " ".join(metinler)
+                    model = TRANSKRIPT
             yaz_metin(hedef, metin.strip() + "\n")
             if harf == "B":
                 yaz_metin(klasor / "B_model.txt", model + "\n")

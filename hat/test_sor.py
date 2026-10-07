@@ -95,6 +95,56 @@ class SorTest(unittest.TestCase):
         self.assertTrue(dokum.cokuyor("kelime " * 300, 100))
         self.assertFalse(dokum.cokuyor("kelime " * 100, 100))
 
+    def test_cokus_nedeni_sinirlar(self):
+        self.assertIsNone(dokum.cokus_nedeni("kelime " * 100, 100))
+        self.assertIn("az", dokum.cokus_nedeni("kelime " * 60, 100))
+        self.assertIn("çok", dokum.cokus_nedeni("kelime " * 150, 100))
+        self.assertIsNone(dokum.cokus_nedeni("kelime " * 150, 100, a_ust=120))
+        self.assertIsNone(dokum.cokus_nedeni("kelime " * 60, 100, a_alt=80))
+        self.assertIn("5 kez", dokum.cokus_nedeni("Amin. " * 5 + "kelime " * 95, 100))
+        self.assertIsNotNone(dokum.cokus_nedeni("kelime " * 100, 0))
+
+    def test_b_olcutler_zikirle_biten_kayit(self):
+        # 40 dk kayıt, A tek parça 2000 sözcük; altyazıya göre konuşma ilk 30 dakikada, son 10 dk zikir
+        (self.klasor / "A_tam.txt").write_text("kelime " * 2000, encoding="utf-8")
+        (self.klasor / "altyazi_zamanli.txt").write_text("\n".join(
+            f"[00:{d:02d}:00] " + "soz " * (60 if d < 30 else 5) for d in range(40)), encoding="utf-8")
+        olcut = dokum.b_olcutler(self.klasor, 40 * 60, 2000, dokum.parca_plan(40 * 60, "B"))
+        for duz, _, _ in olcut:
+            self.assertAlmostEqual(duz, 2000 / 3)
+        # ilk parça: konuşma burada yoğun → üst ölçüt büyür, alt ölçüt düz payda kalır
+        self.assertGreater(olcut[0][2], 800)
+        self.assertAlmostEqual(olcut[0][1], 2000 / 3)
+        # son parça: konuşmanın azı burada → alt ölçüt küçülür, üst ölçüt düz payın altına inmez
+        self.assertLess(olcut[2][1], 400)
+        self.assertAlmostEqual(olcut[2][2], 2000 / 3)
+
+    def test_b_olcutler_altyazi_yoksa_duz(self):
+        (self.klasor / "A_tam.txt").write_text("kelime " * 900, encoding="utf-8")
+        plan = dokum.parca_plan(40 * 60, "B")
+        self.assertEqual(dokum.b_olcutler(self.klasor, 40 * 60, 900, plan), [(300.0, 300.0, 300.0)] * 3)
+
+    def test_b_son_parca_zikir_isaretiyle_kabul(self):
+        (self.klasor / "A_tam.txt").write_text("kelime " * 1000, encoding="utf-8")
+        (self.klasor / "B_00.txt").write_text("kelime " * 480, encoding="utf-8")
+        (self.klasor / "B_01.txt").write_text("kelime " * 500, encoding="utf-8")
+        (self.klasor / "B_plan_900.json").write_text("{}", encoding="utf-8")
+        adaylar = ["kelime " * 50, "Amin. [zikir]"]
+
+        def sahte_sor(ses, adim, modeller, istem=None, json_cevap=False, dogrula=None, **_):
+            for model, metin in zip(modeller, adaylar):
+                if dogrula(metin):
+                    return model, metin
+            raise RuntimeError("kullanılabilir model kalmadı")
+
+        with patch.object(dokum, "parcala"), patch.object(self.istekci, "sor", side_effect=sahte_sor):
+            metin = dokum.metinleri_uret(self.istekci, self.klasor / "ses.m4a",
+                                         40 * 60, self.klasor, "B", 1000)
+        self.assertTrue(metin.endswith("Amin. [zikir]"))
+        red = sorted((self.klasor / "_red").glob("B_02_*.txt"))
+        self.assertEqual(len(red), 1)
+        self.assertTrue(red[0].read_text(encoding="utf-8").startswith("# az:"))
+
     def test_dakikalik_429_ayni_modelde_yeniden_dener(self):
         hata = urllib.error.HTTPError("sahte", 429, "kota", {}, io.BytesIO(
             b'{"error":{"message":"token limit: 10000", "details":[{"retryDelay":"2s"}]}}'))
@@ -260,6 +310,65 @@ class SorTest(unittest.TestCase):
         self.assertEqual(dokum.kota.girdi_token_dk(model), 12000)
         self.assertEqual(json.loads(dokum.kota.YOL.read_text(encoding="utf-8"))[
             dokum.kota.TOKEN_LIMITLERI_ALANI][model], 12000)
+
+    def test_a_bos_dokum_iki_yariya_bolunur(self):
+        ses = self.klasor / "ses.m4a"
+        ses.write_bytes(b"ses")
+
+        def parcala(_, hedef, bas, uzunluk):
+            hedef.write_bytes(f"{bas}-{uzunluk}".encode())
+
+        with patch.object(dokum, "parcala", side_effect=parcala) as kes, \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=[
+                 self.cevap(parts=False),                       # STOP ama içerik yok
+                 self.cevap("ilk yarı", ses=True),
+                 self.cevap("ikinci yarı", ses=True)]) as ac:
+            metin = dokum.metinleri_uret(self.istekci, ses, 600, self.klasor, "A")
+        self.assertEqual(metin, "ilk yarı ikinci yarı")
+        self.assertEqual([c.args[2:] for c in kes.call_args_list],
+                         [(0, 600), (0, 300), (300, 300)])
+        self.assertEqual(ac.call_count, 3)
+
+    def test_c_zikir_kuyrugunda_bos_dokum_kabul_edilir(self):
+        # 20 dk kayıt: altyazıya göre ilk 15 dk konuşma, son 5 dk zikir; C'nin son parçası (765–1200 sn) boş döner
+        ses = self.klasor / "ses.m4a"
+        ses.write_bytes(b"ses")
+        (self.klasor / "altyazi_zamanli.txt").write_text("\n".join(
+            f"[00:{d:02d}:00] " + "soz " * (60 if d < 13 else 5) for d in range(20)), encoding="utf-8")
+
+        def parcala(_, hedef, bas, uzunluk):
+            hedef.write_bytes(b"parca")
+
+        with patch.object(dokum, "parcala", side_effect=parcala), \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=[
+                 self.cevap("baş taraf", ses=True),
+                 self.cevap(parts=False)]) as ac:
+            metin = dokum.metinleri_uret(self.istekci, ses, 20 * 60, self.klasor, "C")
+        self.assertEqual(metin.strip(), "baş taraf")
+        self.assertEqual(ac.call_count, 2)                      # boş parça bölünüp yeniden istenmedi
+        self.assertEqual((self.klasor / "C_01.txt").read_text(encoding="utf-8").strip(), "")
+
+    def test_konusma_seyrek_olcutu(self):
+        zaman = [(d * 60, 60 if d < 30 else 20) for d in range(40)]
+        self.assertTrue(dokum.konusma_seyrek(zaman, 2400, 1800, 600))      # zikir kuyruğu
+        self.assertFalse(dokum.konusma_seyrek(zaman, 2400, 600, 600))      # konuşma
+        self.assertFalse(dokum.konusma_seyrek([], 2400, 1800, 600))        # altyazı yok → karar verilmez
+
+    def test_a_onceden_bolunmus_parca_butun_istenmez(self):
+        ses = self.klasor / "ses.m4a"
+        ses.write_bytes(b"ses")
+        (self.klasor / "A_00a.txt").write_text("ilk yarı\n", encoding="utf-8")
+
+        def parcala(_, hedef, bas, uzunluk):
+            hedef.write_bytes(f"{bas}-{uzunluk}".encode())
+
+        with patch.object(dokum, "parcala", side_effect=parcala) as kes, \
+             patch.object(dokum.urllib.request, "urlopen", side_effect=[
+                 self.cevap("ikinci yarı", ses=True)]) as ac:
+            metin = dokum.metinleri_uret(self.istekci, ses, 600, self.klasor, "A")
+        self.assertEqual(metin, "ilk yarı ikinci yarı")
+        self.assertEqual([c.args[2:] for c in kes.call_args_list], [(300, 300)])
+        self.assertEqual(ac.call_count, 1)
 
     def test_a_ikinci_bolunme_de_max_tokens_ise_hata(self):
         ses = self.klasor / "ses.m4a"

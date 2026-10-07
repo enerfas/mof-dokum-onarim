@@ -127,6 +127,16 @@ def bosluk_norm(metin):
     return re.sub(r"\s+", " ", metin).strip()
 
 
+def tipografi_norm(metin):
+    """WordPress canlı sayfada düz kesmeyi/tırnağı kıvrık yapar (wptexturize): Allâh'a → Allâh’a.
+    Canlı sayfa karşılaştırmasından önce iki taraf da düz biçime çekilir. (04.10.2026: 32. sohbet doğru
+    yazıldığı hâlde ilk başlığındaki kesme yüzünden «Canlı adreste ilk h3 bulunamadı» diye hata sayıldı.)"""
+    for kivrik, duz in (("’", "'"), ("‘", "'"), ("′", "'"), ("“", '"'), ("”", '"'), ("″", '"'),
+                        ("–", "-"), ("—", "-"), ("…", "...")):
+        metin = metin.replace(kivrik, duz)
+    return bosluk_norm(metin)
+
+
 def dogrula(pid, govde, slug, aralik):
     satirlar = sql_sor(f"SELECT post_content FROM wp_posts WHERE ID={pid}", aralik)
     if len(satirlar) != 1 or bosluk_norm(satirlar[0]["post_content"]) != bosluk_norm(govde):
@@ -142,7 +152,7 @@ def dogrula(pid, govde, slug, aralik):
             raise RuntimeError(f"Canlı adres HTTP {cevap.status}")
         sayfa = cevap.read().decode("utf-8", errors="replace")
     canli_metin = html.unescape(re.sub(r"<[^>]+>", " ", sayfa))
-    if bosluk_norm(ilk_h3) not in bosluk_norm(canli_metin):
+    if tipografi_norm(ilk_h3) not in tipografi_norm(canli_metin):
         raise RuntimeError(f"Canlı adreste ilk h3 bulunamadı: {ilk_h3}")
     return adres
 

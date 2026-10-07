@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-06 11:22:54 | tarandı=[] | döküm_tamam=[] | taslak=[] | hata=['30: B-03: kullanılabilir model kalmadı', '24: B-04: kullanılabilir model kalmadı', '18: A-01b: kullanılabilir model kalmadı', '17: B-02: kullanılabilir model kalmadı', '16: B-03: kullanılabilir model kalmadı', '14: B-02: kullanılabilir model kalmadı'] | kota=None | yayınlanan=[] elle=[32:önceki yazım/doğrulama hatası; elle inceleme gerekli, 27:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 23:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=0 | TOPLAM döküm 11/150, taslak 12, onay bekleyen 140
+Son çalıştırma: 2026-10-07 18:17:25 | tarandı=[] | döküm_tamam=[16] | taslak=[17, 16] | hata=['30: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı', '24: B-04: kullanılabilir model kalmadı', '18: A-01b: kullanılabilir model kalmadı', '14: B-03: kullanılabilir model kalmadı', "13: Command '['yt-dlp', '--js-runtimes', 'node', '-f', 'bestaudio[ext=m4a]/bestaudio', '-o', 'C:\\\\Users\\\\HQ\\\\Documents\\\\mof-dokum-onarim\\\\veri\\\\13\\\\ses.m4a', 'https://youtu.be/2HH8vp6ehQo']' returned non-zero exit status 1."] | kota=None | yayınlanan=[17] elle=[27:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 23:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 16:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=2 | TOPLAM döküm 13/150, taslak 14, onay bekleyen 139
+
 
 
 
