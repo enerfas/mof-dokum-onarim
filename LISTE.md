@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-07 18:17:25 | tarandı=[] | döküm_tamam=[16] | taslak=[17, 16] | hata=['30: [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı', '24: B-04: kullanılabilir model kalmadı', '18: A-01b: kullanılabilir model kalmadı', '14: B-03: kullanılabilir model kalmadı', "13: Command '['yt-dlp', '--js-runtimes', 'node', '-f', 'bestaudio[ext=m4a]/bestaudio', '-o', 'C:\\\\Users\\\\HQ\\\\Documents\\\\mof-dokum-onarim\\\\veri\\\\13\\\\ses.m4a', 'https://youtu.be/2HH8vp6ehQo']' returned non-zero exit status 1."] | kota=None | yayınlanan=[17] elle=[27:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 23:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 16:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=2 | TOPLAM döküm 13/150, taslak 14, onay bekleyen 139
+Son çalıştırma: 2026-10-08 12:00:11 | tarandı=[] | döküm_tamam=[30, 18, 13, 12] | taslak=[30, 18, 13, 12] | hata=['24: B-04: kullanılabilir model kalmadı', '14: B-03: kullanılabilir model kalmadı'] | kota=None | yayınlanan=[13] elle=[30:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 18:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 12:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=4 | TOPLAM döküm 17/150, taslak 18, onay bekleyen 135
+
 
 
 

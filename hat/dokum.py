@@ -53,6 +53,11 @@ class BosDokum(RuntimeError):
     """Döküm modeli hata vermeden (finishReason=STOP) boş cevap döndürdü; parça bölünerek yeniden denenir."""
 
 
+class OkumaEngeli(RuntimeError):
+    """Hiçbir model cevap veremedi ve en az biri finishReason=RECITATION döndü (bilinen bir metnin —
+    kayıt sonundaki tilavet/zikir — okunuşu). 14. sohbet B-03, 07.10.2026."""
+
+
 def anahtar_oku():
     yol = Path("C:/Users/HQ/Documents/gemini-mcp/.env")
     for satir in yol.read_text(encoding="utf-8").splitlines():
@@ -305,6 +310,7 @@ class Istekci:
                 body["generationConfig"]["responseMimeType"] = "application/json"
         kota_engeli = False
         istek_atildi = False
+        okuma_engeli = False
         for model in modeller:
             if model in self.kapali:
                 kota_engeli |= model in self.kota_kapali
@@ -379,6 +385,7 @@ class Istekci:
                     except (KeyError, IndexError, TypeError, AttributeError,
                             ValueError, json.JSONDecodeError) as e:
                         finish_reason = aday.get("finishReason") if isinstance(aday, dict) else None
+                        okuma_engeli = okuma_engeli or finish_reason == "RECITATION"
                         self._kaydet(model, adim, usage, str(e), finish_reason, beklemeler)
                         if finish_reason == "MAX_TOKENS" and adim.startswith(("A-", "C-")):
                             raise MaxTokens(f"{adim}: finishReason=MAX_TOKENS") from e
@@ -451,6 +458,8 @@ class Istekci:
                 self.kapali.add(model)
         if kota_engeli and not istek_atildi:
             raise KotaDoldu(f"{adim}: kullanılabilir modellerin günlük kotası doldu")
+        if okuma_engeli:
+            raise OkumaEngeli(f"{adim}: kullanılabilir model kalmadı (finishReason=RECITATION)")
         raise RuntimeError(f"{adim}: kullanılabilir model kalmadı")
 
 
@@ -624,6 +633,14 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
                     None if harf in "AC" else ISTEM,
                     dogrula=b_denetimi(ad) if harf == "B" else None,
                     parca_suresi_sn=uzunluk)
+            except OkumaEngeli:
+                if harf != "B" or not konusma_seyrek(altyazi_zamanlari(klasor), sure, bas, uzunluk):
+                    raise
+                # Kayıt sonu: zikir/tilavet. Modeller metni «bilinen metin» diye geri çeviriyor; altyazıya göre
+                # konuşma da seyrek → parça «[zikir]» diye geçilir. Baştaki birkaç cümle varsa A ve C'de durur.
+                print(f"{istemci.n} {ad.replace('_', '-')}: RECITATION, altyazıya göre konuşma seyrek — [zikir] yazıldı",
+                      flush=True)
+                metin, model = "[zikir]", "-"
             except (MaxTokens, BosDokum) as e:
                 if isinstance(e, BosDokum) and konusma_seyrek(altyazi_zamanlari(klasor), sure, bas, uzunluk):
                     # Kayıt sonundaki zikir/sessizlik: döküm modeli boş döner (17: C-02b). Altyazı da o aralıkta
@@ -658,6 +675,10 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
     birlesik = " ".join(p.read_text(encoding="utf-8").strip() for p in dosyalar)
     yaz_metin(klasor / f"{harf}.txt", birlesik + "\n")
     return birlesik
+
+
+# 08.10.2026: 19 kesitlik tek istekte Gemini her kimliği döndürmeyince doğrulama düşüyordu (16. sohbet); küçük gruplarla istek başarısı arttı.
+HAKEM_GRUP = 8
 
 
 def hakem_model_sirasi():
@@ -715,8 +736,8 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
             sonuc.pop("sebep", None)
             yaz_json(yol, sonuc)
         return sonuc
-    for bas in range(0, len(sorular), 25):
-        grup = sorular[bas:bas+25]
+    for bas in range(0, len(sorular), HAKEM_GRUP):
+        grup = sorular[bas:bas+HAKEM_GRUP]
         try:
             if Istekci._calisma_hakem_kota_doldu:
                 raise KotaDoldu("Bu çalıştırmada hakem kotası doldu")
@@ -739,7 +760,7 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
                     parcalar.append({"inline_data": {"mime_type": "audio/mp3",
                                      "data": base64.b64encode(kesit.read_bytes()).decode("ascii")}})
                 model, cevap = istemci.sor(
-                    None, f"hakem-{bas//25+1}", hakem_model_sirasi(), json_cevap=True,
+                    None, f"hakem-{bas//HAKEM_GRUP+1}", hakem_model_sirasi(), json_cevap=True,
                     dogrula=lambda x, kimlikler={q["kimlik"] for q in grup}: (
                         isinstance(x, list) and kimlikler.issubset(
                             {str(c.get("kimlik")) for c in x if isinstance(c, dict)})),

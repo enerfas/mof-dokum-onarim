@@ -348,6 +348,36 @@ class SorTest(unittest.TestCase):
         self.assertEqual(ac.call_count, 2)                      # boş parça bölünüp yeniden istenmedi
         self.assertEqual((self.klasor / "C_01.txt").read_text(encoding="utf-8").strip(), "")
 
+    def b_son_parca_recitation(self, zikir_baslangic_dk):
+        # 40 dk kayıt, B 3 parça; ilk ikisi önbellekte, son parçada (1600–2400 sn) bütün modeller RECITATION döner
+        (self.klasor / "A_tam.txt").write_text("kelime " * 1000, encoding="utf-8")
+        (self.klasor / "B_00.txt").write_text("kelime " * 480, encoding="utf-8")
+        (self.klasor / "B_01.txt").write_text("kelime " * 500, encoding="utf-8")
+        (self.klasor / "B_plan_900.json").write_text("{}", encoding="utf-8")
+        (self.klasor / "altyazi_zamanli.txt").write_text("\n".join(
+            f"[00:{d:02d}:00] " + "soz " * (60 if d < zikir_baslangic_dk else 5) for d in range(40)),
+            encoding="utf-8")
+        ses = self.klasor / "ses.m4a"
+        ses.write_bytes(b"ses")
+
+        def parcala(_, hedef, bas, uzunluk):
+            hedef.write_bytes(b"parca")
+
+        with patch.object(dokum, "parcala", side_effect=parcala), \
+             patch.object(dokum.urllib.request, "urlopen",
+                          side_effect=lambda *a, **k: self.cevap(finish="RECITATION", parts=False)):
+            return dokum.metinleri_uret(self.istekci, ses, 40 * 60, self.klasor, "B", 1000)
+
+    def test_b_zikir_kuyrugunda_recitation_zikir_yazilir(self):
+        metin = self.b_son_parca_recitation(zikir_baslangic_dk=27)
+        self.assertTrue(metin.endswith("[zikir]"))
+        self.assertEqual((self.klasor / "B_02.txt").read_text(encoding="utf-8").strip(), "[zikir]")
+
+    def test_b_konusma_varken_recitation_hata_kalir(self):
+        with self.assertRaisesRegex(RuntimeError, "kullanılabilir model kalmadı"):
+            self.b_son_parca_recitation(zikir_baslangic_dk=40)
+        self.assertFalse((self.klasor / "B_02.txt").exists())
+
     def test_konusma_seyrek_olcutu(self):
         zaman = [(d * 60, 60 if d < 30 else 20) for d in range(40)]
         self.assertTrue(dokum.konusma_seyrek(zaman, 2400, 1800, 600))      # zikir kuyruğu
@@ -425,7 +455,7 @@ class SorTest(unittest.TestCase):
         self.assertEqual([sonuc[str(i)]["karar"] for i in range(3)],
                          [f"kelime{i}" for i in range(3)])
 
-    def test_hakem_otuz_fark_iki_istek(self):
+    def test_hakem_otuz_fark_gruplara_bolunur(self):
         ses, uzlasi, farklar = self.hakem_verisi(30)
         boyutlar = []
 
@@ -442,8 +472,10 @@ class SorTest(unittest.TestCase):
                           hedef.write_bytes(b"kesit")), \
              patch.object(dokum.urllib.request, "urlopen", side_effect=sahte) as ac:
             sonuc = dokum.hakemlik(self.istekci, ses, 1200, self.klasor, uzlasi, farklar)
-        self.assertEqual(ac.call_count, 2)
-        self.assertEqual(boyutlar, [(25, 25), (5, 5)])
+        g = dokum.HAKEM_GRUP
+        beklenen = [(g, g)] * (30 // g) + ([(30 % g, 30 % g)] if 30 % g else [])
+        self.assertEqual(ac.call_count, len(beklenen))
+        self.assertEqual(boyutlar, beklenen)
         self.assertEqual(len(sonuc), 30)
 
     def test_hakem_basarisiz_bolum_devam_eder(self):

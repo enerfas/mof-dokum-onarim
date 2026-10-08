@@ -2,9 +2,9 @@
 
 - Başlık önerisi: **23. Dergâh Sohbeti — Vücut Zekatı, Tevazu ve Zikrullah**
 - Mevcut yazı(lar): [29344]
-- Bölüm/paragraf/kelime: 20 / 82 / 6682
-- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.76**
-- «…» (belirsiz): 7
+- Bölüm/paragraf/kelime: 20 / 82 / 6698
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.75**
+- «…» (belirsiz): 0
 - Çıkarılan açılış: []
 - Çıkarılan kapanış: []
 - Özette metinde geçmeyen özel ad: ['Ayrıca']

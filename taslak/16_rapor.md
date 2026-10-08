@@ -2,11 +2,11 @@
 
 - Başlık önerisi: **16. Dergâh Sohbeti — Kurban, Misafirlik Adabı ve Öfke Kontrolü**
 - Mevcut yazı(lar): [29375]
-- Bölüm/paragraf/kelime: 18 / 50 / 3945
+- Bölüm/paragraf/kelime: 18 / 50 / 3960
 - Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.87**
-- «…» (belirsiz): 9
+- «…» (belirsiz): 0
 - Çıkarılan açılış: []
-- Çıkarılan kapanış: ['Fatiha maassalah.']
+- Çıkarılan kapanış: ['Allah rızası için Fatiha maas-salavat.']
 - Özette metinde geçmeyen özel ad: ['Ayrıca', 'Misafirlik']
 
 ## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)

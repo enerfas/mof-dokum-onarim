@@ -98,3 +98,16 @@ Model notları: `gemini-3.1-pro-preview` ücretsiz katmanda kapalı (limit 0). `
      («Allâh’a»). `tipografi_norm()` eklendi; 32 yalnız okuyarak yeniden doğrulandı ve `yazim=tamam` yapıldı.
   Sınama: `hat/test_sor.py` (+8), `hat/test_yaz.py` (yeni) — 36 test geçiyor. Gerçek deneme: 17. sohbet (B-02 924, B-03 309 sözcük;
   ilk denemede C-02b boş döküme takıldı → zikir kuyruğu kuralı eklendi). 14, 16, 17, 18, 24, 30 `--hata-sifirla` ile kuyruğa geri alındı.
+
+- **08.10 (şef turu) — 07.10 turu 17:50'de çalıştı** (bilgisayar 10:30'da kapalıydı): 16 döküm tamam (elle: 9 kararsız), 17 YAYINDA
+  (pid 29377), 14'te B-02 geçti. Kalanlar: (a) **14 B-03 `finishReason=RECITATION`** — kayıt sonundaki zikir/tilaveti modeller
+  «bilinen metin» diye geri çeviriyor → yeni `OkumaEngeli`: altyazıya göre konuşma seyrekse parça `[zikir]` yazılıp geçilir, konuşma
+  varsa hata kalır. (b) **13 ses indirme 403** — PO token sunucusu (4416) yeniden başlatmadan sonra kapalıydı; şef 08.10 07:22'de
+  gizli pencereyle başlattı (`reference_ytklip_pot_sunucu`). (c) 30/24/18 açılıştan hemen sonraki ağ kopukluğuna denk geldi
+  (WinError 10054; ağ/zaman aşımı hataları günlüğe yazılmadığı için satır yok) — düzeltmelerle ilk gerçek sınavları 08.10 10:30.
+  Sınama 38 test.
+
+## 08.10.2026 — Belirsiz yerler kart olmadan Gemini hakemiyle çözülür (kullanıcı: «bana kart sunmana gerek yok. geminin tespitleri doğru oluyor genelde»)
+- «…» sınırını aşıp elle beklemeye düşen taslakların nedeni Gemini'nin karar verememesi değil, hakem adımının kota/503 yüzünden çalışmamasıydı. Yol: `python hat/dokum.py <n> --yalniz-hakem` (karar verilmiş kesitleri atlar) → `python hat/kur.py <n> --yeniden` → `python hat/otoyayin.py --kuru` → kapılardan geçerse `python hat/otoyayin.py`. Kullanıcıya kart gösterilmez.
+- `dokum.py`: hakem istekleri artık 8'erli gruplarda (`HAKEM_GRUP`; önceden 25): 19 kesitlik tek istekte Gemini her kimliği döndürmeyince doğrulama düşüyor ve tüm gruptaki kararlar kayboluyordu (16. sohbet). `test_sor.py` 34/34, `test_evren.py` OK.
+- 27 (22/22), 23 (50/50, iki turda), 16 (19/19) çözüldü; üçü de kapılardan geçti ve YAYINLANDI (PID 29336, 29344, 29375; yedekler `yedek/20261008_0740*`). Elle bekleyen kalmadı.

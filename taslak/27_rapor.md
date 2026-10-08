@@ -2,9 +2,9 @@
 
 - Başlık önerisi: **27. Dergâh Sohbeti — Şevval Orucu, Manevi Disiplin ve Deccaliyet**
 - Mevcut yazı(lar): [29336]
-- Bölüm/paragraf/kelime: 17 / 55 / 4377
+- Bölüm/paragraf/kelime: 17 / 55 / 4387
 - Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.93**
-- «…» (belirsiz): 9
+- «…» (belirsiz): 0
 - Çıkarılan açılış: []
 - Çıkarılan kapanış: ['Üç ihlas bir fatiha.', 'Amin.', 'Amin.', 'Üç ihlas bir fatiha.', 'Amin.', 'Üç ihlas bir fatiha.', 'Amin.']
 - Özette metinde geçmeyen özel ad: ['Ayrıca']
@@ -19,7 +19,7 @@
 - Resulullah Sallallahu Aleyhi ve Sellem Hazretleri peş peşe söylememiş.
 - Bir hadis-i şerifte peş peşe de var, bir hadis-i şerifte peş peşe de değil.
 - Bu bütün hemen hemen hadis kitaplarında vardır.
-- Nesa-i'de, mu'teber hadis kitaplarının hepsinde vardır.
+- İşte Buhari'de, Müslim'de, Tirmizi'de, Taberani'de, Nesa-i'de, mu'teber hadis kitaplarının hepsinde vardır.
 - Hadis kitaplarında bunu bulmanız mümkün.
 - Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinin söylemediğini söylerler insanlar.
 - Ama her gün yatmazdan önce, ama her gece, ama sabahın seherinde, ama gecenin karanlığında, ama gündüzün aydınlığında, ama hüznünün bastığı yerde, ama karanlığın bastığı yerde, ama ta semaların üstünde dolaşırken dahi en zirveyim dediğin anda dahi ve Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinle diz dize, göz göze, gönül gönüle sohbet ediyorsan dahi dediklerimi unutma.
