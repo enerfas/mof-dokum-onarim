@@ -45,6 +45,11 @@ class KotaDoldu(RuntimeError):
     pass
 
 
+# A/C (ses dökümü) parçasında dakika başına en çok sözcük. Ölçüm 09.10.2026, 38 sağlam parça: ortanca 78, en çok 95;
+# 147'nin A_00'ı 526 (27 dakikaya 14.480 sözcük) — çökmüş A, B'nin doğru dökümünü «az» diye reddettiriyordu.
+AC_EN_COK_SOZ_DK = 200
+
+
 class MaxTokens(RuntimeError):
     pass
 
@@ -180,6 +185,15 @@ def uzlasi_son_uret(klasor):
 ISARETLI = re.compile(r"\[(zikir|sessizlik|ilahi|müzik|muzik|dua)[^\]]*\]", re.I)
 
 
+# Zikir / istiğfar / salavat kalıpları. Dar tutuldu: içinde «Allah» geçen sıradan cümle («Allah razı olsun.») zikir cümlesi DEĞİLDİR.
+ZIKIR_KALIP = re.compile(r"esta[gğ]f|tübtü|illall?ah|il[aâ]he|all[aâ]h[uü]mme|salli|sellim|s[uü]bh[aâ]n|hasb[uü]n|l[aâ] havle", re.I)
+ZIKIR_TEK = re.compile(r"^(?:\W*(?:all[aâ]h|h[uû]|hayy?|hakk?|y[aâ])\W*)+$", re.I)
+
+
+def zikir_cumlesi(cumle):
+    return bool(ZIKIR_KALIP.search(cumle) or ZIKIR_TEK.match(cumle))
+
+
 def cokus_nedeni(metin, a_kelime, a_alt=None, a_ust=None):
     """B dökümü çökmüş mü (özet/eksik ya da uzayıp tekrara düşmüş)? Geçerliyse None, değilse nedeni.
 
@@ -192,10 +206,16 @@ def cokus_nedeni(metin, a_kelime, a_alt=None, a_ust=None):
     ust = 1.40 * (a_kelime if a_ust is None else a_ust)
     if n < alt:
         return f"az: {n} sözcük < {alt:.0f}"
-    if n > ust:
-        return f"çok: {n} sözcük > {ust:.0f}"
-    cumleler = [norm(x) for x in re.split(r"(?<=[.!?])\s+", metin) if x.strip()]
-    if any(cumleler[i] and len(set(cumleler[i:i+5])) == 1
+    ham = [x for x in re.split(r"(?<=[.!?])\s+", metin) if x.strip()]
+    cumleler = [norm(x) for x in ham]
+    # Kayıt zikirle bitiyorsa aynı zikir cümlesi GERÇEKTEN art arda söylenir (09.10.2026: 24'ün son parçası «aynı cümle art arda
+    # 5 kez», 14'ünki «çok» diye reddediliyordu; döküm doğruydu). Zikir tekrarı çöküş sayılmaz, üst sınır sayımına bir kez girer.
+    zikir = [bool(c) and zikir_cumlesi(h) for h, c in zip(ham, cumleler)]
+    tekrar = sum(len(words(ham[i])) for i in range(1, len(ham))
+                 if zikir[i] and cumleler[i] == cumleler[i-1])
+    if n - tekrar > ust:
+        return f"çok: {n - tekrar} sözcük > {ust:.0f}"
+    if any(cumleler[i] and not zikir[i] and len(set(cumleler[i:i+5])) == 1
            for i in range(max(0, len(cumleler)-4))):
         return "aynı cümle art arda 5 kez"
     return None
@@ -633,6 +653,16 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
                     None if harf in "AC" else ISTEM,
                     dogrula=b_denetimi(ad) if harf == "B" else None,
                     parca_suresi_sn=uzunluk)
+                hiz = len(words(metin)) / max(1.0, uzunluk / 60)
+                if harf in "AC" and hiz > AC_EN_COK_SOZ_DK:
+                    # A/C çökmüş (model döngüye girip uydurmuş): B'nin doğru dökümünü «az» diye reddettirir.
+                    red = klasor / "_red"
+                    red.mkdir(exist_ok=True)
+                    yaz_metin(red / f"{ad}_{len(list(red.glob(ad + '_*.txt'))):02d}.txt",
+                              f"# çok hızlı: dakikada {hiz:.0f} sözcük\n{metin.strip()}\n")
+                    print(f"{istemci.n} {ad.replace('_', '-')}: döküm reddedildi — dakikada {hiz:.0f} sözcük, bölünerek yeniden",
+                          flush=True)
+                    raise MaxTokens(f"{ad}: döküm çökmüş (dakikada {hiz:.0f} sözcük)")
             except OkumaEngeli:
                 if harf != "B" or not konusma_seyrek(altyazi_zamanlari(klasor), sure, bas, uzunluk):
                     raise
@@ -679,6 +709,12 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
 
 # 08.10.2026: 19 kesitlik tek istekte Gemini her kimliği döndürmeyince doğrulama düşüyordu (16. sohbet); küçük gruplarla istek başarısı arttı.
 HAKEM_GRUP = 8
+
+
+def hakem_kimlik(c):
+    """Model kimliği «KESİT 84» diye geri verebiliyor (09.10.2026: 12, 13, 18, 30 bu yüzden «geçersiz yanıt» oldu); kimlik yalnız sayıdır."""
+    m = re.search(r"\d+", str(c.get("kimlik", ""))) if isinstance(c, dict) else None
+    return m.group() if m else ""
 
 
 def hakem_model_sirasi():
@@ -762,11 +798,10 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
                 model, cevap = istemci.sor(
                     None, f"hakem-{bas//HAKEM_GRUP+1}", hakem_model_sirasi(), json_cevap=True,
                     dogrula=lambda x, kimlikler={q["kimlik"] for q in grup}: (
-                        isinstance(x, list) and kimlikler.issubset(
-                            {str(c.get("kimlik")) for c in x if isinstance(c, dict)})),
+                        isinstance(x, list) and kimlikler.issubset({hakem_kimlik(c) for c in x})),
                     parca_suresi_sn=toplam_sure,
                     icerik_parcalari=parcalar)
-            yanitlar = {str(c.get("kimlik")): c for c in cevap if isinstance(c, dict)}
+            yanitlar = {hakem_kimlik(c): c for c in cevap if isinstance(c, dict)}
             for q in grup:
                 kimlik = q["kimlik"]
                 yanit = yanitlar.get(kimlik, {})

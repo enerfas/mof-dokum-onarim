@@ -111,3 +111,34 @@ Model notları: `gemini-3.1-pro-preview` ücretsiz katmanda kapalı (limit 0). `
 - «…» sınırını aşıp elle beklemeye düşen taslakların nedeni Gemini'nin karar verememesi değil, hakem adımının kota/503 yüzünden çalışmamasıydı. Yol: `python hat/dokum.py <n> --yalniz-hakem` (karar verilmiş kesitleri atlar) → `python hat/kur.py <n> --yeniden` → `python hat/otoyayin.py --kuru` → kapılardan geçerse `python hat/otoyayin.py`. Kullanıcıya kart gösterilmez.
 - `dokum.py`: hakem istekleri artık 8'erli gruplarda (`HAKEM_GRUP`; önceden 25): 19 kesitlik tek istekte Gemini her kimliği döndürmeyince doğrulama düşüyor ve tüm gruptaki kararlar kayboluyordu (16. sohbet). `test_sor.py` 34/34, `test_evren.py` OK.
 - 27 (22/22), 23 (50/50, iki turda), 16 (19/19) çözüldü; üçü de kapılardan geçti ve YAYINLANDI (PID 29336, 29344, 29375; yedekler `yedek/20261008_0740*`). Elle bekleyen kalmadı.
+
+## 09.10.2026 — Hakem ve zikir denetimi düzeltildi (şef; kullanıcı: «Gemini bozuk sohbetleri düzeltmeye devam edebilir. Gazali için durdurmuştuk»)
+
+Gazâlî önceliği kapısı 04.10'dan beri açık (`sef/oncelik.py --kapi mof-dokum` → «gazali-ses bitti»); hat her gün 10:30'da çalışıyor. Asıl
+frenler hattın kendi iki denetimiydi:
+
+1. **Hakem cevabı «geçersiz yanıt» diye reddediliyordu.** Üç model de kimliği `"KESİT 84"` diye döndürüyor, doğrulama yalnız `"84"`
+   bekliyordu → hakem hiç çalışmıyor, «…» sınırını aşan taslak (12, 18, 30) elle beklemeye düşüyordu. `dokum.hakem_kimlik()` kimlikten
+   yalnız sayıyı alır. Sonra `--yalniz-hakem` → `kur.py --yeniden` → `otoyayin.py`: 12 («…» 8→1), 18 (→4), 30 (→2) yedi kapıdan geçti,
+   00:19'da yayınlandı (yedek `yedek/20261009_0018…`). Elle bekleyen yok.
+2. **Kayıt sonundaki zikir tekrarı çöküş sayılıyordu.** 24'ün son parçası «aynı cümle art arda 5 kez», 14'ünki «çok: 910 > 872» diye
+   reddedildi; reddedilen dökümler (`veri/N/_red/`) doğruydu (istiğfar, salavat, tevhid tekrarları). `cokus_nedeni()` artık zikir
+   cümlesini (`zikir_cumlesi`: dar kalıp — «Allah razı olsun.» zikir cümlesi değildir) tekrar denetiminden muaf tutar ve üst sınır
+   sayımına bir kez katar. İki reddedilmiş dosya yeni denetimle hattın gerçek ölçütleriyle sınandı: ikisi de geçti. 24 ve 14'ün
+   `hata_sayisi` sıfırlandı; 10:30 turunda yeniden dökülecek.
+
+Testler: `python -m unittest test_sor test_otoyayin test_yaz test_evren` → 47 test OK. Yedek: `yedek/dokum_py_oncesi_20261009_0025.py`.
+
+**Gözlem (kullanıcıya soruldu):** aynı 8 kesiti üç hakem modeline sorunca 6'sında ayrı seçim çıktı; hakem sırası günlük hakkı en çok kalan
+modelle başladığı için kararı çoğu kez en zayıf model (`gemini-3.1-flash-lite`, her cevapta «emin 1.0») tek başına veriyor.
+
+### 09.10.2026 14:50 — şef turu: 10:30 turunun sonucu ve çökmüş A dökümü denetimi
+
+- Zikir düzeltmesi tuttu: **24 ve 14 döküldü**; 14 ve 148 otomatik yayınlandı. 24'ün hakemi son grupta 503 aldı (8 kararsız → elle);
+  `--yalniz-hakem → kur --yeniden → otoyayin` ile tamamlandı (kararsız 1, «…» 0), 14:48'de yayınlandı. Hakem artık kendiliğinden
+  çalışıyor (hakem-1…11). Toplam döküm 20/150. Elle bekleyen yok.
+- **147: A dökümü çökmüş.** `A_00.txt` 27,5 dakikaya 14.480 sözcük (dakikada 526; sağlam 38 parçada ortanca 78, en çok 95). B'nin doğru
+  dökümü (1.297 sözcük) A'ya göre «az: 1297 < 5068» diye reddediliyordu. `dokum.AC_EN_COK_SOZ_DK = 200`: A/C parçası bu hızı aşarsa
+  `_red/`'e yazılır ve `MaxTokens` yoluyla ikiye bölünüp yeniden istenir. 147'nin bozuk `A_00.txt` ve `A.txt` dosyaları
+  `veri/147/_red/*_cokmus_20261009.txt` olarak ayrıldı, hata sayacı sıfırlandı; 10.10 turunda yeniden dökülecek. Testler 47/47.
+- Açık iyileştirme: «belirsiz sınırı» yüzünden elle bekleyen taslak için günlük tur başında `--yalniz-hakem`'i kendiliğinden yeniden denemek.
