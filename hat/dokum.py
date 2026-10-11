@@ -186,7 +186,7 @@ ISARETLI = re.compile(r"\[(zikir|sessizlik|ilahi|müzik|muzik|dua)[^\]]*\]", re.
 
 
 # Zikir / istiğfar / salavat kalıpları. Dar tutuldu: içinde «Allah» geçen sıradan cümle («Allah razı olsun.») zikir cümlesi DEĞİLDİR.
-ZIKIR_KALIP = re.compile(r"esta[gğ]f|tübtü|illall?ah|il[aâ]he|all[aâ]h[uü]mme|salli|sellim|s[uü]bh[aâ]n|hasb[uü]n|l[aâ] havle", re.I)
+ZIKIR_KALIP = re.compile(r"est[ae][gğ]f|tübtü|illall?ah|il[aâ]he|all[aâ]h[uü]mme|salli|sellim|s[uü]bh[aâ]n|hasb[uü]n|l[aâ] havle", re.I)
 ZIKIR_TEK = re.compile(r"^(?:\W*(?:all[aâ]h|h[uû]|hayy?|hakk?|y[aâ])\W*)+$", re.I)
 
 
@@ -219,6 +219,43 @@ def cokus_nedeni(metin, a_kelime, a_alt=None, a_ust=None):
            for i in range(max(0, len(cumleler)-4))):
         return "aynı cümle art arda 5 kez"
     return None
+
+
+UZLASI_EN_AZ = 2            # şimdiki döküm + en az bu kadar önceki ret uzlaşıyorsa söylenen kayıttadır
+UZLASI_SOZ_PAYI = .10       # uzlaşan dökümlerin sözcük sayısı farkı
+UZLASI_TASMA = 1.30         # «çok» sınırını en çok bu kadar aşan döküm uzlaşıyla geçer (ölçüm: 145/B-03 altı denemede 1,01–1,08)
+UZLASI_EN_COK_TEKRAR = 8    # art arda bundan çok yineleme uzlaşıyla da geçmez
+
+
+def en_uzun_tekrar(metin):
+    """Zikir olmayan aynı cümlenin art arda en çok kaç kez yinelendiği."""
+    ham = [x for x in re.split(r"(?<=[.!?])\s+", metin) if x.strip()]
+    en, seri = 0, 0
+    for i, cumle in enumerate(ham):
+        c = norm(cumle)
+        seri = seri + 1 if i and c and c == norm(ham[i-1]) and not zikir_cumlesi(cumle) else 1
+        en = max(en, seri)
+    return en
+
+
+def red_uzlasisi(red, ad, metin, neden, sinir):
+    """Reddedilecek döküm, aynı parçanın daha önce reddedilmiş dökümleriyle aynı şeyi söylüyor mu?
+
+    11.10.2026: 143/B-01 beş denemede de «Dünyanın fitnesinden muhafaza eyle ya Rab.» cümlesini tam 5 kez, 145/B-03 altı
+    denemede 1306–1396 sözcük (sınır 1292) verdi; ikisi iki gün üst üste «kullanılabilir model kalmadı» diye düştü.
+    Döngüye giren model her denemede aynı sayıda yinelemez, sınırı da ölçülü aşmaz: bağımsız denemeler uzlaşıyorsa
+    söylenen kayıttadır. «az» uzlaşıyla geçmez (özetleyen modeller de birbirini tutar)."""
+    if neden.startswith("az") or not red.is_dir():
+        return False
+    n = len(words(metin))
+    onceki = [p.read_text(encoding="utf-8").partition("\n")[2] for p in red.glob(ad + "_*.txt")]
+    yakin = [m for m in onceki if abs(len(words(m)) - n) <= UZLASI_SOZ_PAYI * n]
+    if len(yakin) < UZLASI_EN_AZ:
+        return False
+    kez = en_uzun_tekrar(metin)
+    if neden.startswith("çok"):
+        return n <= UZLASI_TASMA * sinir and kez < 5
+    return kez <= UZLASI_EN_COK_TEKRAR and sum(en_uzun_tekrar(m) == kez for m in yakin) >= UZLASI_EN_AZ
 
 
 def cokuyor(metin, a_kelime):
@@ -627,6 +664,9 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
 
         def denetle(metin):
             neden = cokus_nedeni(metin, duz, min(alt, kalan) if ISARETLI.search(metin) else alt, ust)
+            if neden and red_uzlasisi(klasor / "_red", ad, metin, neden, 1.40 * ust):
+                print(f"{istemci.n} {ad.replace('_', '-')}: «{neden}» ama önceki denemelerle uzlaşıyor — kabul", flush=True)
+                neden = None
             if neden:
                 red = klasor / "_red"
                 red.mkdir(exist_ok=True)
@@ -717,6 +757,26 @@ def hakem_kimlik(c):
     return m.group() if m else ""
 
 
+HAKEM_EN_AZ_OY = 2      # kullanıcı 11.10.2026 «iki hakem uyuşsun»: karar için iki ayrı model aynı seçeneği seçmeli
+HAKEM_EN_COK_OY = 3     # ilk ikisi ayrışırsa üçüncü sorulur; üçü de ayrıysa kesit çözülmeden kalır, yeniden sorulmaz
+
+
+def hakem_oyu(yanit, secenek):
+    """Hakemin seçtiği seçenek metni; «hiçbiri», geçersiz yanıt ya da 0,6'nın altında eminlik None."""
+    secim, emin = yanit.get("secim"), yanit.get("emin", 0)
+    return (secenek[secim-1] if isinstance(secim, int) and not isinstance(secim, bool)
+            and 1 <= secim <= len(secenek) and isinstance(emin, (int, float))
+            and emin >= .6 else None)
+
+
+def hakem_karari(oylar):
+    """En az HAKEM_EN_AZ_OY hakemin birleştiği seçenek; yoksa None.
+
+    09.10.2026 ölçümü: üç hakem 8 kesitin 6'sında ayrıştı ve karar çoğu kez en zayıf modelin (flash-lite) tek oyuydu."""
+    verilen = [o["oy"] for o in oylar if o.get("oy")]
+    return next((oy for oy in dict.fromkeys(verilen) if verilen.count(oy) >= HAKEM_EN_AZ_OY), None)
+
+
 def hakem_model_sirasi():
     """Günlük yerel sayaçta en çok hakkı kalanı önce dene."""
     sayac = kota.sayilar()
@@ -755,7 +815,8 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
     sorular = []
     for x in cozulmedi:
         kimlik = str(x["sira"])
-        if sonuc.get(kimlik, {}).get("karar"):
+        onceki_oylar = list(sonuc.get(kimlik, {}).get("oylar", []))
+        if sonuc.get(kimlik, {}).get("karar") or len(onceki_oylar) >= HAKEM_EN_COK_OY:
             continue
         secenekler = [s for s in dict.fromkeys([x["A"], x["B"], x["C"]]) if s.strip()]
         sonra = " ".join(uz[x["sira"] + len(x["A"].split()):x["sira"] + len(x["A"].split()) + 6])
@@ -766,7 +827,7 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
         zaman = zamanlar[min(max(0, a_sira), len(zamanlar)-1)] if zamanlar else 0
         sorular.append({"kimlik": kimlik, "once": " ".join(uz[max(0, x["sira"]-8):x["sira"]]),
                         "sonra": sonra, "secenekler": secenekler, "zaman": zaman,
-                        "fark": x})
+                        "fark": x, "oylar": onceki_oylar})
     if not sorular:
         if sonuc.pop("_durum", None) is not None:
             sonuc.pop("sebep", None)
@@ -777,41 +838,48 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
         try:
             if Istekci._calisma_hakem_kota_doldu:
                 raise KotaDoldu("Bu çalıştırmada hakem kotası doldu")
+            kesitler = {}       # kimlik -> ([soru metni, ses kesiti], kesit süresi); ses bir kez kesilir, her hakeme aynısı gider
             with tempfile.TemporaryDirectory(prefix="mof_hakem_") as gecici:
-                parcalar = []
-                toplam_sure = 0
                 for q in grup:
                     secenek_metin = " ".join(
                         f"{i}) «{secenek}»" for i, secenek in enumerate(q["secenekler"], 1))
-                    parcalar.append({"text": (
+                    soru = {"text": (
                         f"KESİT {q['kimlik']}: önce «{q['once']}», sonra «{q['sonra']}», "
                         f"seçenekler: {secenek_metin} {len(q['secenekler'])+1}) hiçbiri. "
                         'Yalnız JSON dizi ver: [{"kimlik":"...","secim":1,'
-                        '"duyulan":"...","emin":0.0}]. Eminlik 0-1; tahmin etme.')})
+                        '"duyulan":"...","emin":0.0}]. Eminlik 0-1; tahmin etme.')}
                     baslangic = max(0, q["zaman"] - 15)
                     uzunluk = min(30, max(0, sure - baslangic))
-                    toplam_sure += uzunluk
                     kesit = Path(gecici) / f"{q['kimlik']}.mp3"
                     parcala(ses, kesit, baslangic, uzunluk)
-                    parcalar.append({"inline_data": {"mime_type": "audio/mp3",
-                                     "data": base64.b64encode(kesit.read_bytes()).decode("ascii")}})
+                    kesitler[q["kimlik"]] = ([soru, {"inline_data": {
+                        "mime_type": "audio/mp3",
+                        "data": base64.b64encode(kesit.read_bytes()).decode("ascii")}}], uzunluk)
+            # Kesit, iki ayrı model aynı seçenekte birleşince karara bağlanır: ilk tur herkese, ikinci tur yine herkese,
+            # üçüncü tur yalnız ayrışanlara sorulur. Oylar her turdan sonra yazılır; kota biterse sonraki çalışma eksik oyu tamamlar.
+            for tur in range(HAKEM_EN_COK_OY):
+                soran = [q for q in grup if not hakem_karari(q["oylar"])
+                         and len(q["oylar"]) < HAKEM_EN_COK_OY]
+                oy_veren = {o["model"] for q in soran for o in q["oylar"]}
+                modeller = [m for m in hakem_model_sirasi() if m not in oy_veren]
+                if not soran or not modeller:
+                    break
                 model, cevap = istemci.sor(
-                    None, f"hakem-{bas//HAKEM_GRUP+1}", hakem_model_sirasi(), json_cevap=True,
-                    dogrula=lambda x, kimlikler={q["kimlik"] for q in grup}: (
+                    None, f"hakem-{bas//HAKEM_GRUP+1}" + (f"/{tur+1}" if tur else ""), modeller,
+                    json_cevap=True,
+                    dogrula=lambda x, kimlikler={q["kimlik"] for q in soran}: (
                         isinstance(x, list) and kimlikler.issubset({hakem_kimlik(c) for c in x})),
-                    parca_suresi_sn=toplam_sure,
-                    icerik_parcalari=parcalar)
-            yanitlar = {hakem_kimlik(c): c for c in cevap if isinstance(c, dict)}
-            for q in grup:
-                kimlik = q["kimlik"]
-                yanit = yanitlar.get(kimlik, {})
-                secim, emin = yanit.get("secim"), yanit.get("emin", 0)
-                secenek = q["secenekler"]
-                karar = (secenek[secim-1] if isinstance(secim, int) and not isinstance(secim, bool)
-                         and 1 <= secim <= len(secenek) and isinstance(emin, (int, float))
-                         and emin >= .6 else None)
-                sonuc[kimlik] = dict(q["fark"], model=model, cevap=yanit,
-                                     secenekler=secenek, karar=karar)
+                    parca_suresi_sn=sum(kesitler[q["kimlik"]][1] for q in soran),
+                    icerik_parcalari=[p for q in soran for p in kesitler[q["kimlik"]][0]])
+                yanitlar = {hakem_kimlik(c): c for c in cevap if isinstance(c, dict)}
+                for q in soran:
+                    yanit = yanitlar.get(q["kimlik"], {})
+                    q["oylar"].append({"model": model, "cevap": yanit,
+                                       "oy": hakem_oyu(yanit, q["secenekler"])})
+                    sonuc[q["kimlik"]] = dict(
+                        q["fark"], model="+".join(o["model"] for o in q["oylar"]), cevap=yanit,
+                        secenekler=q["secenekler"], oylar=q["oylar"], karar=hakem_karari(q["oylar"]))
+                yaz_json(yol, sonuc)
             sonuc.pop("_durum", None)
             sonuc.pop("sebep", None)
             yaz_json(yol, sonuc)

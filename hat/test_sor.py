@@ -442,7 +442,7 @@ class SorTest(unittest.TestCase):
         with patch.object(dokum, "parcala", side_effect=kes) as parcala, \
              patch.object(dokum.urllib.request, "urlopen", side_effect=sahte) as ac:
             sonuc = dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
-        self.assertEqual(ac.call_count, 1)
+        self.assertEqual(ac.call_count, 2)                      # iki ayrı hakem; ses bir kez kesilir
         self.assertEqual(parcala.call_count, 3)
         self.assertEqual([c.args[2] for c in parcala.call_args_list], [0, 9, 33])
         parcalar = govdeler[0]["contents"][0]["parts"]
@@ -474,6 +474,7 @@ class SorTest(unittest.TestCase):
             sonuc = dokum.hakemlik(self.istekci, ses, 1200, self.klasor, uzlasi, farklar)
         g = dokum.HAKEM_GRUP
         beklenen = [(g, g)] * (30 // g) + ([(30 % g, 30 % g)] if 30 % g else [])
+        beklenen = [b for b in beklenen for _ in range(2)]      # her grup iki hakeme gider
         self.assertEqual(ac.call_count, len(beklenen))
         self.assertEqual(boyutlar, beklenen)
         self.assertEqual(len(sonuc), 30)
@@ -545,9 +546,77 @@ class SorTest(unittest.TestCase):
              patch.object(dokum.urllib.request, "urlopen", side_effect=lambda *a, **k:
                           self.cevap('[{"kimlik":"0","secim":1,"emin":0.9}]')) as ac:
             yeni = dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
-        self.assertEqual(ac.call_count, 1)
+        self.assertEqual(ac.call_count, 2)
         self.assertNotIn("_durum", yeni)
         self.assertEqual(yeni["0"]["karar"], "kelime0")
+
+    def hakem_secimleri(self, secimler):
+        """Sırayla bu seçimleri veren hakemlerle tek kesitlik hakemlik; (sonuç, istek sayısı, istekte geçen modeller)."""
+        ses, uzlasi, farklar = self.hakem_verisi(1)
+        kalan = list(secimler)
+        modeller = []
+
+        def sahte(req, timeout):
+            modeller.append(req.full_url.split("/models/")[1].split(":")[0])
+            return self.cevap(json.dumps([{"kimlik": "0", "secim": kalan.pop(0), "emin": .9}]))
+
+        with patch.object(dokum, "parcala", side_effect=lambda _, hedef, bas, uzunluk:
+                          hedef.write_bytes(b"kesit")),              patch.object(dokum.urllib.request, "urlopen", side_effect=sahte) as ac:
+            sonuc = dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
+            ilk = ac.call_count
+            dokum.hakemlik(self.istekci, ses, 120, self.klasor, uzlasi, farklar)
+        return sonuc, ilk, ac.call_count, modeller
+
+    def test_hakem_iki_ayrisirsa_ucuncu_belirler(self):
+        sonuc, ilk, toplam, modeller = self.hakem_secimleri([1, 2, 1])
+        self.assertEqual(ilk, 3)
+        self.assertEqual(len(set(modeller)), 3)                 # üç ayrı model
+        self.assertEqual(sonuc["0"]["karar"], "kelime0")        # iki oy A'da
+        self.assertEqual([o["oy"] for o in sonuc["0"]["oylar"]], ["kelime0", "baska0", "kelime0"])
+        self.assertEqual(toplam, 3)                             # karar verilen kesit yeniden sorulmaz
+
+    def test_hakem_ucu_de_ayriysa_karar_yok(self):
+        sonuc, ilk, toplam, _ = self.hakem_secimleri([1, 2, 3])
+        self.assertEqual(ilk, 3)
+        self.assertIsNone(sonuc["0"]["karar"])
+        self.assertEqual(toplam, 3)                             # üç oy alındı: sonraki çalışmada yeniden sorulmaz
+
+    def test_hakem_tek_oy_karar_degildir(self):
+        self.assertIsNone(dokum.hakem_karari([{"model": "a", "oy": "x"}]))
+        self.assertIsNone(dokum.hakem_karari([{"model": "a", "oy": "x"}, {"model": "b", "oy": None}]))
+        self.assertEqual(dokum.hakem_karari([{"model": "a", "oy": "x"}, {"model": "b", "oy": "y"},
+                                             {"model": "c", "oy": "y"}]), "y")
+
+    def red_yaz(self, ad, metin, adet):
+        red = self.klasor / "_red"
+        red.mkdir(exist_ok=True)
+        for i in range(adet):
+            (red / f"{ad}_{i:02d}.txt").write_text("# neden\n" + metin, encoding="utf-8")
+        return red
+
+    def test_red_uzlasisi_gercek_yineleme_ve_olculu_tasma(self):
+        # 143/B-01: beş denemede de aynı duâ tam 5 kez; 145/B-03: altı denemede sınırın %1–8 üstü
+        dua = "Önce konuştu. " + "Dünyanın fitnesinden muhafaza eyle ya Rab. " * 5 + "Sonra sürdü."
+        red = self.red_yaz("B_01", dua, 2)
+        self.assertTrue(dokum.red_uzlasisi(red, "B_01", dua, "aynı cümle art arda 5 kez", 10**9))
+        tasan = "kelime " * 1350
+        self.red_yaz("B_03", tasan, 2)
+        self.assertTrue(dokum.red_uzlasisi(red, "B_03", tasan, "çok: 1350 sözcük > 1292", 1292))
+
+    def test_red_uzlasisi_donguyu_ve_tek_denemeyi_gecirmez(self):
+        dongu = "Bir cümle söyledi. " + "Aynı söz yine geldi. " * 40
+        red = self.red_yaz("B_00", dongu, 3)
+        self.assertFalse(dokum.red_uzlasisi(red, "B_00", dongu, "aynı cümle art arda 5 kez", 10**9))
+        uzun = "kelime " * 2000
+        self.red_yaz("B_01", uzun, 3)
+        self.assertFalse(dokum.red_uzlasisi(red, "B_01", uzun, "çok: 2000 sözcük > 1000", 1000))    # sınırın iki katı
+        self.assertFalse(dokum.red_uzlasisi(red, "B_01", uzun, "az: 10 sözcük < 100", 1000))
+        self.red_yaz("B_02", uzun, 1)
+        self.assertFalse(dokum.red_uzlasisi(red, "B_02", uzun, "çok: 2000 sözcük > 1900", 1900))    # tek önceki ret
+
+    def test_zikir_estegfirullah_yazimi(self):
+        metin = "Konuşma bitti. " + "Esteğfirullah el-Azîm. " * 12
+        self.assertIsNone(dokum.cokus_nedeni(metin, len(dokum.words(metin))))
 
 
 if __name__ == "__main__":

@@ -142,3 +142,35 @@ modelle başladığı için kararı çoğu kez en zayıf model (`gemini-3.1-flas
   `_red/`'e yazılır ve `MaxTokens` yoluyla ikiye bölünüp yeniden istenir. 147'nin bozuk `A_00.txt` ve `A.txt` dosyaları
   `veri/147/_red/*_cokmus_20261009.txt` olarak ayrıldı, hata sayacı sıfırlandı; 10.10 turunda yeniden dökülecek. Testler 47/47.
 - Açık iyileştirme: «belirsiz sınırı» yüzünden elle bekleyen taslak için günlük tur başında `--yalniz-hakem`'i kendiliğinden yeniden denemek.
+
+## 11.10.2026 — Uzlaşan ret kabul edilir (şef)
+
+10.10 ve 11.10 turlarında 145 ve 143 «kullanılabilir model kalmadı» diye düştü; 140 da aynı yola girmişti. Üçünde de döküm doğruydu:
+
+- **143 / B-01:** beş denemede (üç model) «Dünyanın fitnesinden muhafaza eyle ya Rab.» tam 5 kez — duâ gerçekten beş kez söyleniyor;
+  «aynı cümle art arda 5 kez» kuralı çöküş saydı, sonuncu model de `finishReason=RECITATION` verdi.
+- **145 / B-03:** altı denemede 1306–1396 sözcük, sınır 1292 (ölçüt o parçada düşük kalmış; yineleme yok).
+- **140 / B-02:** «Esteğfirullah el-Azîm.» 12 kez; zikir kalıbı yalnız «estağf…» yazımını tanıyordu.
+
+Düzeltme (`hat/dokum.py`, yedek `yedek/dokum_py_oncesi_20261011_1105.py`): `red_uzlasisi()` — reddedilecek döküm, aynı parçanın
+`_red/` altındaki en az iki önceki reddiyle sözcük sayısında (±%10) uzlaşıyorsa kabul edilir; «çok»ta sınırın en çok 1,30 katı ve
+yinelemesiz, «aynı cümle»de en çok 8 yineleme ve denemelerde aynı sayı şartıyla. «az» uzlaşıyla geçmez. Zikir kalıbı `est[ae][gğ]f`.
+Gerçek ret dosyalarıyla sınandı (Gemini harcanmadan): 145 ve 143 kabul, 140 kalıpla geçiyor; 40 yinelemeli döngü ve sınırın iki katı
+ret olarak kalıyor. Testler 50/50. Etkisi 12.10 10:30 turunda görülür (bugünkü tur eski kodla çalıştı).
+
+## 11.10.2026 16:15 — Gemini önceliği: önce yeni sohbet (şef; kullanıcı kararı)
+
+Kullanıcı: «yazıyaçevir gemini ses yazı çevriminde öncelikli olacak. yazım hataları düzeltme işi bundan sonraki önceliğe sahip».
+Bu hat artık ikinci sırada: `gunluk_calistir.cmd` → `sef/oncelik.py --kapi mof-dokum`, `yaziya-ceviri` denetleyicisini de bekler
+(yeni sohbet yazıya çevrilirken ya da Cuma/Pazar 00:00–12:30 penceresinde beklenirken tur atlanır, `logs/kapi_bekliyor.txt` bırakılır).
+`MOF-Dokum-Kapi-Sonrasi` görevi (13:30–21:30, iki saatte bir; `kapi_sonrasi.cmd`) işaret varsa turu aynı gün yeniden dener.
+Perşembe ve Cumartesi `KOTA_TAVAN=12` (`sef/oncelik.json` → `yedek`): gece gelecek sohbete model başına 6 istek kalır.
+Kapı kapalı görünüyorsa: `python sef/oncelik.py --durum`; takılı kaldıysa `python sef/yeni_sohbet.py --bitti <id> yazi`.
+
+## 11.10.2026 16:45 — İki hakem uyuşmadan karar yok (şef; kullanıcı «olur»)
+
+`hakemlik()` artık her grubu iki ayrı modele sorar; kesit, ikisi aynı seçenekte birleşince karara bağlanır. Ayrışan kesitler
+üçüncü modele sorulur (üçte iki). Üçü de ayrıysa kesit çözülmeden kalır (`oylar` üç kayıt) ve sonraki çalışmalarda yeniden sorulmaz.
+Ses kesitleri grup başına bir kez kesilir, her hakeme aynısı gider. Oylar her turdan sonra `hakem.json`'a yazılır.
+Neden: 09.10 ölçümünde üç hakem 8 kesitin 6'sında ayrışmıştı ve karar çoğu kez en zayıf modelin tek oyuydu.
+Bedel: grup başına 2–3 istek. Eski (tek hakemli) kararlar olduğu gibi durur. Testler 53/53.

@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-10 11:50:49 | tarandı=[] | döküm_tamam=[147, 142] | taslak=[147, 142] | hata=['145: B-03: kullanılabilir model kalmadı', '143: B-01: kullanılabilir model kalmadı (finishReason=RECITATION)'] | kota=140: A-00: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[147, 142] elle=[] | evren_istek=2 | TOPLAM döküm 22/150, taslak 23, onay bekleyen 127
+Son çalıştırma: 2026-10-11 11:44:15 | tarandı=[] | döküm_tamam=[140, 139, 138] | taslak=[140, 139, 138] | hata=['145: B-03: kullanılabilir model kalmadı', '143: B-01: kullanılabilir model kalmadı (finishReason=RECITATION)'] | kota=137: C-01: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[140, 139, 138] elle=[] | evren_istek=3 | TOPLAM döküm 25/150, taslak 26, onay bekleyen 124
+
 
 
 
