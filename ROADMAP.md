@@ -174,3 +174,7 @@ Kapı kapalı görünüyorsa: `python sef/oncelik.py --durum`; takılı kaldıys
 Ses kesitleri grup başına bir kez kesilir, her hakeme aynısı gider. Oylar her turdan sonra `hakem.json`'a yazılır.
 Neden: 09.10 ölçümünde üç hakem 8 kesitin 6'sında ayrışmıştı ve karar çoğu kez en zayıf modelin tek oyuydu.
 Bedel: grup başına 2–3 istek. Eski (tek hakemli) kararlar olduğu gibi durur. Testler 53/53.
+
+## 12.10.2026 16:50 — Günlük tur 0xFF ile kaçtı: betik LF satır sonluydu
+
+11.10 16:09'da `gunluk_calistir.cmd`'ye eklenen öncelik kapısı satırları (Türkçe `rem`) dosya yalnız LF satır sonluyken `chcp 65001` sonrasına geldi; cmd betiği yanlış yerden okuyup 255 ile çıktı, 12.10 10:30 turu hiç çalışmadı (gorev.log'a başlık bile düşmedi). Zararsız kopyayla ölçüldü: LF → 255, CRLF → 0. İki betik (`gunluk_calistir.cmd`, `kapi_sonrasi.cmd`) CRLF'e çevrildi (yedek: `yedek/*_cmd_oncesi_20261012_*.cmd`), tur 16:48'de görev üzerinden elle başlatıldı (kapı açık, Gemini günü 10:00'da sıfırlanmıştı, bugün istek yoktu). Bu tur aynı zamanda iki hakem kuralının ve red_uzlasisi'nın ilk gerçek çalışması. Kural: .cmd yazınca CRLF + aynı gün zararsız kopyayla deneme.
