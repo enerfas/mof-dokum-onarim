@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-12 17:56:23 | tarandı=[] | döküm_tamam=[145, 143, 137, 136] | taslak=[145, 143, 137, 136] | hata=[] | kota=135: A-00: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[143, 137] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=4 | TOPLAM döküm 29/150, taslak 30, onay bekleyen 122
+Son çalıştırma: 2026-10-13 12:06:40 | tarandı=[] | döküm_tamam=[135, 134, 133] | taslak=[135, 134, 133] | hata=[] | kota=131: A-01: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[135, 134] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 133:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=3 | TOPLAM döküm 32/150, taslak 33, onay bekleyen 120
+
 
 
 

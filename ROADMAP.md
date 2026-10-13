@@ -178,3 +178,7 @@ Bedel: grup başına 2–3 istek. Eski (tek hakemli) kararlar olduğu gibi durur
 ## 12.10.2026 16:50 — Günlük tur 0xFF ile kaçtı: betik LF satır sonluydu
 
 11.10 16:09'da `gunluk_calistir.cmd`'ye eklenen öncelik kapısı satırları (Türkçe `rem`) dosya yalnız LF satır sonluyken `chcp 65001` sonrasına geldi; cmd betiği yanlış yerden okuyup 255 ile çıktı, 12.10 10:30 turu hiç çalışmadı (gorev.log'a başlık bile düşmedi). Zararsız kopyayla ölçüldü: LF → 255, CRLF → 0. İki betik (`gunluk_calistir.cmd`, `kapi_sonrasi.cmd`) CRLF'e çevrildi (yedek: `yedek/*_cmd_oncesi_20261012_*.cmd`), tur 16:48'de görev üzerinden elle başlatıldı (kapı açık, Gemini günü 10:00'da sıfırlanmıştı, bugün istek yoktu). Bu tur aynı zamanda iki hakem kuralının ve red_uzlasisi'nın ilk gerçek çalışması. Kural: .cmd yazınca CRLF + aynı gün zararsız kopyayla deneme.
+
+## 13.10.2026 — Yeni açık model: gemini-3.5-flash-lite (aday)
+
+Ücretsiz katmanda `gemini-3.5-flash-lite` açık (13.10 metin isteğiyle ölçüldü; sesle denenmedi). Hakem kotası darboğazı (12.10: 145 tek başına bütün hakem payını yedi) için 14.10 sonrası yapılacak işle birlikte değerlendir: sohbet başına hakem tavanı + bu modeli hakem/döküm sırasına ekleme (önce sesli tek istekle dene, kota.py sayacına ekle).
