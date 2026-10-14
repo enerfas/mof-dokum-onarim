@@ -506,7 +506,7 @@ class SorTest(unittest.TestCase):
              patch.object(dokum, "durum_yaz") as durum:
             dokum.bolum_isle(1, sakla=True)
         bolum = veri / "1"
-        self.assertEqual(ac.call_count, 4)
+        self.assertEqual(ac.call_count, len(dokum.HAKEM_MODELLERI))   # her hakem modeli bir kez geçersiz yanıt
         self.assertEqual(json.loads((bolum / "hakem.json").read_text(encoding="utf-8"))["_durum"],
                          "yapilamadi")
         self.assertIn("⟦?beta|delta⟧", (bolum / "uzlasi_son.txt").read_text(encoding="utf-8"))
@@ -515,12 +515,12 @@ class SorTest(unittest.TestCase):
 
     def test_hakem_model_sayac_sirasi(self):
         sayac = {"gemini-3.1-flash-lite": 4, "gemini-3-flash-preview": 2,
-                 "gemini-3.8-flash": 2, "gemini-3.5-flash": 9}
+                 "gemini-3.8-flash": 2, "gemini-3.5-flash": 9, "gemini-3.5-flash-lite": 6}
         with patch.object(dokum.kota, "sayilar", return_value=sayac), \
              patch.object(dokum.kota, "tavan", return_value=20):
             self.assertEqual(dokum.hakem_model_sirasi(),
                              ["gemini-3-flash-preview", "gemini-3.8-flash",
-                              "gemini-3.1-flash-lite", "gemini-3.5-flash"])
+                              "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"])
 
     def test_hakem_a_parca_zamanlari(self):
         (self.klasor / "A.txt").write_text("bir iki üç dört", encoding="utf-8")
@@ -580,6 +580,28 @@ class SorTest(unittest.TestCase):
         self.assertEqual(ilk, 3)
         self.assertIsNone(sonuc["0"]["karar"])
         self.assertEqual(toplam, 3)                             # üç oy alındı: sonraki çalışmada yeniden sorulmaz
+
+    def test_hakem_sohbet_tavani_dolunca_kok_kurali(self):
+        with patch.object(dokum, "HAKEM_SOHBET_TAVANI", 2):
+            sonuc, ilk, toplam, _ = self.hakem_secimleri([1, 2, 1])
+        self.assertEqual(ilk, 2)                                # üçüncü oy bu çalıştırmada sorulmadı
+        self.assertIsNone(sonuc["0"]["karar"])
+        self.assertIn("HakemTavani", sonuc["sebep"])
+        self.assertEqual(toplam, 3)                             # sonraki çalıştırma eksik oyu tamamlar
+
+    def test_butun_modeller_503_ise_yogunluk_hata_sayilmaz(self):
+        def sahte(req, timeout):
+            raise urllib.error.HTTPError(req.full_url, 503, "yoğun", {}, io.BytesIO("yoğun".encode()))
+
+        with patch.object(dokum.urllib.request, "urlopen", side_effect=sahte):
+            with self.assertRaises(dokum.Yogunluk):
+                self.istekci.sor(None, "A-00", ["m1"], None)
+        self.assertTrue(issubclass(dokum.Yogunluk, dokum.KotaDoldu))
+        with patch.object(dokum, "DURUM", self.klasor / "durum.json"):
+            dokum.durum_yaz(7, "kota", dokum.Yogunluk("yoğun"))
+            self.assertEqual(dokum.oku_json(self.klasor / "durum.json")["7"].get("hata_sayisi", 0), 0)
+            dokum.durum_yaz(7, "hata", RuntimeError("gerçek"))
+            self.assertEqual(dokum.oku_json(self.klasor / "durum.json")["7"]["hata_sayisi"], 1)
 
     def test_hakem_tek_oy_karar_degildir(self):
         self.assertIsNone(dokum.hakem_karari([{"model": "a", "oy": "x"}]))

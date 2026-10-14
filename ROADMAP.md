@@ -182,3 +182,10 @@ Bedel: grup başına 2–3 istek. Eski (tek hakemli) kararlar olduğu gibi durur
 ## 13.10.2026 — Yeni açık model: gemini-3.5-flash-lite (aday)
 
 Ücretsiz katmanda `gemini-3.5-flash-lite` açık (13.10 metin isteğiyle ölçüldü; sesle denenmedi). Hakem kotası darboğazı (12.10: 145 tek başına bütün hakem payını yedi) için 14.10 sonrası yapılacak işle birlikte değerlendir: sohbet başına hakem tavanı + bu modeli hakem/döküm sırasına ekleme (önce sesli tek istekle dene, kota.py sayacına ekle).
+
+## 14.10.2026 12:30 — Geçici 503 artık hata sayılmaz; sohbet başına hakem tavanı; beşinci model
+
+- **Sorun:** 14.10 10:30 turunda Google tarafı aşırı yoğundu (HTTP 503 «high demand»). A/C'nin tek modeli 3.5-transcribe kapanınca altı sohbet (131, 130, 129, 128, 127, 125) «kullanılabilir model kalmadı» diye **hata** sayıldı. Üç hatada sohbet kalıcı atlandığı için geçici yoğunluk sohbet kaybettirebiliyordu; ayrıca kota durması da `hata_sayisi`'ni artırıyordu (131 bu yüzden 2'deydi).
+- **Yapılan (`dokum.py`):** `Yogunluk(KotaDoldu)` — denenecek her modelin son denemesi 503 ise atılır; tur kota gibi durur, sohbet «kota» kalır, ertesi gün yeniden denenir. `durum_yaz` artık yalnız gerçek «hata»da sayacı artırır. `HAKEM_SOHBET_TAVANI`=12 (ortam değişkeniyle değişir): bir sohbet bir çalıştırmada en çok 12 hakem isteği yapar, kalan kesit kök kuralıyla gider (12.10'da 145 günün bütün hakem payını yemişti). `gemini-3.5-flash-lite` METIN_MODELLERI ve HAKEM_MODELLERI'ne beşinci model olarak eklendi (ses+JSON hakem isteğiyle 14.10'da denendi, 200). Altı sohbetin sayacı `--hata-sifirla` ile sıfırlandı.
+- **Test:** 55/55 (2 yeni: tavan, yoğunluk; 2 eski test beş modele uyarlandı). Yedek: `yedek/dokum_py_oncesi_20261014_1235.py`, `yedek/test_sor_oncesi_20261014_1235.py`.
+- **Canlı doğrulama:** 12:2x'te tur elle yeniden başlatıldı, 503 sürüyordu → `kota=131: A-01: modeller geçici yoğun (HTTP 503)`, `hata=[]`, görev sonucu 0x0.

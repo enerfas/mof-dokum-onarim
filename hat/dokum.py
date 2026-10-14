@@ -24,10 +24,12 @@ from ortak import KOK, VERI, DURUM, gunluk, oku_json, simdi, yaz_json, yaz_metin
 import kota
 
 TRANSKRIPT = "gemini-3.5-transcribe"
+# 14.10.2026: gemini-3.5-flash-lite ücretsiz katmanda açık (13.10 metin, 14.10 ses+JSON hakem isteğiyle ölçüldü);
+# kendi günlük kotası var — B ve hakem için beşinci model.
 METIN_MODELLERI = ["gemini-3.8-flash", "gemini-3.5-flash",
-                  "gemini-3-flash-preview", "gemini-3.1-flash-lite"]
+                  "gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
 HAKEM_MODELLERI = ["gemini-3.1-flash-lite", "gemini-3-flash-preview",
-                   "gemini-3.8-flash", "gemini-3.5-flash"]
+                   "gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
 KULLANIM_LOG = KOK / "logs" / "gemini_kullanim.log"
 ISTEM = (Path(__file__).parent / "istem_ses.txt").read_text(encoding="utf-8")
 _getaddrinfo = socket.getaddrinfo
@@ -43,6 +45,17 @@ socket.getaddrinfo = _ipv4
 
 class KotaDoldu(RuntimeError):
     pass
+
+
+class Yogunluk(KotaDoldu):
+    """Denenecek modellerin hepsi art arda HTTP 503 («high demand») verdi. 14.10.2026: tek ses modeli
+    (3.5-transcribe) sabah tur başında kapanınca altı sohbet «kullanılabilir model kalmadı» diye «hata» sayıldı;
+    üç hatada sohbet kalıcı atlandığı için geçici Google yoğunluğu sohbeti kaybettirebiliyordu. Kota gibi
+    ele alınır: tur durur, sohbet «kota» kalır, hata sayılmaz, ertesi gün yeniden denenir."""
+
+
+class HakemTavani(RuntimeError):
+    """Bir sohbet bu çalıştırmada HAKEM_SOHBET_TAVANI hakem isteğini doldurdu; kalan kesitler kök kuralıyla gider."""
 
 
 # A/C (ses dökümü) parçasında dakika başına en çok sözcük. Ölçüm 09.10.2026, 38 sağlam parça: ortanca 78, en çok 95;
@@ -517,6 +530,8 @@ class Istekci:
             raise KotaDoldu(f"{adim}: kullanılabilir modellerin günlük kotası doldu")
         if okuma_engeli:
             raise OkumaEngeli(f"{adim}: kullanılabilir model kalmadı (finishReason=RECITATION)")
+        if modeller and all(self.ardisik_503.get(m, 0) >= 1 for m in modeller):   # her modelin son denemesi 503
+            raise Yogunluk(f"{adim}: modeller geçici yoğun (HTTP 503), sonraki çalışmada yeniden denenir")
         raise RuntimeError(f"{adim}: kullanılabilir model kalmadı")
 
 
@@ -759,6 +774,9 @@ def hakem_kimlik(c):
 
 HAKEM_EN_AZ_OY = 2      # kullanıcı 11.10.2026 «iki hakem uyuşsun»: karar için iki ayrı model aynı seçeneği seçmeli
 HAKEM_EN_COK_OY = 3     # ilk ikisi ayrışırsa üçüncü sorulur; üçü de ayrıysa kesit çözülmeden kalır, yeniden sorulmaz
+# 14.10.2026: 12.10'da 145 (642 fark) günün bütün hakem payını tek başına yedi, ardından gelen üç sohbet hiç hakem
+# görmedi. Bir sohbet bir çalıştırmada en çok bu kadar hakem isteği yapar; kalan kesitler kök kuralıyla gider.
+HAKEM_SOHBET_TAVANI = int(os.environ.get("HAKEM_SOHBET_TAVANI", "12"))
 
 
 def hakem_oyu(yanit, secenek):
@@ -833,6 +851,7 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
             sonuc.pop("sebep", None)
             yaz_json(yol, sonuc)
         return sonuc
+    istek = 0
     for bas in range(0, len(sorular), HAKEM_GRUP):
         grup = sorular[bas:bas+HAKEM_GRUP]
         try:
@@ -864,6 +883,9 @@ def hakemlik(istemci, ses, sure, klasor, uzlasi, cozulmedi, b_model=None):
                 modeller = [m for m in hakem_model_sirasi() if m not in oy_veren]
                 if not soran or not modeller:
                     break
+                if istek >= HAKEM_SOHBET_TAVANI:
+                    raise HakemTavani(f"sohbet başına {HAKEM_SOHBET_TAVANI} hakem isteği doldu")
+                istek += 1
                 model, cevap = istemci.sor(
                     None, f"hakem-{bas//HAKEM_GRUP+1}" + (f"/{tur+1}" if tur else ""), modeller,
                     json_cevap=True,
@@ -903,7 +925,9 @@ def durum_yaz(n, deger, hata=None, kullanim=None):
         kayit["gemini_token_toplami"] = {k: sum(x.get("usageMetadata", {}).get(k, 0) or 0 for x in kullanim)
                                           for k in ("promptTokenCount", "candidatesTokenCount", "totalTokenCount")}
     if hata:
-        kayit["hata_sayisi"] = kayit.get("hata_sayisi", 0) + 1
+        # 14.10.2026: yalnız gerçek hata sayılır; kota/yoğunluk durması sayılmaz (üç hatada sohbet kalıcı atlanıyor).
+        if deger == "hata":
+            kayit["hata_sayisi"] = kayit.get("hata_sayisi", 0) + 1
         kayit["son_hata"] = str(hata)[:500]
     kayit["guncelleme"] = simdi()
     yaz_json(DURUM, durum)
