@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-14 12:28:49 | tarandı=[] | döküm_tamam=[] | taslak=[] | hata=[] | kota=131: A-01: modeller geçici yoğun (HTTP 503), sonraki çalışmada yeniden denenir | yayınlanan=[] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 133:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=0 | TOPLAM döküm 32/150, taslak 33, onay bekleyen 120
+Son çalıştırma: 2026-10-15 10:34:09 | tarandı=[] | döküm_tamam=[] | taslak=[] | hata=[] | kota=131: A-01: modeller geçici yoğun (HTTP 503), sonraki çalışmada yeniden denenir | yayınlanan=[] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 133:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=0 | TOPLAM döküm 32/150, taslak 33, onay bekleyen 120
+
 
 
 
