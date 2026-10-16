@@ -530,8 +530,11 @@ class Istekci:
             raise KotaDoldu(f"{adim}: kullanılabilir modellerin günlük kotası doldu")
         if okuma_engeli:
             raise OkumaEngeli(f"{adim}: kullanılabilir model kalmadı (finishReason=RECITATION)")
-        if modeller and all(self.ardisik_503.get(m, 0) >= 1 for m in modeller):   # her modelin son denemesi 503
-            raise Yogunluk(f"{adim}: modeller geçici yoğun (HTTP 503), sonraki çalışmada yeniden denenir")
+        # Her model ya son denemesinde 503 verdi ya da günlük kotası doldu (16.10: 127 B-02 — 3.5-flash-lite 503, öbürleri
+        # kotada — «hata» sayılmıştı): geçici durum, kota gibi ele alınır.
+        if (modeller and any(self.ardisik_503.get(m, 0) >= 1 for m in modeller)
+                and all(self.ardisik_503.get(m, 0) >= 1 or m in self.kota_kapali for m in modeller)):
+            raise Yogunluk(f"{adim}: modeller geçici yoğun (HTTP 503) ya da kotada, sonraki çalışmada yeniden denenir")
         raise RuntimeError(f"{adim}: kullanılabilir model kalmadı")
 
 

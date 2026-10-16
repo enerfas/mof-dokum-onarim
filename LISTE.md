@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-15 10:34:09 | tarandı=[] | döküm_tamam=[] | taslak=[] | hata=[] | kota=131: A-01: modeller geçici yoğun (HTTP 503), sonraki çalışmada yeniden denenir | yayınlanan=[] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 133:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=0 | TOPLAM döküm 32/150, taslak 33, onay bekleyen 120
+Son çalıştırma: 2026-10-16 11:44:57 | tarandı=[] | döküm_tamam=[131, 130, 129] | taslak=[] | hata=['128: B-06: kullanılabilir model kalmadı (finishReason=RECITATION)', '127: B-02: kullanılabilir model kalmadı'] | kota=125: B-00: kullanılabilir modellerin günlük kotası doldu | taslak 131: bolumleme: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 133:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=4 | TOPLAM döküm 35/150, taslak 33, onay bekleyen 120
+
 
 
 

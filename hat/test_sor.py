@@ -597,6 +597,11 @@ class SorTest(unittest.TestCase):
             with self.assertRaises(dokum.Yogunluk):
                 self.istekci.sor(None, "A-00", ["m1"], None)
         self.assertTrue(issubclass(dokum.Yogunluk, dokum.KotaDoldu))
+        # 16.10 / 127 B-02: biri 503, öbürü kotada → yine yoğunluk (hata değil)
+        self.istekci.kota_kapali.add("m2")
+        with patch.object(dokum.urllib.request, "urlopen", side_effect=sahte):
+            with self.assertRaises(dokum.Yogunluk):
+                self.istekci.sor(None, "B-02", ["m1", "m2"], "istem")
         with patch.object(dokum, "DURUM", self.klasor / "durum.json"):
             dokum.durum_yaz(7, "kota", dokum.Yogunluk("yoğun"))
             self.assertEqual(dokum.oku_json(self.klasor / "durum.json")["7"].get("hata_sayisi", 0), 0)
