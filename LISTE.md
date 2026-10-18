@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-10-17 11:25:30 | tarandı=[] | döküm_tamam=[128, 127, 125, 124] | taslak=[131] | hata=[] | kota=123: B-00: kullanılabilir modellerin günlük kotası doldu | taslak 130: bolumleme: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 133:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 131:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=5 | TOPLAM döküm 39/150, taslak 34, onay bekleyen 120
+Son çalıştırma: 2026-10-18 12:07:39 | tarandı=[] | döküm_tamam=[123, 122, 121, 119] | taslak=[130, 129, 128, 127, 125, 124, 123, 122, 121, 119] | hata=[] | kota=117: A-01: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[125, 124, 123, 122] elle=[145:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 136:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 133:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 131:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 130:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 129:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 128:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 127:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 121:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 119:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=16 | TOPLAM döküm 43/150, taslak 44, onay bekleyen 116
+
 
 
 
