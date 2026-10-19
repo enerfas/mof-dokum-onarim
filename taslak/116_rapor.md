@@ -1,0 +1,62 @@
+# 116. bölüm taslak raporu
+
+- Başlık önerisi: **116. Dergâh Sohbeti — Kader, Muhabbet ve Hayat**
+- Mevcut yazı(lar): [27346]
+- Bölüm/paragraf/kelime: 20 / 83 / 6636
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.73**
+- «…» (belirsiz): 48
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: []
+- Özette metinde geçmeyen özel ad: yok
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Ve Cenab-ı Hak duayı kabul eder, etmez.
+- Ben dua ettim Cenab-ı Hak tecelli ettirmedi diyemez bir kul.
+- Ve Allah'a Allah'tan bir şey istendiğinde ya Cenab-ı Hak ona bu dünyada ya da ahirette tecelli ettirir.
+- Ama Cenab-ı Hak'ın bu noktada kaderdir derken cebri değildir.
+- Hadis-i şerifte diyor ki birbirlerinize pardon özür dilerim.
+- Allah Resulü de diyor ki soruyor sahabe ya Resulullah temiz ağızla dua nedir?
+- Allah'ın öyle kulları vardır ki bir şeye yemin etse Cenab-ı Hak tecelli ettirir.
+- Allah'ın öyle kulları vardır ki Cenab-ı Hak onların dualarını hiç geri çevirmez.
+- Ve Cenab-ı Hak onun diline getirir.
+- O ama bir yakaza halinde, ama bir hal aleminde, ama rüya aleminde ama normal işte namazını kılarken, ama oturup bir çekerken zikrullah yaparken, ama gecenin yarısında, ama gündüzün ortasında Cenab-ı Hak onu aklına getirmiş.
+- Evet Cenab-ı Hak bir şeyi sebep eder.
+- Cenab-ı Hak muhakkak ki duaları kabul edendir.
+- Cenab-ı Hak muhakkak ki bize bizden yakındır.
+- Ve Cenab-ı Hak her türlü fiiliyata da yakındır.
+- Veyahut da o esnada Cenab-ı Hak onun gönlüne kalbine ilham eder.
+- Cenab-ı Hak onları kabul etmeme noktasında değildir.
+- İrademizle geldiğimiz için Cenab-ı Hak bize sevap verecek.
+- Resulullah Sallallahu Aleyhi ve Sellem Hazretleri Hz.
+- Ehlibeyti sevmek imandandır hadis-i şerif.
+- Başka bir hadis-i şerifte Allah onları nurdan minberler üzerine oturtturur.
+- Biz bu hadis-i şerifi kendimize hedefliyoruz.
+- Tasavvuf Resulullah Sallallahu Aleyhi ve Sellem'i sevmektir.
+- Bizim için din Resulullah Sallallahu Aleyhi ve Sellem'i sevmektir.
+- Biz Resulullah Sallallahu Aleyhi ve Sellem Hazretleri'ni Allah için seviyoruz.
+- Resulullah Sallallahu Aleyhi ve Sellem Hazretleri'ni Allah için sevmektir.
+- Resulullah da Sallallahu Aleyhi ve Sellem Hazretleri kul geçmiş peygamberler de kul veliler de kul.
+- Şimdi Cenab-ı Hak Cenab-ı Resulullah Bedir ashabından bahsederken bırakın onları diyor onlar Bedir ashabı.
+- Zaman onları imtihan edecek Cenab-ı Hak.
+- Cenab-ı Hak kün demiş kün deyin bak kün.
+- Yani zannediyorsunuz ki Cenab-ı Hak kün dedi.
+- Ondan önce de Cenab-ı Hak'ın yarattığı bir şey yoktu diyemeyiz ki.
+- Cenab-ı Hak bütün her şeyi yok eder var eder yeniden yaratır.
+- Ama ben genelde birinci derecede Kur'an-ı Kerim meali bol miktarda hadis ondan sonra tefsir hadisle tefsirin arasında fıkıh yani işin temel noktasını fıkıh okumuşumdur kendime yetecek kadar.
+- Hadis okumuşumdur kendime yetecek kadar.
+- İşte Hazreti Resulullah'tan sallallahu aleyhi ve sellem'den bahsederken asker arkadaşı gibi bahsediyor.
+- Cenab-ı Hak der ki zikredenin etrafına 10 tane melek inecek ona dua edecek devamlı.
+- Etrafında 10 tane melek var. 10 tane meleğin duasını kabul Cenab-ı Hak onların duasını kabul etmeyecek olsaydı melekleri emrettirip zikredenin etrafına oturtturur muydu?
+- Ama ne diyor Cenab-ı Hak hadisi kudside kim beni zikrinden dolayı bir şey istemeye zaman kalmaz bir şey isteyemezse ben onun ihtiyaçlarını mekanın kendim hallederim.
+- Hazreti Resulullah'tan sallallahu aleyhi ve sellem hazretlerinden bahsederken gönüllerini sere sere, içlerini doldura doldura salatü selam getirmiyorlarsa Peygamber sallallahu aleyhi ve sellem hazretlerinin hidayetiyle hidayetlenmemiş.
+- Cenab-ı Hak cümleşine Hazreti Mevlana'ya bakarken bir kimse Kur'an'ı bilmiyorsa, sünneti bilmiyorsa, hadisleri bilmiyorsa sünnetteki kastım o.
+- Benim açımdan bir hadis şerhi olarak bakarsan hadis şerhi.
+- O yüzden kardeşlere ilk önce Kur'an-ı Kerim'in meali bol bol hadis ve fıkıh okuyun önce.
+- Peygamber sallallahu aleyhi ve sellem hazretlerinin … alakalı hadis-i şerifi net açık.
+- O hadis-i şerif açık.
+- E bu hadis-i şerif açık mı açık?
+- Hazreti Resulullah sallallahu aleyhi ve sellem hazretleri ne görse derviş dervişin adabıdır.
+- Ben rüyamda böyle böyle gördüm efendim ne buyurursunuz?
+- Resulullah sallallahu aleyhi ve sellem hazretleri mevsimin ilk yağmurunu böyle hücrelerinde hissetmek isterdi demek ki soyunurdu üstünü yağmur üstüne yağardı.
+- O hallerle hallenemesen dahi hadis-i şerif var.

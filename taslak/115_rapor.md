@@ -1,0 +1,56 @@
+# 115. bölüm taslak raporu
+
+- Başlık önerisi: **115. Dergâh Sohbeti — Zikrullah, Tevazu ve Mehdiyet**
+- Mevcut yazı(lar): [27347]
+- Bölüm/paragraf/kelime: 18 / 67 / 5203
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.81**
+- «…» (belirsiz): 11
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: ['Ben başladım la ilahe illallah la ilahe illallah la ilahe illallah la ilahe illallah la ilahe illallah.', '… böyle hararetlendi.', 'Yani benim de canım sıkılıyor adama çünkü.', 'Şeyh Efendi döndü.', 'Oğlum sen şeyhin adam aynen öyle dedi.', 'Oğlum sen şeyhin dedin adamı dahi rüyanda görmedin dedi.', 'Bana döndü öyle değil mi Mustafa Efendi?', 'Ne alaka dedim ben.', 'Hemen … böyle.', 'Döndü tamam mı?', 'Efendim bir sefer sırt sırta gördüm.', 'Oğlum yüzünü söylüyor sana dedi.', 'Yüzünü.', 'Yok efendim görmedim dedim.', 'Oğlum sen nereye velilik yapacaksın, nereye mürşidlik yapacaksın?', 'Senin daha şeyhin mürşid değil dedi.', 'Buz gibi oldu ortalık.', 'Bir anda böyle indi.', 'Dedim ki adama içimden dedim ki adam kurtardı kendini.', 'Şimdi şeyhlik yapıyor yalnız ha.', '… o esnada kurtardı ama nefis insanı tutmuyor.', 'Şimdi gene kendince şeyhlik yapıyor.', "Rüyasında dahi rüyasında dahi Hazreti Resulullah'ı görmekten uzak, hazreti peygamberleri görmekten uzak, hazreti sahabe efendilerimizi görmekten uzak, hazreti pir efendilerimizi görmekten uzak, hazreti velileri görmekten uzak insanların çıkıp insanların önünde mürşitlik yapmaları, mehdiyim demeleri kadar Allah muhafaza eylesin.", "Herhalde Allah'ın gücüne giden başka bir şey olmaz.", 'Allah muhafaza eylesin.', 'Bunlar psikolojik problemleri olan hasta grip hastası gibi.', 'Bunları hasta mesafesinden göreceksin.', 'Bunların akılları gelip gidiyor.', 'Hasta.', "Bugün mehdiyim der, yarın şeytanım der, yarın peygamberim der, ertesi gün İbrahim'im ben der.", 'Ertesi gün elinde bir siyah kaplı kitap aha bana indirilen kitap der.', 'Yazar kendisi bir de.', "Ondan sonra da der ki benim Kur'an'ın tefsiri der.", 'Ben kitap gelmedi bana der.', 'Bunların hepsi de ama hepsi de rahatsız.', 'Eğer gerçekten rahatsızlıklarından böyle yapıyorlarsa ki birkaç tanesi rahatsız onlar sorumlu değil aklı yok.', 'Arkasından gidenlere yazık.', 'Yok hayır.', 'Rahatsızlık değil de nefsinden böyle yapıyorsa bunlar sorumlu.', 'Onlar ahirette onun hesabını nasıl verecekler?', 'Yetmiyormuş gibi bir de ümmetin hesabına yükleniyorlar.', 'Etrafında insanlar var.', 'Etrafındaki insanların hesabını yükleniyorlar.', 'Mehdi para istedi götür.', 'Bir Veli insan bunu altını çizerekten söylüyorum.', 'Bir Veli dervişlerini gütmez.', 'Dervişlerinden para toplamaz.', 'Dervişlerinden para almaz.', 'Böyle bir şey yok.', 'Yok böyle bir şey.', 'Alnının terini yer.', 'Muhammed Mustafa sallallahu aleyhi ve sellem hazretleri alnının terini yedi.', 'Bütün pir efendilerimiz, bütün sahabeler alınlarının terini yedi.', 'Bütün veliler gerçek manada alınlarının terini yerler.', 'Yok böyle bir şey.', 'Para topluyorlar.', 'Dervişleri telefon açıyorlar bana.', 'İşte efendim sizin telefonunuzu bir başkasından aldık şundan bundan aldık.', 'E buyurun kardeşim.', 'İşte bizim velimiz aynen böyle.', 'Birisi diyor ki bizim mehdi efendi aynen bu bana gelen telefon.', 'Bizim Mehdi efendi benden 5 milyar istedi İslami hizmetler için kullanılacakmış.', 'Dedim kardeşim mehdiyse parayı ne yapacak?', 'Veliyse parayı ne yapacak dedim ya.', 'Ne yapacak?', 'Yok böyle bir şey.', 'Alnının terini yiyecek, çalışmasının terini yiyecek.', 'Koşturacak koşturmasının terini yiyecek.', 'Böyle bir şey yok.', 'Allah bizi affetsın.', 'O yüzden kanmayın, aldanmayın.', 'Etrafınıza bunları söyleyin.', 'Bunları tebliğ edin.', 'Tebliğ edin.', 'Veliler para toplamazlar.', 'Veliler para toplamaya çıkmazlar.', 'Veliler dervişlerini para … çalışmazlar.', 'Böyle bir şey yok.', 'Sohbet parayla olmaz, zikrullah parayla olmaz, hizmet parayla olmaz.', 'Yani para toplamaz o kimse kendi nefsine.', 'O Allah ne bahşettiyse olacak.', 'Bizim işimiz para pul değil.', 'Yok böyle bir şey.', 'Adam evini satmış en sonunda götürmüş vermiş.', 'Ahmaksın sen deyince kızdı bana.', 'Böyle bir şey yok.', 'Allah bizi affetsın inşallah.', 'Hakkınızı helal edin.', 'Cenab-ı soruları sorup da cevaplandıramadığım cevaplandıramadıklarım da haklarını helal etsinler inşallah.', 'İnşallah başka bir gece.']
+- Özette metinde geçmeyen özel ad: ['Ayrıca']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Cenab-ı Hak cümlenizi hayırlı eylesin.
+- Ayet-i kerime.
+- Bir kimse bir hadis-i şerif okusa kim 70.000 tevhid çekerse günahkar olsa dahi Allah onu cennetine koy hadis-i şerifini okusa benim kelamdır.
+- Benim kelam ne güzel kaladır hadis-i kudsîsini okusa kim dese ki zikrin en faziletlisi la ilahe illallah'tır.
+- Bu hadis-i şerifleri ve bu hadis-i kudsîleri okusa ve otursa o kimse la ilahe illallah demiş olsa Cenab-ı Hak onun o zikrini kabul etmeyecek mi?
+- Cenab-ı Hak onun zikrini reddetti, reddedecek.
+- Siz bilmediklerinizi ehli zikre sorunuz ayet-i kerimesinin tecelliyatıdır.
+- Ona bir üstat gerekliyse Cenab-ı Hak onun yolunu açar.
+- Kibrinden dolayı Cenab-ı Hak onu lanetledi.
+- Direkt ayet-i kerimeye bağlar.
+- Hani Cenab-ı Hak der ya Bakara'da hac farizasını yerine getirdikten hemen sonra atalarınızı ağzınızdan daha şiddetli bir şekilde Allah'ı zikredin.
+- Buyur Allah'ım emrine geldim, sana geldim.
+- Ve böyle bir ibadete ettikten sonra Cenab-ı Hak diyor ki nefsine uyma, şeytana uyma, benliğine uyma.
+- Ve Cenab-ı Hak ayet-i kerimede devam ediyor.
+- Ayet-i kerime devam ediyor ikinci tarafı.
+- Bakın devam ettiriyor Cenab-ı Hak.
+- Resulullah Sallallahu Aleyhi ve Sellem Hazretleri bunu reddettirmemiş.
+- Bir hadis var.
+- O nefsinden konuşmadı diyor Cenab-ı Hak.
+- O diyor ki ya Resulullah Sallallahu Aleyhi ve Sellem'e ben diyor ahirette vereceklerini dünyadayken ver dedim diyor.
+- Zaten Cenab-ı Hak dememiş mi şah damarınızdan daha yakınım diye.
+- Bu Allah'ın zikrinin o ayet-i kerimeyi inkar etmek gibi karşı gelmektir.
+- Kaldı ki Hazreti Resulullah Sallallahu Aleyhi ve Sellem Hazretleri bütün arz la ilahe illallah deyinceye kadar savaşmakla emrolundum derken burada la ilahe illallah kelime-i tayyibesine hizmet ettiğini açıkça beyan ederken velileri zikrin üzerinde görmek, velileri zikrin üzerine gölgeymiş gibi koymak çok hoş bir şey değil.
+- Geçmiş peygamberlerin hükmünü kaldırıp yeni bir hüküm koydu Cenab-ı Hak.
+- Ardından Cenab-ı Hak Tevrat'ı gönderdi.
+- Ayet-i kerime.
+- Birisi ya Rabbi beni affeyle deyince Cenab-ı Hak onu öyle mi diyecek?
+- Evet bu bir hadis-i kudsî aklında kaldığı kadarıyla Teberani'de geçiyor bu büyük bir yani ihtimalle.
+- Ben ona tavsiye ettim böyle bir hadis-i kudsî var bunu yaz. re- şeye davetiyeye. diye.
+- İnşallah Cenab-ı Hak vakit bahşetsin de bunu okuduğum yerden inşallah net şeyiyle beraber ravisiyle, geçen kitabıyla beraber inşallah o kardeşe de bildireceğiz.
+- Evet bu hadis-i kudsî.
+- Cenab-ı Hak bazı şeyleri kendi üzerine alır, kendi emanına alır.
+- Cenab-ı Hak bir şekilde buna senet verir.
+- Mesela bununla alakalı, bu hadis-i kudsiyle alakalı o açıklamasında geniş bir açıklama var orada.
+- Cenab-ı Hak inşallah buldurturacak.
+- Bununla alakalı hem ayet var hem hadisler var.
+- Bir iki hadis söyleyince ya böyle olmaz deyince ondan sonra da mail döşeniyorlar bana.
+- Kim la ilahe illallah muhammedün resulullah dediği halde onu küfürle itham ederse bir kimse kendisi ehli küfür olur diye hadis-i şerif var.
+- Biz ümmet-i Muhammed'in Allah'ı sevmesini, resulullah'ı sevmesini, Kur'an'ı sevmesini, İslam'ın hâkim olmasına hizmet ediyoruz.
+- Derdimiz resulullah sallallahu aleyhi ve sellem hazretlerinin sünnet-i seniyyelerine ihya etmek.
+- İnsanlar resulullah sallallahu aleyhi ve sellem hazretlerini sevsinler.
+- O zamanlar öyle bir Cenab-ı Hak bahşetmiş demek ki lütfetmiş.
+- Resulullah'ı sallallahu aleyhi ve sellem'i rüyanda gördün mü dedi ona.
