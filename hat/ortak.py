@@ -19,6 +19,12 @@ VERI = KOK / "veri"
 DURUM = KOK / "durum.json"
 KILIT = KOK / "durum.lock"
 GUNLUK = KOK / "logs" / "hat.log"
+# Ek liste (site taraması 23.10.2026, hat/ek_liste.py): Dergâh 1–150 dışındaki yazılar 1001'den numaralanır.
+EK_BASLANGIC = 1001
+
+
+def ek_mi(n) -> bool:
+    return int(n) >= EK_BASLANGIC
 
 
 def gunluk() -> logging.Logger:

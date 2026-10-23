@@ -100,13 +100,16 @@ def bas_son_kirp(cs: list[str]) -> tuple[list[str], list[str], list[str]]:
     return cs, bas, son
 
 
-def bolumleme_iste(n: int, cs: list[str]) -> dict:
+def bolumleme_iste(n: int, cs: list[str], ek_baslik: str | None = None) -> dict:
     liste = "\n".join(f"{i}\t{c}" for i, c in enumerate(cs))
-    istem = ("Aşağıda Mustafa Özbağ Efendi'nin bir Dergâh sohbetinin numaralı cümleleri var. Metni konu değişimlerine göre "
+    tur = "bir Dergâh sohbetinin" if ek_baslik is None else f"«{ek_baslik}» başlıklı sohbetinin"
+    bicim = (f"başlık önerisi \"{n}. Dergâh Sohbeti — Konu, Konu ve Konu\" biçiminde ≤ 80 karakter.\n" if ek_baslik is None else
+             "başlık önerisi ≤ 80 karakter (kullanılmayacak, yalnız rapora yazılır); giriş özetinde konuşmacıyı her yerde "
+             "«Mustafa Özbağ Efendi» diye an, yalnız «Efendi» deme.\n")
+    istem = (f"Aşağıda Mustafa Özbağ Efendi'nin {tur} numaralı cümleleri var. Metni konu değişimlerine göre "
              "8-20 bölüme ayır. Metni DEĞİŞTİRME, yalnız bölüm başlangıç cümlesi numaralarını ve başlıkları ver.\n"
              "Kurallar: ilk bölüm 0'dan başlar; numaralar artan; başlık ≤ 60 karakter, Türkçe, konuşmada geçen kavramlarla; "
-             "giriş özeti 2-3 cümle, konuşmada OLMAYAN hiçbir bilgi, isim, âyet künyesi ekleme; "
-             f"başlık önerisi \"{n}. Dergâh Sohbeti — Konu, Konu ve Konu\" biçiminde ≤ 80 karakter.\n"
+             "giriş özeti 2-3 cümle, konuşmada OLMAYAN hiçbir bilgi, isim, âyet künyesi ekleme; " + bicim +
              'Yalnız JSON: {"giris":"...","baslik_onerisi":"...","bolumler":[{"ilk_cumle":0,"baslik":"..."}]}\n\n' + liste)
 
     def gecerli(j):
@@ -169,7 +172,20 @@ def h3(b: str) -> str:
 AYIRAC = '<!-- wp:separator -->\n<hr class="wp-block-separator has-alpha-channel-opacity"/>\n<!-- /wp:separator -->\n\n'
 
 
-def html_kur(n, video, giris, bolumler, belirsiz, tarih) -> str:
+def video_semasi(video, ad, aciklama, slug, yukleme) -> str:
+    ld = {"@context": "https://schema.org", "@type": "VideoObject",
+          "@id": f"https://mustafaozbag.com/{slug}/#video-{video}", "name": ad, "description": aciklama,
+          "thumbnailUrl": [f"https://img.youtube.com/vi/{video}/maxresdefault.jpg", f"https://img.youtube.com/vi/{video}/hqdefault.jpg"],
+          "contentUrl": f"https://www.youtube.com/watch?v={video}", "embedUrl": f"https://www.youtube.com/embed/{video}",
+          "publisher": {"@type": "Organization", "name": "Mustafa Özbağ Efendi", "url": "https://mustafaozbag.com"},
+          "inLanguage": "tr", "isFamilyFriendly": True}
+    if len(yukleme) == 8 and yukleme.isdigit():
+        ld["uploadDate"] = f"{yukleme[:4]}-{yukleme[4:6]}-{yukleme[6:]}T00:00:00Z"
+    return ("<!-- mof:videoobject-schema -->\n<!-- wp:html -->\n<script type=\"application/ld+json\">"
+            + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n<!-- /wp:html -->\n")
+
+
+def html_kur(n, video, giris, bolumler, belirsiz, tarih, ek=None) -> str:
     out = p(f"<strong>{html.escape(imla(giris), quote=False)}</strong>")
     out += (f'<!-- wp:embed {{"url":"https://www.youtube.com/watch?v={video}","type":"video","providerNameSlug":"youtube",'
             f'"responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"}} -->\n<figure class="wp-block-embed '
@@ -183,9 +199,16 @@ def html_kur(n, video, giris, bolumler, belirsiz, tarih) -> str:
     out += AYIRAC
     if belirsiz:
         out += p("<em>«…» ile gösterilen yerler kayıtta kesin olarak anlaşılamayan kısımlardır.</em>")
-    kaynak = f"Mustafa Özbağ Efendi, {n}. Dergâh Sohbeti" + (f" ({tarih})" if tarih else "")
-    out += p(f"<strong>Kaynak:</strong> {html.escape(kaynak, quote=False)} | "
-             f'<strong>Seri:</strong> <a href="{SERI_ADRES}">Dergâh Sohbetleri</a>')
+    if ek is None:
+        kaynak = f"Mustafa Özbağ Efendi, {n}. Dergâh Sohbeti" + (f" ({tarih})" if tarih else "")
+        out += p(f"<strong>Kaynak:</strong> {html.escape(kaynak, quote=False)} | "
+                 f'<strong>Seri:</strong> <a href="{SERI_ADRES}">Dergâh Sohbetleri</a>')
+        return out.rstrip() + "\n"
+    # Ek liste: başlık değişmez; kaynak satırı yazının kendi başlığıyla, seri bağı yalnız Dergâh serisindeyse.
+    kaynak = f"Mustafa Özbağ Efendi, «{ek['baslik']}»" + (f" ({tarih})" if tarih else "")
+    seri = (f' | <strong>Seri:</strong> <a href="{SERI_ADRES}">Dergâh Sohbetleri</a>' if ek.get("dergah") else "")
+    out += p(f"<strong>Kaynak:</strong> {html.escape(kaynak, quote=False)}{seri}")
+    out += "\n" + video_semasi(video, ek["baslik"], imla(giris), ek.get("slug", ""), ek.get("yukleme", ""))
     return out.rstrip() + "\n"
 
 
@@ -241,7 +264,7 @@ def bolum_kur(n: int, bolumleme_dosyasi: Path | None = None, yeniden: bool = Fal
     elif bol_yol.exists():
         bolumleme = oku_json(bol_yol)
     else:
-        bolumleme = bolumleme_iste(n, cs)
+        bolumleme = bolumleme_iste(n, cs, (env.get("ek") or {}).get("baslik"))
     bolumleme["bolumler"] = [x for x in bolumleme["bolumler"] if int(x["ilk_cumle"]) < len(cs)]
     if not bolumleme["bolumler"]:
         raise RuntimeError(f"{n}: kırpma sonrasında bölüm kalmadı")
@@ -260,7 +283,10 @@ def bolum_kur(n: int, bolumleme_dosyasi: Path | None = None, yeniden: bool = Fal
     ayet = [c for c in cs if AYET_ADAYI.search(c)]
     video = env["video"]
     baslik = bolumleme.get("baslik_onerisi") or f"{n}. Dergâh Sohbeti"
-    govde = html_kur(n, video, giris, bolumler, belirsiz, kayit_tarihi(meta))
+    ek = None
+    if env.get("ek"):
+        ek = dict(env["ek"], yukleme=str(meta.get("yukleme_tarihi") or meta.get("upload_date") or ""))
+    govde = html_kur(n, video, giris, bolumler, belirsiz, kayit_tarihi(meta), ek)
     yaz_metin(TASLAK / f"{n}.html", govde)
     rapor = {"bolum": n, "baslik_onerisi": baslik, "bolum_sayisi": len(bolumler), "paragraf": len(konusmaci),
              "kelime": sum(len(x.split()) for x in konusmaci), "sadakat_yuzde": oran, "belirsiz": belirsiz,

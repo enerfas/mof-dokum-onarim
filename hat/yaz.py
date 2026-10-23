@@ -107,6 +107,21 @@ def taslak_yuku(n, baslik_degissin):
     return alanlar
 
 
+SOZLUK_KUTUSU = re.compile(r"<!-- mof:glossary-related -->\s*<!-- wp:paragraph -->.*?<!-- /wp:paragraph -->", re.S)
+
+
+def ek_uygula(alanlar, yedek):
+    """Ek liste yazısı: mevcut sözlük kutusu korunur, dolu Rank Math açıklamasına dokunulmaz."""
+    kutu = SOZLUK_KUTUSU.search(yedek["wp_posts"].get("post_content") or "")
+    if kutu:
+        govde = alanlar["content"]
+        i = govde.find("<!-- mof:videoobject-schema -->")
+        alanlar["content"] = (govde[:i] + kutu.group(0) + "\n\n" + govde[i:]) if i >= 0 else (govde.rstrip() + "\n\n" + kutu.group(0) + "\n")
+    if (yedek["wp_postmeta"].get("rank_math_description") or "").strip():
+        alanlar["meta"].pop("rank_math_description", None)
+    return alanlar
+
+
 def ozet_yaz(pid, yedek, alanlar, baslik_degissin):
     eski = yedek["wp_posts"]
     print(f"pid={pid}; mevcut başlık={eski['post_title']}; slug={eski['post_name']}")
@@ -209,6 +224,8 @@ def yaz(n, kuru=False, kuru_zorla=False, zorla_pid=None):
     alanlar = taslak_yuku(n, baslik_degissin)
     aralik = IstekAraligi()
     yedek = yedek_verisi(pid, aralik)
+    if env.get("ek"):
+        alanlar = ek_uygula(alanlar, yedek)
     ozet_yaz(pid, yedek, alanlar, baslik_degissin)
     if kuru:
         print("Kuru çalışma: POST ve yedek dosyası yok")

@@ -11,7 +11,7 @@ import re
 import sys
 import unicodedata
 
-from ortak import DURUM, KOK, kilit, oku_json, simdi, yaz_json, yaz_metin
+from ortak import DURUM, KOK, ek_mi, kilit, oku_json, simdi, yaz_json, yaz_metin
 from onay import onay_kaydet
 from yaz import yaz
 
@@ -184,7 +184,11 @@ def calistir(adet=6, kuru=False, liste_yaz=True):
         if len(sonuc["yayinlanan"]) >= adet:
             continue
         try:
-            onay_kaydet(n, pid, True, "otomatik — kullanıcı izni 29.09.2026")
+            if ek_mi(n):
+                # Ek liste: başlık değişmez; kullanıcı 23.10.2026 «Hepsi otomatik».
+                onay_kaydet(n, pid, False, "otomatik — ek liste, kullanıcı izni 23.10.2026")
+            else:
+                onay_kaydet(n, pid, True, "otomatik — kullanıcı izni 29.09.2026")
             if yaz(n) != 0:
                 raise RuntimeError("yaz() başarısız döndü; yazım veya doğrulama hatası")
             karar_yaz(n, "yayinlandi")

@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 import sys
 
-from ortak import KOK, DURUM, gunluk, kilit, oku_json, yaz_metin
+from ortak import KOK, DURUM, ek_mi, gunluk, kilit, oku_json, yaz_metin
 from tara import ONCELIK, tara_bolumler
 from dokum import KotaDoldu, bolum_isle
 from kur import bolum_kur
@@ -27,13 +27,19 @@ def secilecekler(durum, liste, adet):
             bolumler[n] = r
     sirali = sorted(bolumler.values(), key=lambda r: (ONCELIK[r["kategori"]], -r["bolum"]))
     gruplar = ([], [])
+    ek = []
     for r in sirali:
         kayit = durum.get(str(r["bolum"]), {})
         adim = kayit.get("adim", {}).get("dokum", "bekliyor")
         if (r["kategori"] != "saglam" and adim != "pilot" and
             (adim in ("bekliyor", "gereksiz", "kota") or
              (adim == "hata" and kayit.get("hata_sayisi", 0) < 3))):
-            gruplar[0 if r["bolum"] in gerekli_bolumler else 1].append(r["bolum"])
+            if ek_mi(r["bolum"]):
+                ek.append(r["bolum"])
+            else:
+                gruplar[0 if r["bolum"] in gerekli_bolumler else 1].append(r["bolum"])
+    # Ek liste (site taraması, kullanıcı 23.10.2026): Dergâh 1–150'den SONRA, en çok okunan önce.
+    gruplar[1].extend(sorted(ek))
     return gruplar
 
 
@@ -96,7 +102,7 @@ def main():
         kurulan = []
         for n in sorted((int(k) for k, v in durum.items()
                          if v.get("adim", {}).get("dokum") == "tamam" and v.get("adim", {}).get("kur") != "tamam"),
-                        reverse=True):
+                        key=lambda n: (ek_mi(n), -n if not ek_mi(n) else n)):
             try:
                 bolum_kur(n)
                 kurulan.append(n)
@@ -110,12 +116,16 @@ def main():
         if oto_sonuc["hata"]:
             hata.append(f"otoyayın {oto_sonuc['hata']}")
         durum = oku_json(DURUM)
-        say = lambda adim, deger: sum(1 for v in durum.values() if v.get("adim", {}).get(adim) == deger)
+        say = lambda adim, deger: sum(1 for k, v in durum.items()
+                                      if not ek_mi(int(k)) and v.get("adim", {}).get(adim) == deger)
+        ek_say = lambda adim: sum(1 for k, v in durum.items() if ek_mi(int(k)) and v.get("adim", {}).get(adim) == "tamam")
+        ek_toplam = sum(1 for k in durum if ek_mi(int(k)))
         metin = (f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | tarandı={taranacak} "
                  f"| döküm_tamam={tamam} | taslak={kurulan} | hata={hata} | kota={kota} "
                  f"| {otoyayin_ozet(oto_sonuc)} "
                  f"| evren_istek={istek_sayisi() - evren_baslangic} "
-                 f"| TOPLAM döküm {say('dokum', 'tamam')}/150, taslak {say('kur', 'tamam')}, onay bekleyen {say('onay', 'bekliyor')}")
+                 f"| TOPLAM döküm {say('dokum', 'tamam')}/150, taslak {say('kur', 'tamam')}, onay bekleyen {say('onay', 'bekliyor')}"
+                 + (f" | EK LİSTE döküm {ek_say('dokum')}/{ek_toplam}, yayında {ek_say('yazim')}" if ek_toplam else ""))
         ozeti_yaz(metin)
         dizin_uret()
         print(metin)

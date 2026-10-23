@@ -20,7 +20,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
-from ortak import KOK, VERI, DURUM, gunluk, oku_json, simdi, yaz_json, yaz_metin
+from ortak import KOK, VERI, DURUM, ek_mi, gunluk, oku_json, simdi, yaz_json, yaz_metin
 import kota
 
 TRANSKRIPT = "gemini-3.5-transcribe"
@@ -1037,8 +1037,8 @@ def main():
     args = p.parse_args()
     if sum((args.yalniz_uzlasi, args.yalniz_hakem, args.hata_sifirla)) > 1:
         p.error("--yalniz-uzlasi, --yalniz-hakem ve --hata-sifirla birlikte kullanılamaz")
-    if any(n < 1 or n > 150 for n in args.bolumler):
-        p.error("Bölüm 1–150 arasında olmalı")
+    if any(n < 1 or (n > 150 and not ek_mi(n)) for n in args.bolumler):
+        p.error("Bölüm 1–150 arasında (ya da ek liste numarası) olmalı")
     if args.hata_sifirla:
         hata_sifirla(args.bolumler)
         return 0
