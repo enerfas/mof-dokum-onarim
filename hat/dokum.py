@@ -700,7 +700,7 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
         gecici = klasor / f"_{ad}.mp3"
         try:
             try:
-                if (harf in "AC" and derinlik < 2
+                if (harf in "AC" and derinlik < 3
                         and any((klasor / f"{ad}{ek}.txt").is_file() for ek in "ab")):
                     # Önceki çalışmada bölünmüş: bütünü yeniden isteme (yine MAX_TOKENS olur, kota boşa gider)
                     raise MaxTokens(f"{ad}: önceki çalışmada bölünmüştü")
@@ -736,8 +736,8 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
                     print(f"{istemci.n} {ad.replace('_', '-')}: boş döküm, altyazıya göre konuşma yok — boş kabul edildi",
                           flush=True)
                     metin, model = "", TRANSKRIPT
-                elif harf not in "AC" or derinlik >= 2:
-                    raise RuntimeError(f"{ad}: iki kez bölündükten sonra "
+                elif harf not in "AC" or derinlik >= 3:
+                    raise RuntimeError(f"{ad}: üç kez bölündükten sonra "
                                        f"{'MAX_TOKENS' if isinstance(e, MaxTokens) else 'boş döküm'}") from e
                 else:
                     yari = uzunluk / 2

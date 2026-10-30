@@ -1,0 +1,51 @@
+# 75. bölüm taslak raporu
+
+- Başlık önerisi: **75. Dergâh Sohbeti — İhlas, Muhabbet, Sünnet ve Aşure**
+- Mevcut yazı(lar): [28546]
+- Bölüm/paragraf/kelime: 9 / 66 / 5457
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.54**
+- «…» (belirsiz): 1
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: []
+- Özette metinde geçmeyen özel ad: ['Ayrıca']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Kadınlar kocalarından memnun iseler Cenab-ı Hak onlara kocalarını verecek.
+- Ben Resulullah'ı seviyorum, o da beni sevsin.
+- Resulullah'ı Resulullah için sever.
+- Resulullah onu için sever onu.
+- O arkadaş diyormuş ki ben sadece Kur'an'a bakarım, sünnet-i Resulullah'a bakmam.
+- Bir kimse Peygamber Sallallahu Aleyhi ve Sellem hazretlerinin hadis-i şeriflerini reddediyorsa, onun sünnetini reddediyorsa, ashabın söylediklerini ve sünnetlerini reddediyorsa tartışmaya, konuşmaya, onunla fikir münazarasında bulunmaya hiç gerek yok.
+- Peygamber ne yaptıysa heva-i hevesinden yapmadı diyor Cenab-ı Hak.
+- Ayet-i kerime attı.
+- O benim emrimi yerine getirdi diyor, ayet-i kerime.
+- O zaman Resulullah Sallallahu Aleyhi ve Sellem hazretleri namazını kaza ederken Allah'ın emriyle kaza etti.
+- Şu devletimize Cenab-ı Hak hidayet ettirdiği kimseler ile yönetilmeyi nasip etsin.
+- Ve o kimse Allah için hareket ediyorsa Cenab-ı Hak ona isabet ettirir.
+- Ve Resulullah Sallallahu Aleyhi ve Sellem hazretleri devletin bu noktada devletlerin İslami yönetim açısından eksik kusurlu olacağını söylemiş zaten.
+- Aşure Resulullah sallallahu aleyhi ve sellem hazretlerine aşure günü oruç tutmanın hükmü sorulunca geçmiş senenin günahına kefaret olur dedi.
+- Çünkü başka bir hadis-i şerifte Cenab-ı Resulullah diyor ki gelecek senenin gelecek senenin günahları da affolur.
+- Mesaj Mesaj TV'de bu hadis-i şerifi naklediyor ve naklederken de diyor ki yani buna diyor büyük günahlar dahil değildir diyor.
+- Peygamber sallallahu aleyhi ve sellem hazretleri bu hadis-i şerifi böyle söylemiş.
+- Buhârî'den Müslim'den de rivayet etmişler aynı hadis-i şerifi.
+- Çünkü Cenab-ı Hak diyor ki o heva-i hevesinden konuşmadı.
+- O yüzden dedi Cenab-ı Hak sen atmadın ben attım.
+- Çünkü kendi ağzından Resulullah sallallahu aleyhi ve sellem hazretleri diyor ki peygamberin haram ettiğini de Allah haram etmiştir.
+- Yine İbni Abbas aşure gününde oruç tutmanın hükmü sorulunca Resulullah sallallahu aleyhi ve sellem hazretlerinin faziletini umarak bu günden başka bir günde veya bu aydan Ramazan ayı ramazan ayı da dahil başka bir ayda oruç tuttuğunu bilmiyorum.
+- Cenab-ı Hak ilk ruhundan ve nurundan yarattığı ilk şeyi aşure günü yaratmış.
+- Cenab-ı Hak aşure gününe özel bir gün, özel bir ehemmiyet vermiş.
+- O yüzden Cenab-ı Resulullah diyor ki o muharrem'de öyle bir gün vardır ki Allah bir kavmi o gün affetmiştir ve başka bir kavmi de o gün affedecektir.
+- Resulullah sallallahu aleyhi ve sellem hazretleri, ramazan'dan sonra hiçbir günün diğerinden üstün olduğunu araştırmazdı ancak aşure günü hariç.
+- Yine İbni Abbas diyor ki ramazan ayı ve aşure günü hariç oruç tutma bakımından hiçbir günün diğerine üstünlüğü yoktur buyurdu.
+- Cenab-ı Hak umduklarımıza nail eylesin.
+- Gerçekten bütün kardeşler hem Bursa'dakiler hem Bursa dışındakiler büyük bir gayretle, emekle, çabayla dergahımıza sahip çıkıp gerçekten Cenab-ı Hak'ka hamdolsun takdire şayan bir hizmet noktamız var.
+- En son kapalı spor salonundaki hizmet olsun oradaki gecemiz ve ondan önce ve ondan sonraki gecelerde ve buradaki derslerde hem haftalık derslerde hem aylık derslerde hamdolsun Cenab-ı Hak'ka arkadaşlarının katılımları, arkadaşlarının bu noktada gayretleri, çabaları takdire şayan bir şey.
+- Cenab-ı Hak inşallah hep beraber kol kola el ele kendi yolunda yürümeyi yardım etsin, nasip etsin.
+- Cenab-ı Hak'ka hamdolsun bugüne kadar içimizde işte ehli tasavvufa yakışmayacak böyle ağır şeyler yaşanmadı, kötü şeyler yaşanmadı.
+- Muhafaza etti Cenab-ı Hak.
+- Cenab-ı Hak bundan sonra da inşallah bu tip çalışmalarda, bu tip noktalarda birleşmeyi ve beraber yürümeyi nasip etsin.
+- Siz Allah'ı sevdirmede, Resulullah'ı sevdirmede, tasavvufu sevdirmede çok ileri adımlar atmak zorundasınız ve bir misyon yüklendiniz benimle beraber.
+- Cenab-ı Hak bizi utandırmasın inşallah.
+- Cenab-ı Hak bizleri korusun inşallah.
+- O yüzden derslerden, toplantılardan, hizmetlerden bıkmadan, usanmadan Cenab-ı Hak yol yürüyenlerden eylesin.
