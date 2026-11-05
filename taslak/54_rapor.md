@@ -1,0 +1,52 @@
+# 54. bölüm taslak raporu
+
+- Başlık önerisi: **54. Dergâh Sohbeti — İbadetler, Ahlak ve Güncel Meseleler**
+- Mevcut yazı(lar): [28976]
+- Bölüm/paragraf/kelime: 14 / 71 / 5798
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.74**
+- «…» (belirsiz): 37
+- Çıkarılan açılış: ['Selamünaleyküm.']
+- Çıkarılan kapanış: ['…']
+- Özette metinde geçmeyen özel ad: ['Ayrıca']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Bir hadis-i şerifte Peygamberimiz sallallahu aleyhi ve sellem aşağıdakilerin fakirliğe sebep olduğunu belirtiyor.
+- Böyle bir hadis-i şerif bu noktada ben hiç okumadım ama nerede okuduysa bu kardeşimiz kim bu soruyu yazan?
+- Peygamber sallallahu aleyhi ve sellem hazretleri hadis-i şerifte bir doğurmak üzere devenin üzerine bindirirseniz erkeğiniz size işte beraber olmak isterse siz erkeğinize tabi olun.
+- Ondan sonra doğurmaya gidin diye hadis-i şerif var.
+- Ayet-i kerimesinde bahsedilen topluluktan olmak için gayret ediyoruz dersek acaba çok büyük veya yanlış … olur muyuz?
+- Bu noktada bir kimse eğer ki etrafına, hanımına, çocuğuna, eşine, arkadaşına, dostlarına işte iş arkadaşlarına etrafında çevresinde bu noktada tebliğ edebileceği insanlara ayet-i kerimenin dairesinde hayra, iyiye, doğruya, güzele tebliğ ediyorsa bu ayet-i kerimenin vaaz ettiği işi yapmış olur.
+- O zaman hani sorumlusunuz elinizin altındakilerden diyor ya hadis-i şerifte elinizin altındakilerden sorumlusunuz.
+- Ve kendisini hani siz ölmeden önce kendinizi hesaba çekiniz hadis-i şerif var ya insan kendisini hesaba çekecek önce.
+- Hemen hadis-i şerifi söylüyorum.
+- Bir başkasından duyduğunu bir başkasına aktarman sana yalan olarak yeter diyor hadis-i şerif.
+- Hadis-i şerifi diyor ki duyduklarınızı başkasına aktarmanız size yalan olarak yeter.
+- Ya hadis mi naklediyorsun ya?
+- Gıybet, dedikodu, iftira, yalan hadis-i şerif var hadis-i şerif.
+- Medine-i Münevvere'de Resulullah sallallahu aleyhi ve sellem hazretlerinin huzurunda devam ediyorlar.
+- Tasavvuf Resulullah sallallahu aleyhi ve sellem hazretlerinin sünnetlerini ihya etmekte ışık olmaktır.
+- Onunla alakalı bir sürü ayet hadisler var.
+- Hani hemen diyorlar ya bu konuda ayet hadis yok ya kardeşim.
+- Onu yasaklayacak olan işte israf noktasından sağlığa zarar noktasından bir sürü ayet hadis var.
+- Ayişe validemiz diyor ki biz o zamanlarımızda dahi makul bir şekilde soyunup Resulullah'ın yatağına yatardık.
+- … validemiz diyor ki biz her gece soyunup Resulullah'ın yatağına yatardık.
+- Var mı hadis?
+- Allah Kur'an'ı indirmiş Resulullah'a da onu yaşatmış Ve vaaz ettirmiş.
+- Resulullah dinden eksik mi bıraktı?
+- Resulullah sallallahu aleyhi ve sellem hazretleri de beyan etmiş.
+- Yani din adına birisi ben bu ayet-i kerimeyi kaldırdım diyemez.
+- Din adına birisi ben bu hadis-i şerifi kaldırdım diyemez.
+- Biz şimdi bu ayet-i kerimeleri yok mu saydık?
+- Hadis-i şerifte ahir zamanda bunların hayvandan daha aşağı bir mahluk olacağını söylüyor.
+- Resulullah Sallallahu Aleyhi ve Sellem Hazretleri.
+- Yani için daralıyor böyle ki açtın böyle hadis kitabını aynen diyor ki bunu anlatıyor Allah Resulü Sallallahu Aleyhi ve Sellem Hazretleri.
+- Onu hacamat bakın hadis-i şeriflerde Peygamber Sallallahu Aleyhi ve Sellem Hazretlerinin kendi üzerinde yaptırdığı veya tavsiye ettiği her şey ibadet hükmündedir.
+- Allah sizi inandırsın Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinin mucizesini yaşıyorum.
+- Biz Resulullah Sallallahu Aleyhi ve Sellem …
+- Buhari ve Müslim'de geçiyor bu hadis-i şerif.
+- Ve hadis-i kutsi de söyleniyor.
+- Orada bulunan herkesi bağışladım, affettim diyor Cenab-ı Hak.
+- Cenab-ı Hak diyor ki onlar beni gördüler mi?
+- Cenab-ı Hak bu meclisleri çoğaltsın, arttırsın, derinleştirsin, yükseltsin inşallah.
+- Cenab-ı Hak bizleri muhafaza eylesin inşallah.
