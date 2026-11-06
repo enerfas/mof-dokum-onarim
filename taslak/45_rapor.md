@@ -1,0 +1,52 @@
+# 45. bölüm taslak raporu
+
+- Başlık önerisi: **45. Dergâh Sohbeti — Müminlik, Rehberlik ve Anne Baba Hakkı**
+- Mevcut yazı(lar): [29051]
+- Bölüm/paragraf/kelime: 13 / 62 / 5101
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.61**
+- «…» (belirsiz): 8
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: []
+- Özette metinde geçmeyen özel ad: yok
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- İşte bazı ulema hadis-i şeriflerden çıkardıkları var. 40'a, 50'ye, 60'a çıkaranlar var. 300'e çıkaranlar var.
+- Kumar orada bahsediliyor mu o hadis-i şerifte?
+- Kumar var da o hadis-i şerifte dokuz tane.
+- Yok o başka bir hadis-i şerifte.
+- Başka bir hadis-i şerifte var.
+- Yani bu hadis-i şerif ben şimdi tek hadis-i şerif orada bunu aktarabilirim ama aklıma gelmedi.
+- Ama değişik işte o hadis-i şerifler toparlanınca günah-ı kebairler çoğalıyor.
+- Çünkü Peygamber Sallallahu Aleyhi ve Sellem Hazretleri bir hadis-i şerifte diyor ki her sultanın bir sınırı var.
+- O zaman bir kimse iyi mümin olma yoluna gidecekse haramları yani yasaklanan hem Kur'an'la hem de hadis-i şeriflerle sünnet-i Resulullah'la hem ashabın içtihadıyla, ashabın sünnetiyle haram olduğuna dair katı, katı, kesin emirlerle yasaklanmış olan şeylerden uzak duracak.
+- Tabii bunu böyle bir hadis diyenler de olmuş.
+- Böyle bir hadis yok demişler.
+- Gerçekten de Buhari'de, Müslim'de, Tirmizi'de böyle bir hadis yok.
+- Ama hadis değildir.
+- Siz hadis ilmini kendi başınıza okursanız bir yere kadar gidersiniz.
+- Ama gerçekten böyle hadis ilmine vakıf olacaksanız gidip bir hadis aliminden oturup ders almak zorundasınız.
+- İmam Buhari gitmiş 7 yaşında oturmuş babasının önünde, dedesinin önünde hadis okumuş. 14 yaşındayken işte bilmem hangi alimin hadis kitabını hıfzetmiş.
+- O zaman bir kimse hadis okuyacaksa gidecek o hadis şeyhinden oturup ders alacak.
+- Şimdi diyebilir miyiz ki biz kardeşim hadis şeyhin yoksa hadis şeyhin gerek yok.
+- Cenab-ı Hak yardım eder.
+- Daha ağır hadis-i şerif var da söylemeyeyim.
+- Ama sizi Kur'an ve sünnetten uzaklaştırma manasında hadis-i şerifler var.
+- Buhari'de geçer veya hadis kitaplarının fitneler babında geçer.
+- Kim Allah'ı zikrediyorsa onun etrafına Cenab-ı Hak en az en az bir tane koruyucu melek verir.
+- Zikirle alakalı hemen bir tane hadis okuyayım ondan sonra birkaç tane de başka hadis okuyacağım inşallah.
+- Kim bu hadis-i şerifi özellikle söylüyorum bunu okuyorum.
+- Geçen hafta cumartesi günü Cenab-ı Hak bunu tecelli ettirdi benim üzerimde.
+- Hadis-i şerif aynen tecelli etti.
+- Söz Resulullah Sallallahu Aleyhi ve Sellem Hazretlerine ait.
+- Cenab-ı Hak cumartesi günü hem böyle kalktım işte sabahleyin ondan sonra işte ondan uğraştım oradan gittim dükkana Cenab-ı Hak tecelli ettirdi.
+- Sohbetlerde inşallah bundan sonra birkaç tane hadis-i şerif ya edeplerle alakalı ya da haramlarla alakalı birkaçar tane hadis-i şerif inşallah koymaya çalışacağım her ders bundan sonra inşallah.
+- İnşallah bundan sonra bu noktada böyle edeplerle ve haramlarla alakalı hadis-i şerifleri inşallah okumaya gayret edeceğiz.
+- … edeple alakalı, anne baba hakkıyla alakalı bir üç dört tane inşallah hadis-i şerif var.
+- Cenab-ı Hak biz insana ana babasına iyilik etmesini emretti.
+- Dönüşünüz de banadır. buyurur.
+- Buyurdular ki müstahab olan vaktinde kılınan namaz.
+- Bu ayet-i kerime ashabtan birisi için indirilmiş.
+- Bu mesele duyulup Cenab-ı Hak bu ayet-i kerimeyi indirir.
+- Abdullah İbn-i Ömer şöyle buyurmuştur.
+- Kıymetli kardeşler bu mevzuyla alakalı bütün hadis kitaplarında edeple, adapla alakalı hadis kitaplarında anne babaya hürmet, hizmet, anne babaya saygı, sevgi bununla alakalı hadisler en başta.
