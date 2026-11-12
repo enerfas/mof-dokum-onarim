@@ -61,6 +61,8 @@ class HakemTavani(RuntimeError):
 # A/C (ses dökümü) parçasında dakika başına en çok sözcük. Ölçüm 09.10.2026, 38 sağlam parça: ortanca 78, en çok 95;
 # 147'nin A_00'ı 526 (27 dakikaya 14.480 sözcük) — çökmüş A, B'nin doğru dökümünü «az» diye reddettiriyordu.
 AC_EN_COK_SOZ_DK = 200
+AC_ALT_EN_AZ = 100     # altyazıda en az bu kadar sözcük varsa «neredeyse boş» denetimi çalışır
+AC_ALT_ORAN = 0.25     # A/C sözcüğü altyazınınkinin bu oranının altındaysa reddedilir
 
 
 class MaxTokens(RuntimeError):
@@ -606,6 +608,22 @@ def altyazi_zamanlari(klasor):
     return cikti
 
 
+def kardes_seyrek(klasor, ad, derinlik, uzunluk, sinir=15.0):
+    """Üç kez bölünmüş boş parçanın (ad) kök parçasındaki öbür dilimler de seyrek mi?
+
+    Kök = ad'ın bölünme harfleri atılmış hâli (C_01bba → C_01), süresi uzunluk * 2**derinlik. Kökün daha önce
+    yazılmış bütün alt dilimlerindeki sözcükler (üst dilim dosyaları da sayılır, yani fazla sayım → temkinli)
+    dakikada `sinir` sözcükten azsa True. Ölçüm 12.11.2026, bölüm 36: ~14 dakikalık kökte 35 sözcük; A da aynı
+    aralıkta 39 sözcük bulmuştu. Hiç kardeş dosyası yoksa karar verilmez (False)."""
+    kok = ad[:len(ad) - derinlik]
+    dosyalar = [d for d in klasor.glob(f"{kok}?*.txt") if d.stem != ad]
+    if not dosyalar:
+        return False
+    sozcuk = sum(len(words(d.read_text(encoding="utf-8"))) for d in dosyalar)
+    dakika = uzunluk * (2 ** derinlik) / 60
+    return dakika > 0 and sozcuk / dakika < sinir
+
+
 def konusma_seyrek(zaman, sure, bas, uzunluk):
     """Altyazı zamanlarına göre bu aralıkta konuşma seyrek mi (zikir/sessizlik)? Ölçüt: aralığın altyazı
     yoğunluğu kaydın ortalamasının %70'inden az (ölçüm 07.10.2026: zikir dilimleri %10–67, konuşma %85+).
@@ -721,6 +739,17 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
                     print(f"{istemci.n} {ad.replace('_', '-')}: döküm reddedildi — dakikada {hiz:.0f} sözcük, bölünerek yeniden",
                           flush=True)
                     raise MaxTokens(f"{ad}: döküm çökmüş (dakikada {hiz:.0f} sözcük)")
+                alt_soz = sum(k for t, k in altyazi_zamanlari(klasor) if bas <= t < bas + uzunluk)
+                if harf in "AC" and alt_soz >= AC_ALT_EN_AZ and len(words(metin)) < AC_ALT_ORAN * alt_soz:
+                    # 12.11.2026 (10: A-tam «Amin. Amin.», 45 dk kayıt, altyazı 1587 sözcük): A/C neredeyse boş dönerse
+                    # B'nin doğru dökümü «çok» diye reddedilir ve bölüm her gün «model kalmadı» diye düşer.
+                    red = klasor / "_red"
+                    red.mkdir(exist_ok=True)
+                    yaz_metin(red / f"{ad}_{len(list(red.glob(ad + '_*.txt'))):02d}.txt",
+                              f"# çok az: {len(words(metin))} sözcük, altyazı {alt_soz}\n{metin.strip()}\n")
+                    print(f"{istemci.n} {ad.replace('_', '-')}: döküm reddedildi — {len(words(metin))} sözcük, "
+                          f"altyazıda {alt_soz}; bölünerek yeniden", flush=True)
+                    raise BosDokum(f"{ad}: döküm neredeyse boş")
             except OkumaEngeli:
                 if harf != "B" or not konusma_seyrek(altyazi_zamanlari(klasor), sure, bas, uzunluk):
                     raise
@@ -734,6 +763,15 @@ def metinleri_uret(istemci, ses, sure, klasor, harf, a_kelime=0):
                     # Kayıt sonundaki zikir/sessizlik: döküm modeli boş döner (17: C-02b). Altyazı da o aralıkta
                     # seyrekse parça boş kabul edilir; konuşma varken boş dönerse aşağıda bölünerek yeniden denenir.
                     print(f"{istemci.n} {ad.replace('_', '-')}: boş döküm, altyazıya göre konuşma yok — boş kabul edildi",
+                          flush=True)
+                    metin, model = "", TRANSKRIPT
+                elif (harf in "AC" and derinlik >= 3   # 12.11 (36: C-01bbb): zikir kuyruğunda model döngüye de girer (MAX_TOKENS)
+                      and kardes_seyrek(klasor, ad, derinlik, uzunluk)
+                      and sum(k for t, k in altyazi_zamanlari(klasor) if bas <= t < bas + uzunluk) < AC_ALT_EN_AZ):
+                    # 12.11.2026 (36: C-01bba): kaydin ikinci yarisi zikir, altyazi butun kayitta seyrek oldugu icin
+                    # konusma_seyrek karar veremiyor. Ayni ust parcanin obur dilimleri de neredeyse bossa bos kabul edilir.
+                    print(f"{istemci.n} {ad.replace('_', '-')}: {'MAX_TOKENS' if isinstance(e, MaxTokens) else 'boş döküm'}, "
+                          f"komşu dilimler de seyrek — boş kabul edildi",
                           flush=True)
                     metin, model = "", TRANSKRIPT
                 elif harf not in "AC" or derinlik >= 3:

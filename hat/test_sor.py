@@ -341,10 +341,10 @@ class SorTest(unittest.TestCase):
 
         with patch.object(dokum, "parcala", side_effect=parcala), \
              patch.object(dokum.urllib.request, "urlopen", side_effect=[
-                 self.cevap("baş taraf", ses=True),
+                 self.cevap("baş taraf " * 200, ses=True),   # 12.11: A/C «neredeyse boş» denetimi altyazıyla kıyaslar
                  self.cevap(parts=False)]) as ac:
             metin = dokum.metinleri_uret(self.istekci, ses, 20 * 60, self.klasor, "C")
-        self.assertEqual(metin.strip(), "baş taraf")
+        self.assertEqual(metin.strip(), ("baş taraf " * 200).strip())
         self.assertEqual(ac.call_count, 2)                      # boş parça bölünüp yeniden istenmedi
         self.assertEqual((self.klasor / "C_01.txt").read_text(encoding="utf-8").strip(), "")
 

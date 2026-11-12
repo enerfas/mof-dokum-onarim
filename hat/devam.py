@@ -118,13 +118,16 @@ def main():
         durum = oku_json(DURUM)
         say = lambda adim, deger: sum(1 for k, v in durum.items()
                                       if not ek_mi(int(k)) and v.get("adim", {}).get(adim) == deger)
+        # 12.11.2026 sef: yalniz taslagi kurulmus olanlar onay bekler (dokulmemisler sayilmaz; 86 yaniltiyordu)
+        onay_bekleyen = sum(1 for k, v in durum.items() if not ek_mi(int(k))
+                            and v.get("adim", {}).get("kur") == "tamam" and v.get("adim", {}).get("onay") == "bekliyor")
         ek_say = lambda adim: sum(1 for k, v in durum.items() if ek_mi(int(k)) and v.get("adim", {}).get(adim) == "tamam")
         ek_toplam = sum(1 for k in durum if ek_mi(int(k)))
         metin = (f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | tarandı={taranacak} "
                  f"| döküm_tamam={tamam} | taslak={kurulan} | hata={hata} | kota={kota} "
                  f"| {otoyayin_ozet(oto_sonuc)} "
                  f"| evren_istek={istek_sayisi() - evren_baslangic} "
-                 f"| TOPLAM döküm {say('dokum', 'tamam')}/150, taslak {say('kur', 'tamam')}, onay bekleyen {say('onay', 'bekliyor')}"
+                 f"| TOPLAM döküm {say('dokum', 'tamam')}/150, taslak {say('kur', 'tamam')}, onay bekleyen {onay_bekleyen}"
                  + (f" | EK LİSTE döküm {ek_say('dokum')}/{ek_toplam}, yayında {ek_say('yazim')}" if ek_toplam else ""))
         ozeti_yaz(metin)
         dizin_uret()
