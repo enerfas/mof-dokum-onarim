@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-11-14 11:19:24 | tarandı=[] | döküm_tamam=[5] | taslak=[144, 36, 5] | hata=['taslak 31: 31: sadakat %98.84 < %99'] | kota=4: A-01aa: modeller geçici yoğun (HTTP 503) ya da kotada, sonraki çalışmada yeniden denenir | yayınlanan=[] elle=[144:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 36:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 5:envanterde tek yazı yok (0); belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=6 | TOPLAM döküm 105/150, taslak 105, onay bekleyen 3 | EK LİSTE döküm 0/115, yayında 0
+Son çalıştırma: 2026-11-15 11:35:02 | tarandı=[] | döküm_tamam=[4, 96, 33] | taslak=[96, 33, 4] | hata=['taslak 31: 31: sadakat %98.84 < %99'] | kota=15: A-00: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[] elle=[144:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 96:envanterde tek yazı yok (0); A/B veya A/C örtüşmesi %85 altında veya rapor yok; son iki paragrafta hâtime işareti var, 36:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 33:envanterde tek yazı yok (0), 5:envanterde tek yazı yok (0); belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 4:envanterde tek yazı yok (0); belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=6 | TOPLAM döküm 108/150, taslak 108, onay bekleyen 6 | EK LİSTE döküm 0/115, yayında 0
+
 
 
 
