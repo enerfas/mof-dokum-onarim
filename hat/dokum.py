@@ -547,8 +547,17 @@ def komut(args):
 def ses_ve_sure(n, klasor, video):
     ses = klasor / "ses.m4a"
     if not ses.exists():
-        komut(["yt-dlp", "--js-runtimes", "node", "-f",
-               "bestaudio[ext=m4a]/bestaudio", "-o", str(ses), f"https://youtu.be/{video}"])
+        try:
+            komut(["yt-dlp", "--js-runtimes", "node", "-f",
+                   "bestaudio[ext=m4a]/bestaudio", "-o", str(ses), f"https://youtu.be/{video}"])
+        except subprocess.CalledProcessError:
+            # 16.11 (146/zn8YA_zEoag): bazı eski videolarda ayrı ses akışı yok, yalnız birleşik format 18 var →
+            # birleşik dosyayı indir, sesi kopyala (yeniden kodlama yok), mp4'ü bırakma.
+            mp4 = klasor / "birlesik.mp4"
+            komut(["yt-dlp", "--js-runtimes", "node", "-f", "18/best[acodec!=none]",
+                   "-o", str(mp4), f"https://youtu.be/{video}"])
+            komut(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4), "-vn", "-c:a", "copy", str(ses)])
+            mp4.unlink()
     meta = oku_json(klasor / "meta.json")
     sure = meta.get("sure_sn")
     if not sure:
