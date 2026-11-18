@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-11-17 12:05:22 | tarandı=[] | döküm_tamam=[146, 114, 111] | taslak=[] | hata=['113: B-03: kullanılabilir model kalmadı', '109: B-00: kullanılabilir model kalmadı'] | kota=107: A-00: kullanılabilir modellerin günlük kotası doldu | taslak 146: bolumleme: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[] elle=[118:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 15:envanterde tek yazı yok (0); A/B veya A/C örtüşmesi %85 altında veya rapor yok; son iki paragrafta hâtime işareti var] | evren_istek=4 | TOPLAM döküm 114/150, taslak 111, onay bekleyen 2 | EK LİSTE döküm 0/115, yayında 0
+Son çalıştırma: 2026-11-18 11:54:52 | tarandı=[] | döküm_tamam=[113, 109] | taslak=[146, 114, 113, 111, 109] | hata=['taslak 31: 31: sadakat %98.84 < %99'] | kota=107: A-00: modeller geçici yoğun (HTTP 503) ya da kotada, sonraki çalışmada yeniden denenir | yayınlanan=[] elle=[146:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 118:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 114:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 113:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 111:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor; A/B veya A/C örtüşmesi %85 altında veya rapor yok, 109:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 15:envanterde tek yazı yok (0); A/B veya A/C örtüşmesi %85 altında veya rapor yok; son iki paragrafta hâtime işareti var] | evren_istek=13 | TOPLAM döküm 116/150, taslak 116, onay bekleyen 7 | EK LİSTE döküm 0/115, yayında 0
+
 
 
 

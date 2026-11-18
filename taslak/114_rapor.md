@@ -1,0 +1,55 @@
+# 114. bölüm taslak raporu
+
+- Başlık önerisi: **114. Dergâh Sohbeti — Arefe, Kurban ve Dervişlik**
+- Mevcut yazı(lar): [27348]
+- Bölüm/paragraf/kelime: 20 / 67 / 5238
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.77**
+- «…» (belirsiz): 25
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: ['Böyle sabahları kalktığınızda üç ihlas bir Fatiha okuyun böyle etrafınıza.', 'Kalkın üç ihlas bir Fatiha okuyun.', 'İşte size bir iyiliği düşen bir kimsenin ruhaniyetine Üç ihlas bir Fatiha okuyun. borçlusun.', 'Borçlu olduğun adamların ruhaniyetine Üç ihlas bir Fatiha oku.', 'Kime?', 'Alacaklı olduğun insanların ruhaniyetine.', 'Ya Rabbi onların işlerini asan eyle bana borçlarını ödesin.', 'Benim de işimi asan eyle ben de bu borçları borçlu olduğum insanların işlerini ödeyeyim.', 'Borçlu olduğunuz kimselerin ruhaniyetlerine okuyun üç ihlas bir Fatiha.', 'Neden?', 'Ya borçlusun ona.', 'Hiç olmazsa senden ona bir sevap gitsin.', 'Mahşere gittiğinizde evet ya Rabbi ben benim buna borcum vardı ben vaktinde ödeyemedim.', 'Yapamadım.', 'Olmadı.', 'Okuyun ona.', 'Cenab-ı hak hamdolsun devam edelim hâlâ da.', 'Devam ederim ben.', 'Borçlu olduklarıma, alacaklı olduklarıma, derviş kardeşlere.', 'Derviş olduğumdan beri.', 'Okuyun.', 'Ne olacak sabahları otobüse gidiyorsunuz … bunu okuyun.', 'Yolda gidiyorsunuz okuyun.', 'İnsanların üzerine ruhaniyetlerini okuyun kardeşlerinize, arkadaşlarınıza, evlerinize, eşlerinize, çocuklarınıza, gelecek zürriyetlerinize, annelerinize, babalarınıza, üstatlarınıza, velilere, peygamberlere okuyun.', 'Onların ruhaniyetleriyle bir ilişkiniz olsun.', 'Hediye edin.', 'Fatiha kadar büyük hediye var mı?', 'İhlas-ı şerif kadar büyük hediye var mı?', "Fatiha'yı küçümsüyoruz biz.", 'Allah bizi affetsin.', 'Onları okuyun.', 'Sıkıntıda mısınız okuyun.', 'Birisiyle alakalı bir probleminiz var ya üzmüşün adamı işte.', 'Geçiyor demişim zamanında dememişim oku ona.', 'Oku ya işini asan eyle işini bol eyle de.', 'Dua et.', 'Allah ona yardım etsin.', 'Birbirlerinize yaptığınız dua geçecek ya.', 'Geçer dualar işte.', 'Allah bizi onlardan eylesin.', 'E bunu okuyayım artık.', "Yunak'tan ve Akşehir'deki dervişlerin bize ve size selamları varmış. inşallah.", 'Allah razı olsun inşallah.']
+- Özette metinde geçmeyen özel ad: ['Ardından']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Cenab-ı Hak …
+- Kurban ile alakalı ve arefe günü ile alakalı bir iki hadis okuyalım inşallah.
+- Cenab-ı Hak cümlemizi muhafaza eylesin.
+- Hazreti Peygamber Sallallahu Aleyhi ve Sellem'e arefe günü oruç tutmanın hükmü sorulunca peygambere geçmiş bir senenin ve gelecek senenin günahlarına kefaret olur buyuruyor.
+- Tirmizi'de ise Peygamber Sallallahu Aleyhi ve Sellem Hazretleri şöyle buyuruyor.
+- Yine Resulullah Sallallahu Aleyhi ve Sellem Hazretleri şöyle buyurur.
+- Bunun üzerine Hazreti Ayşe Radıyallahu Anha Hazretleri Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinin arefe günü oruç tutmak kendisinden önceki senenin günahlarına kefaret olur dediğini işittim dedi.
+- Yine Peygamber Sallallahu Aleyhi ve Sellem Hazretleri: kim arefe günü oruç tutarsa peş peşe iki senenin günahı bağışlanır buyuruyor.
+- Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinin şöyle buyurduğu rivayet edilecektir: Arefe günü oruç tutanın önündeki sene ile geçmiş bir senesinin günahı bağışlanır.
+- Ey Mesruk, sen Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinin arefeyi bin güne denk tuttuğunu işitmedin mi dedi.
+- Yine Beyhaki'nin rivayetinde Hazreti Ayşe validemiz şöyle buyurmuştur.
+- Resulullah Sallallahu Aleyhi ve Sellem Hazretleri arefe gününün orucu bin gün oruç tutmak gibidir dedi.
+- Hazreti Ömer efendimizin oğlu Abdullah'a arefe günü oruç tutmanın hükmünü sorulunca biz ve Resulullah Sallallahu Aleyhi ve Sellem Hazretleri arefe günü orucunu iki senenin orucuna eşit tutuyoruz dedi.
+- Resulullah Sallallahu Aleyhi ve Sellem Hazretlerine arefe günü oruç tutmanın hükmü sorulunca içerisinde bulunduğu sene ile ondan sonraki senenin günahlarını giderir buyurdu.
+- Kurban ile alakalı inşallah bir iki hadis okuyalım.
+- Resul-i Ekrem Sallallahu Aleyhi ve Sellem Hazretleri şöyle buyurdu.
+- Sonra kıyamet günü kurbanın kanı eti ve her şeyiyle getirilir ve yetmiş kat daha fazla ağır olarak mizanına konur buyurdu.
+- Resul-i Ekrem özel olarak Muhammed'in aline genel olarak bütün Müslümanlara şamildir buyurdu.
+- Resul-i Ekrem Sallallahu Aleyhi ve Sellem Hazretleri: babanız İbrahim'in sünnet ve adetidir. buyurdu.
+- Resul-i Ekrem her kılına bir hasene vardır buyurdu.
+- Resul-i Ekrem de evet gününde her bir kılına bir hasene vardır buyurdu.
+- Burada bir hadis daha mesele bitiriyorum.
+- Muhakkak ki zikir halkasına oturanların Cenab-ı Hak bütün günahlarını affeder.
+- Cenab-ı Hak bunlarla savaşanlarla da savaşır.
+- O yüzden Cenab-ı Hak oturup bir kulunun üzerine düşmanlık senaryosu yazmaz.
+- Onun tövbe etmesini bekler ve tövbe etmesini beklediği için Cenab-ı Hak hemen onu azap etmez.
+- Cenab-ı Hak hemen ona düşmanlık beslemez.
+- Kim tövbe ederse Cenab-ı Hak onu affeder.
+- Dervişin ihtiyacını ne diyor Cenab-ı Hak?
+- Cenab-ı Hak sana lazım olanı gönderir.
+- Ne dedi Cenab-ı Hak?
+- Adam iki tane hadis okumuş, üç tane ayet okumuş. allame başımıza.
+- Allah yardım eder ya, neler ödetir cenab-ı hak.
+- O kimse gayret eder, o kimse mücadele eder, o kimse çaba gösterir cenab-ı hak da onun önünü açar.
+- Kim şer düşünüyorsa cenab-ı hak onu şer kapısında bulundurur.
+- Kim kötülüğü düşünürse cenab-ı hak onu kötülük kapısında bulundurur.
+- O yüzden kim Allah adına, Allah için bir ilim tahsil edecekse cenab-ı hak onun kapısını açar, yolunu açar.
+- Cenab-ı hak sizin üzerinizden o kimseye hayır ve hasenatta bulundu.
+- Cenab-ı hak ağacın dalından elma veriyor elmanın dalını vesile etti.
+- Ne diyor ayet-i kerimede iyilikleri Rabbinizden bilin.
+- Bak ne diyor hadis-i şerifte birisi size bir hediye verirse mukabele edin.
+- Büyüklerin adeti hani hadis-i şerif var ya birisi size bir şey yaptığında ona yetecek miktarda dua edin.
