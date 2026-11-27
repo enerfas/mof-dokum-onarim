@@ -1,0 +1,57 @@
+# 1005. bölüm taslak raporu
+
+- Başlık önerisi: **Temizlik Sünneti, Ahde Vefa ve Mehdî Meselesi Üzerine Sohbet**
+- Mevcut yazı(lar): [27204]
+- Bölüm/paragraf/kelime: 16 / 60 / 4959
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.58**
+- «…» (belirsiz): 1
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: ['Üç ihlas bir Fatiha-i Şerife. [sessizlik] Amin...', 'Er-ruha bizati fahri kainat, habibi Hüda, Sevgili Peygamber Efendimiz Sallallahu Aleyhi ve Sellem Hazretlerinin mübarek ruhi şeriflerine.', "Adem Aleyhisselam'dan ikisinin arasında gelmiş geçmiş bütün peygamberi zişan efendilerimizin mübarek ruhi şeriflerine.", 'Ciharı yari güzin Ebubekir Sıddık, Ömer-ül Faruk, Osman-ı Zinnureyn, Ali-yül Murtaza Radıyallahu Anh efendilerimizin, evladı Resulullah, zevcatı Resulullah, ashabı Resulullah, şühedai Resulullah...', "İmamız İmam-ı Azam Ebu Hanife, İmam-ı Şafi, İmam-ı Malik, İmam-ı Hanbeli, İmam-ı Eş'ari, İmam-ı Maturidi, İmam-ı Muhammed, İmam-ı Yusuf, İmam-ı İmamayn Hazretlerinin ruhlarına; Pirimiz Pir Seyyid Abdülkadir Geylani, Seyyid Ahmed el-Rifai, Seyyid Ahmed el-Bedevi, Seyyid İbrahim ed-Düsuki, Şeyh Ebul Hasan el-Şazeli, Şah-ı Nakşibendi Muhammed Bahauddin, Şah-ı Mevlana Celaleddin-i Rumi, Hacı Bektaş-ı Veli, Hacı Bayram-ı Veli, Aziz Mahmud Hüdayi, Halveti, Celveci, Uşşaki, Sümbüli, Şabani, Şeyh Muhyiddin Arabi, bütün piri piran hazretlerinin mübarek ruhi şeriflerine.", 'Geçmiş bütün velilerin, mürşidi kamillerin, evliyaların, aşıkların, sadıkların, muhibban, ehli imanın ruhlarına; yaşayan mürşidi kamillerin, velilerin, evliyaların, aşıkların, sadıkların, muhibban, ehli imanın ruhaniyetlerine.', 'Tarik ailemize, akrabat taallukatımızdan tüm geçenlerin ruhlarına hediye eyledik, vasıl ve hissedar eyle ya Rabbi.', 'Estağfirullah, estağfirullah, estağfirullah el-Azim el-Kerim el-lezi la ilaha illa Hu, el-Hayyel Qayyum ve etubu ileyh.', "Euzu billahi mine'ş-şeytani'r-racim.", "Bismillahi'r-rahmani'r-rahim.", "Eftaluz zikri fa'lem ennehu... [zikir] Hak Muhammedendir Resulullah, cemi el enbiyai vel mürselin velhamdulillahi Rabbil alemin.", 'El Fatiha maas salavat. [sessizlik] Amin.', 'Kessirullah, nesrullah.']
+- Özette metinde geçmeyen özel ad: ['Konuşmasında']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Cenab-ı Hak gündüzünüzü hayırlı eylesin.
+- Sünnet-i Resulullah'a aykırı.
+- Sünnet-i Resulullah'a aykırı.
+- Allah'a verilen sözlere Resulullah sallallahu aleyhi ve sellem hazretlerine verilen sözler işte üstada verilen sözler ne bileyim etrafa arkadaşlarlarına verilen sözler ticarette verilen sözler gibi.
+- Hazret-i Resulullah sallallahu aleyhi ve sellem hazretleri kahkaha ile gülmezdi.
+- Cenab-ı Hak da onların dualarını kabul eder.
+- Hani içinizden öyle birileri vardır ki Allah'ın öyle velileri vardır ki onlar bir şey böyle olacak dese Cenab-ı Hak onu öyle oldurur der diyor.
+- Cenab-ı Hak o hayali o duayı geri çevirmez inşallah.
+- Rabbimiz Mü'minun Suresi 17. ayet-i kerimesinde buyuruyor ki andolsun biz sizin üzerinizde yedi yol yarattık.
+- Biz yarattıklarımızdan habersiz değiliz buyurmakta buradaki yedi yoldan kasıt nedir demiş.
+- Bu normalde insanın kendi üzerini Cenab-ı Hak'ın bu alemin içerisinde yarattığı bugünkü dildeki boyutlarla alakalı.
+- Bugün de öyle kendimce Mehdi ile alakalı az bir şey bir iki hadis okuyayım diye niyetteydim.
+- Mehdi ile alakalı hadis okumaya niyet etmemin bir sebebi bu son kendisine kitap indirilmiş ve kendisine vahyedilmiş olarak gören ve bu noktada kendisine mehdiliğin de ilan edildiğini söyleyen o kimsenin daha önceden böyle mailler geliyordu çok olarak bir tanesi şimdi tekrar mail göndermiş bana.
+- Ben o söylenen konuşulan adına ne diyorlarsa kendileri o dedikleri kitaba Kur'an ve sünnet dairesinde ayet ve hadis ışığında cevap verdim.
+- İsterdim ki cevap olarak da ayet ve hadis konuşulsun.
+- Gerçekten de onu anlamaya gücümüz yetmemiş olabilir ama Cenab-ı Hak apaçık bir Kur'an-ı Kerim göndermiş ve Kur'an-ı Kerim'de hakimiyetin kendisine ait olduğunu söylemiş.
+- Diyecek ki sen burada şu ayet hakkında böyle bir ayet varken buna karşı konuştun.
+- Hakkında böyle bir hadis varken buna karşı konuştun.
+- Hazret-i Resulullah sallallahu aleyhi ve sellem hazretlerinin hadislerinde de var.
+- Her ne kadar Buhari ve Müslim'de Mehdi ile alakalı herhangi bir hadis geçmemiş ise de açık açık söylüyorum bakın Tirmizi'de İmam-ı Hanbel'de işte diğer hadis kitaplarında diğer hadis kitaplarının hepsinde Mehdi ile alakalı hadisler vardır.
+- Amma velakin ben hadis-i şeriflerde beyan edilen Mehdi'yi kabul ediyorum.
+- Hadis-i şeriflerde beyan edilen hadis-i şeriflerde vasıfları ve özellikleri yazılan Mehdi'yi kabul ediyorum.
+- Birisi hadis dalında birisi tefsir dalında birisi fıkıh dalında birisi kimya dalında birisi devlet yönetme noktasında gerçekten zamanın ışığı olabilir.
+- Cenab-ı Hak bana denk getirdi.
+- Hadis-i şeriflerin ışığı altında Kur'an ve sünnet mücadelelerinde en önde koşmuşlar yalınayak.
+- Hadis-i şerifler konuşsun.
+- Bunları özellikle getirdim bu hadis-i şerifleri.
+- Bu bunlar okuyacak olduğum hadis-i şerifler meşhur Cemil Fevaid'den.
+- Ya hadis-i şerif açık Ebu Davud ve Tirmizi.
+- Hazret-i Resulullah sallallahu aleyhi ve sellem Hazretleri şifreli konuşmuyor.
+- Hazret-i Resulullah sallallahu aleyhi ve sellem Hazretleri gizli konuşmuyor.
+- Cenab-ı Hak bugün ben sizin dininizi tamam ettim.
+- İşte hadis meydanda.
+- Ben Kur'an'a ve sünnet-i Resulullah'a, Muhammed-i Mustafa'nın peygamberliğine iman ettim.
+- Allah Resulü sallallahu aleyhi ve sellem Hazretleri buyurdu ki mehdi bendendir.
+- Hazret-i Resulullah sallallahu aleyhi ve sellem Hazretleri 7 yıl diyor.
+- Ebu Davud nakletmiş hadis-i şerifi.
+- Benim bu oğlum Allah Resulü sallallahu aleyhi ve sellem'in buyurduğu gibi seyyiddir.
+- Ve ahlak olarak da Hazret-i Resulullah sallallahu aleyhi ve sellem Hazretleri'nin ahlakından olacak.
+- Arkadaşlar bir tane Müslüman, bir tane mümin bir Müslüman az bir şey düşünse, biraz tefekkür etse, biraz insafı vicdanı varsa, biraz merhameti varsa oturur bakar televizyonda Mehdi'yim diyen o iki zata ve der ki yok bunların ahlakları Hazret-i Resulullah sallallahu aleyhi ve sellem Hazretleri'nin ahlakı değil der.
+- Bu hadis-i şeriflerin üstüne eğer bir mail yazacaklarsa tekrar bana hadis ayet ve hadis olarak yazsınlar.
+- Ama mehdi çıktıktan sonra İsa aleyhisselam'ın geleceğine dair hadis-i şerifler var.
+- Hadis-i şerifler var.
+- Cenab-ı Hak İsa aleyhisselam'ı yeryüzünden indirmekle hem Musevilere cevap verecek, Onlar İsa'yı öldürdüklerini zannediyorlar.

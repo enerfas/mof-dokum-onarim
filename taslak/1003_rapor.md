@@ -1,0 +1,56 @@
+# 1003. bölüm taslak raporu
+
+- Başlık önerisi: **Mustafa Özbağ Efendi: Dünya Hayatı, Hadislerin Önemi ve Zikrullah**
+- Mevcut yazı(lar): [37205]
+- Bölüm/paragraf/kelime: 17 / 52 / 4178
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.81**
+- «…» (belirsiz): 4
+- Çıkarılan açılış: ['Selamünaleyküm.', 'Aleykümselam.']
+- Çıkarılan kapanış: ['Üç ihlas bir Fatiha-i Şerife.', '…']
+- Özette metinde geçmeyen özel ad: ['Konuşmasında']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Cenab-ı Hak ayınızı, yılınızı, gününüzü hayırlı eylesin.
+- Rabb'im nerede Müslümanlara zulmedenler varsa zalimlerden Cenab-ı Hak intikamını alsın.
+- Müslümanların kanını, canını, namusunu, şerefini heder edenleri Cenab-ı Hak yeryüzünde burunlarını sürtsün.
+- Burada yaşadığı işte başka bir hadis-i şerifte de gölgelenmek kadar diyor ya gölgelendi.
+- Cenab-ı Hak nasip ederse koşuşturmaya devam edeceğim.
+- O yüzden normalde hadis-i şerifler veyahut da, eee, sahabenin ayet-i kerimeleri bakış açısı normalde onların en iyi anladıklarına inanıyorum ben.
+- O yüzden ayet-i kerimelerin tefsirlerine baktığımızda ilk tefsirlerde sonrakilerden daha iyi anladıklarını görüyorum.
+- O yüzden hani o ilklerin yolunu tutun hadis-i şerif mucibince yani bakılacak olan şey Kur'an.
+- Muhammed Mustafa'nın sallallahu aleyhi ve sellem hazretlerinin hem fiili hem fikri sünnetleri, hadis-i şerifler sonra, eee, o çok önemli ashabın, ashabın büyüklerinin o ilk Müslüman olanlar, ilk sıkıntıyı çekenler, o ilk cihatlara katılanlar, Hz.
+- Ayet-i kerime indi.
+- Ondan sonra hadis-i şerif olarak herkesin elinde yazılı hadis-i şerifler vardı.
+- Ha bu sonradan çıkan batıcı, emperyalist İslam'mış gibi görünen alim müsveddeleri hadis-i şerifleri inkar ettiler.
+- Bu akşamki 26. nasihatimiz inşallah Zuhruf Suresi ayet 36, 37, 38, 39.
+- Zuhruf ayet 36.
+- Ayet-i kerimeyi tekrar okuyorum.
+- Artık o şeytan her zaman onun arkadaşıdır. 37. ayet.
+- Ayet 38.
+- Ayet 39.
+- Tabii normalde bu ayet-i kerimenin okunuşunda zikir olarak geçiyor.
+- Ama mesela bunun ilk Taberi tefsirine baktığımızda bu ayet-i kerimeyi Taberi bu ayet-i kerimeyi bakın ibare şu tefsirinde.
+- Siz de kafirleri tuttuğunuz yerde öldürün diyor dedim ayet-i kerimede.
+- Küfre düşünce de dedim ayet-i kerime kafirleri gördüğünüz yerde öldürün der dedim.
+- Şimdi bakın ayet-i kerime diyor ki şeytanı onlara musallat kılarız ve şeytan diyor onları doğru yoldan alıkoyarlar.
+- Ayet-i kerime açık.
+- Ayet-i kerimelerini sen üzerinde tecelli ettirmeye çalışan bir Müslümanla alay ediyorsun.
+- Cenab-ı Hakk'ın cevabı ikinci ayet-i kerimede geliyor.
+- Ayet-i kerime açık.
+- Buyurun Kur'an'a uyun kardeşim.
+- Nisa ayet 115.
+- Ayet-i kerime diyor kim kendisine doğru yol apaçık belli olduktan sonra sana doğru yolu göstermişler.
+- Peygamber birçok hadis-i şerif var.
+- Habire her gün her gün ya bir ayet-i kerime ya da bir hadis-i şerif.
+- Kardeş bilmeden inkar ediyorsan işte ayet-i kerime.
+- Bilmeden inkar ediyorsan işte hadis-i şerif.
+- Aa böyle bir ayet-i kerime varmış ya.
+- Bu ayet-i kerimeyi bilmiyordum.
+- Ya böyle bir hadis-i şerif olduğunu bilmiyordum.
+- Bir tanesi demedi ya özür dilerim böyle bir ayet-i kerime varmış diye.
+- Kardeş ayet-i kerime var ayakta zikredin.
+- Kardeş namazı kıldıktan hemen sonra diyor ayet-i kerimede.
+- Bu diyor Allah'ı çokça zikredin ayet-i kerimesinin açılımı gibi diyor.
+- Saf ayet 5.
+- İmam Taberi bu ayet-i kerimenin sonunu böyle tefsir etmiş.
