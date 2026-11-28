@@ -1,0 +1,27 @@
+# 1006. bölüm taslak raporu
+
+- Başlık önerisi: **Boşanmada Çocuk Velayeti, Aile Hukuku ve Birlik Beraberlik Üzerine Sohbet**
+- Mevcut yazı(lar): [27012]
+- Bölüm/paragraf/kelime: 20 / 50 / 3813
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.74**
+- «…» (belirsiz): 9
+- Çıkarılan açılış: ['Selamünaleyküm.']
+- Çıkarılan kapanış: ['Kim Lâ ilâhe illallah Muhammedün Resulullah diyorsa o bizim kardeşimiz.', 'Bunu böyle sakın ha dilinizden, gözünüzden, kulağınızdan, elinizden, ayağınızdan bir ırkçılık çıkmasın.', 'Allah muhafaza eylesin.', 'Bu noktada bu dergahta kardeşlik devam edecek inşallah.', 'Biz öyle gördük üstadımızdan da.', 'Bizim Allah rahmet eylesin Nevşehirli Abdullah Gürbüz Efendi hazretleri de hiç bu noktada şeyi yoktur. ne o?', 'Ayrıştırması yoktu.', 'Hiç ama.', 'Ben ağzından hiç duymadım.', 'Hiç ama.', 'Aynı şekilde Çorumlu Hacı Mustafa Efendi hazretleri de öyleymiş.', "Ve üstadımızın da Türkiye'nin her tarafından bu noktada dervişi vardı.", 'Tüm yelpazeden.', "Arnavut'undan tutun Arab'ına kadar, Kürd'üne kadar, Laz'ına, Çerkez'ine varıncaya kadar.", 'Biz imparatorluktan kalma bir ülkeyiz.', 'O yüzden akraba olmuş herkes birbiriyle.', 'Herkes birbirinin içine girmiş.', 'Ayrışması mümkün değil bunun.', 'Dövüşmesi, kavga etmesi mümkün değil.', 'Bizim karşı olduğumuz nokta terör.', 'Benim karşı olduğum nokta terör.', "Ben 90 7 98 99'da ben Güneydoğu'ya çok gittim geldim.", "Orada bir Iğdır'a bir alacak kaptırdık biz.", 'Para kaptırdık yani oraya.', 'Ben oraya çok gittim geldim.', 'Oradaki insanların çektiği eziyetleri biliyorum.', "Askerliğimi de Doğubeyazıt'ta yaptım.", "Ben Doğubeyazıt'ta askerlik yaparken dış postaydım.", 'Her gün çarşıdaydım.', 'Oradaki gerçekten Kürtlerin ne eziyetler çektiğini biliyorum ben.', 'Bu noktada gerçekten eziyet vardı.', 'Ama bu son dönem yani bir fark kalmadı.', 'Hatta o bölge pozitif ayrıcalıklı oldu.', 'Elektrik parası ödemiyorlar, su parası ödemiyorlar, vergi ödemiyorlar.', 'Bu pozitif ayrımcılıktı.', 'Yani ödemiyorlardı.', 'Bunu bütün ülke biliyor.', 'E buna rağmen yine sıkıntı yaşandı.', 'Allah iyi etsin inşallah.', 'Bunlar bu normalde terörle alakalı meseleler hep dış odaklıdır.', 'İçerideki odaklar da bunu kullanırlar mı?', 'Evet.', 'Siz evinize silahı alırsanız birisi sizi kullanır.', 'Birisi sizi kullanır.', 'Biz elimize silahı aldık. 18 yaşındaydık daha.', 'Kullanıldığımızın farkında değildik.', 'İhtilalden sonra farkına vardık.', 'Ben ihtilalden sonra farkına varınca iyice kesinleşince, netleşince ben o gün için karar aldım.', 'Dedim ki Mustafa Özbağ bir daha dedim eline silahı almayacaksın.', "Daha benim dervişlik de işim gücüm yoktu. 28 Şubat'ta da aynı şeyleri bizlere teklif ettiler.", "Bakın 28 Şubat'ta bizlere teklif ettiler.", 'Silahlanın.', 'Silahlanın.', 'İşte gelecek bunlar sizleri evlerinizde basacaklar, öldürecekler.', 'Bizi basıp öldürecek olan devletti.', 'Bize söylenen yapılan propaganda buydu.', 'Dağlara çıkın.', 'Orada işte silahlı atış talimleri yapın.', 'Silah talimi yapın.', 'İşte bu noktada komando eğitimi alın.', "Kimileri işte kamuflajlar, dürbünlü tüfekler, kasıtralar, silahlar bomba yapımıyla alakalı bilgiler. 28 Şubat'ta aynı şeyleri bizlere teklif ettiler.", 'Bizatihi bana gelip söylüyorlardı.', 'Bana gelip söyleyen bir kimseyi ondan sonra olay televizyonda izledim.', '… beraber tutuklanmış.', '… beraber almışlar.', 'Sabahını beni de aldılar.', "Bizim 28 Şubat'ta biz evde yokken çok bizim evimiz girip arandı.", 'Hiç biz eve geldiğimizde evin aranmış olduğunu görüyorduk.', 'Hırsız değil ev aranıyor.', 'Zaten beni sorguya aldıklarında da birisi ağzından kaçırdı.', 'Bu cemaat tarikatçıların içerisinde en safı senmişsin dedi.', 'Neden dedim ben?', 'Evde bir bilezik bile bulamadık dedi.', 'Lan bizde yemeğe ekmek parası yok.', 'Bilezik ne arar evde?', 'Evde altın aramışlar.', 'Para aramışlar evde.', 'Silah arıyorlar, bir şey arıyorlar.', 'Kaçak yayın bir şeyler arıyorlar.', 'Arıyorlar bir şeyler.', "Biz Allah'a hamdettik.", 'Kendileri bırakıp da biz bulduk demedikleri için.', 'İşin bir de bu tarafı var.', 'Cenab-ı Hak korumuş.', 'Yani İçeri girse bıraksa bir saat sonra da gelse tekrar arasa evde bulduk dese seyretsin sinemayı.', 'Bir de işin bu tarafı var.', 'Bu da olabilir miydi?', 'Olabilirdi.', 'Allah muhafaza eylesin.', 'Elinize silah almak yok.', "Bunu 28 Şubat'ta çok söyledim ben.", 'Şimdi gene söylüyorum.', 'Elinize silah almayacaksınız hiç.', 'Yasak.', 'Yasak.', 'Asla ruhsatsız silah bile evinizde bulundurmayacaksınız.', 'Yasak.', 'Evet.', 'Allah muhafaza eylesin.', 'Cenab-ı Hak korusun inşallah.', 'Amin.', '…']
+- Özette metinde geçmeyen özel ad: yok
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Ne buyurursunuz?
+- Bu kardeşin sünnet-i Resulullah eksikliği var.
+- Çünkü sarık sarılması bir sarık verilmesi buradakinde böyle anlattığı gibiyse o sünnet-i Resulullah'ta eksikliği var.
+- Ayet açık.
+- Konuyla ilgili hadis var mıdır?
+- Hatta bu konuşulmasa dahi konuşulmasa dahi ayet ve hadislerde örnekleri var bunun.
+- Şimdi muhakkak ki yani Cenab-ı Hak fıtraten böyle bir şey yaratmış.
+- Enteresan bunu da diğer yerine koymuş Cenab-ı Hak.
+- Ömer efendimizin oğlu Abdullah hadis-i şerifte diyor ki biz 23 sefer Hz.
+- Ama hadis-i sahabelerin bir kısmı bu noktada kılmamışlar.
+- İsabet ederlerse Cenab-ı Hak iki sevap verir.
+- İsabet edemezlerse Cenab-ı Hak bir sevap verir.
+- İsterim ki Cenab-ı Hak şu memlekete dirlik, birlik, beraberlik versin.
+- Cenab-ı Hak bizi korudu, muhafaza etti.
