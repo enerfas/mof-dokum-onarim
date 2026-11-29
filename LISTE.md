@@ -1,6 +1,7 @@
 # Dergâh Sohbetleri — öncelikli tarama listesi
 
-Son çalıştırma: 2026-11-28 11:25:49 | tarandı=[] | döküm_tamam=[1006, 1007] | taslak=[1006, 1007] | hata=['1004: C_00baa: üç kez bölündükten sonra boş döküm', 'taslak 31: 31: sadakat %98.84 < %99'] | kota=1008: A-03: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[] elle=[1007:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 1006:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 1002:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 1001:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=3 | TOPLAM döküm 134/150, taslak 134, onay bekleyen 0 | EK LİSTE döküm 6/115, yayında 2
+Son çalıştırma: 2026-11-29 12:21:01 | tarandı=[] | döküm_tamam=[1009, 1010] | taslak=[1009, 1010] | hata=['1004: C_00baa: üç kez bölündükten sonra boş döküm', '1008: B-10: kullanılabilir model kalmadı', '1011: A_01aaa: üç kez bölündükten sonra boş döküm', 'taslak 31: 31: sadakat %98.84 < %99'] | kota=1012: A-00b: kullanılabilir modellerin günlük kotası doldu | yayınlanan=[1010, 1009] elle=[1007:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 1006:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 1002:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor, 1001:belirsiz sayısı 5 veya kelime/400 sınırını aşıyor] | evren_istek=6 | TOPLAM döküm 134/150, taslak 134, onay bekleyen 0 | EK LİSTE döküm 8/115, yayında 4
+
 
 
 
