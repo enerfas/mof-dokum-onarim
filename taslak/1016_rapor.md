@@ -1,0 +1,74 @@
+# 1016. bölüm taslak raporu
+
+- Başlık önerisi: **Berat Gecesi: Tövbe, Kul Hakkı ve Kur'an-Sünnet Yolunda Ümitsizliğe Yer Yok**
+- Mevcut yazı(lar): [37266]
+- Bölüm/paragraf/kelime: 20 / 96 / 8222
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.87**
+- «…» (belirsiz): 3
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: ["El-Fatiha mea's-salavat.", '…', 'Amin.', 'Şimdi birazdan sema edeceğiz.', "Semada yine her zamanki gibi bayan kardeşlerimiz içinden, erkek kardeşlerimiz de dilerlerse hafif bir nefesle Allah'ı zikredebilirler.", 'Geceniz hayır olsun, semada buluşmak üzere.']
+- Özette metinde geçmeyen özel ad: yok
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Buyurun hocam. (Alkışlar) Muhterem hocam, çok kıymetli hazirun, Ey azizler işte başlarız söze diyerek başlamak istiyorum.
+- Beratınız, kandiliniz mübarek olsun diyorum. (Alkışlar) Bir de bu akşama mahsus olmak üzere bir armağan sunmak istiyorum, bir naat-ı şerif okumak istiyorum kendime ait olan bir naat-ı şerifi okumak istiyorum gül yüzlü Resulullah için: Gül çağrına yel değse donar bütün kainat, Hasretinden kavrulur, yanar bütün kainat.
+- Buyurun efendim. (Alkışlar) Sen mi çiçeksin ben mi çiçeğim bilmiyorum, ben mi çiçeğim? (Alkışlar) Fa'lem ennehû: Lâ ilâhe illallâh.
+- Hakk Muhammeden Resûlullah, cemî'an enbiyâi vel-mürselîn, vel-hamdü lillâhi rabbil-âlemîn.
+- Kendi kendime öyle düşündüm; Hazreti Peygamber (Sallallahu Aleyhi ve Sellem) Hazretleri bu gece olarak hep böyle tövbeyle alakalı, günahların affıyla alakalı hadis-i şerifler bir hayli fazla.
+- Furkan Suresi ayet 70 ve 71: Tövbe edip inanan ve salih ameller işleyenler müstesna.
+- Malum bu Berat Gecesi'yle alakalı Hazreti Peygamber (Sallallahu Aleyhi ve Sellem) Hazretlerinin ehemmiyetiyle alakalı birçok hadis-i şerif okumanız, bulmanız mümkün.
+- Kelb kabilesi koyunlarının tüyleri sayısınca insanların günahlarını bağışlar.' Tirmizi'de geçiyor bu hadis-i şerif ve Rezin'in rivayetinde de ateşi hak edenlerden diye, ateşi hak edenleri bağışlar manasında söylüyor.
+- Yine başka bir hadis-i şerifte de, bunu da Hazreti Ali (Radıyallahu Anh) Hazretleri naklediyor.
+- Allah Resulü (Sallallahu Aleyhi ve Sellem) Hazretleri buyurdu ki: Şaban ayının yarısındaki gece olunca gecesini kıyamla (yani bu geceyi namazla), gündüzünü oruçla (bugün gündüzünü oruçla) geçirin.
+- Mektubunda buyuruyor ki: Senede dört geceye dikkat et.
+- Yine Ata İbn-i Yesar şöyle demiştir: Resulullah (Sallallahu Aleyhi ve Sellem) Şaban ayında tuttuğu kadar başka hiçbir ayda oruç tutmazdı.
+- İmam Şafii El-Ümm adlı eserinde buyuruyor ki: Bize ulaşan habere göre dualar beş gecede kabul edilir.
+- Yine başka bir hadis-i şerifte, İbn-i Mace'den bu da: Allah Şaban ayının yarısında gecede kullarının kalplerine muttali olur.
+- İsterse bütün dünya beni sevmesin; ben Allah'ın ipine sımsıkı sarılayım, Sünnet-i Resulullah'a sımsıkı sarılayım, isterse bizi hiç kimse sevmesin.
+- Çünkü ayet-i kerimede Çok azınız iman etmiştir der.
+- Ayet-i kerime.
+- Biz hadis-i şeriflere, hadis-i şeriflerin hepsini sahih olarak kabul ediyoruz.
+- Ne kadar hadis kitabında hadisler geçiyorsa, kaç tane hadis kitabında geçiyorsa bizim için hepsi de sahihtir.
+- Evet, biz bütün hadis-i şerifleri, bu Berat Gecesi'yle alakalı hadis-i şerifleri de kendimize ölçü ettik.
+- Ondan sonra Resulullah (Sallallahu Aleyhi ve Sellem) Hazretleri o kimsenin namazını kıldırdı.
+- Kıymetli dostlarım, Cenab-ı Hak iman eden Müslümanlara, müminlere ümitsizlik vermez.
+- Cenab-ı Hak'a hamd ediyorum bakın buradayız şimdi; dostlarla, kardeşlerle, arkadaşlarla sohbet ediyoruz, hemhâl ediyoruz, Allah'ı zikrediyoruz.
+- Zümer Suresi ayet 53-54: De ki: Ey kendi nefislerine karşı haddi aşan kullarım!
+- Zaman zaman içinde sarsıntılar yaşamışlar, zaman zaman problemler yaşamışlar ama o gerçek manada Müslüman olanlar, gerçek manada mümin olanlar o Allah'ın dosdoğru yolunda yürümüşler ve zaman onları haklı çıkarmış, zaman onları yeniden dizayn etmiş, yeniden Cenab-ı Hak onları kendi yolunda hizmetkar eylemiş.
+- Ve ayet-i kerimede de Siz eğer dininizden geri dönerseniz Allah öyle bir nesil getirir, Allah onları sever, onlar da Allah'ı sever ayet-i kerimesi mucibince -ırkçılık olarak algılamayın- Ehl-i Beyt-i Resulullah'ın Orta Asya içlerine kadar hicret etmesiyle Türkler Müslüman olmuşlar ve Türkler yeniden dinin ve dindarların bayraktarlığını yapmışlar.
+- Buyurun dinleyin, dinleyebildiğiniz yere kadar.
+- Çünkü Cenab-ı Hak ayet-i kerimede buyurdu ki: Geçmiş ümmetlerin başına gelenler sizin başınıza gelmeden siz cennete mi gireceğinizi düşündünüz?
+- Ve sevk eden Cenab-ı Hak'tır.
+- Ona müsaade eden Cenab-ı Hak'tır.
+- Hadis-i şerifleri okuyun.
+- Bol bol hadis okuyun.
+- Cenab-ı Hak'a hamd ediyorum ki ben dinimi kitaptan öğrenmişim.
+- Biz de hamdolsun Cenab-ı Hak öyle bir aşk verdi, öyle bir muhabbet verdi, okumaya başladık.
+- Hadis-i şerifler...
+- Önce şuradan başladı: Hadis-i şeriflerin içerisinde sahih olmayanlar var.
+- Bundan 20... yıl önce başlangıç buydu, 20 yıl önce. 20 yıl önce diyorlardı ki hadis-i şeriflerin içerisinde sahih olmayan hadisler var.
+- Lisede henüz daha elini yıkamasını bilmeyen çocuk hangi hadis-i şerifin sahih olup olmadığını nereden bilecek?
+- Şimdi lisedeki bir çocuk anne babasına şunu diyor: Öğretmen dedi ki hadis-i şerifler sahih değil.
+- Önce içlerinde sahih olmayanlar vardı, şimdi toptan hadis-i şerifi attılar!
+- Hadis-i şerifler sahih değil at kenara, bize Kur'an yeter.
+- Hadis-i şerifleri de inkar ettiler.
+- Evet ya şu Fransa Devlet Başkanı bu Macron var ya, e doğru söylüyor ya; bu ayet-i kerimelerdeki cihat ayetlerini alalım, atalım kenara.
+- Bu faizle alakalı bu ayet-i kerimeler dururken deccaliyet sizin paranızı rahat ütemiyor, bu faiz ayetlerini de atalım.
+- Bir hadis-i şerif: Bir kul günah işler ve 'Allah'ım benim günahımı bağışla' der.
+- Allah da şöyle buyurur: 'Kulum günah işledi, kendisini hem affedecek hem de sorumlu tutacak bir Rabbinin bulunduğunu bildi.' Kul dönüp tekrar günah işler ve 'Allah'ım beni bağışla' der.
+- Haydi istediğini yap, ben seni bağışladım' buyurdu.
+- Ebu Zer el-Gıfari bunu duyunca diyor ki: Ya Resulullah hani bağışladı mı herkes?
+- Tövbe edenin Cenab-ı Hak tövbesini kabul ediyor.
+- Hatta hadis-i şerifte Allah Resulü (Sallallahu Aleyhi ve Sellem) Hazretleri diyor ki: Tövbe eden hiç günah işlememiş gibidir.
+- Tövbe eder geri dönersen Cenab-ı Hak seni affı mağfiret edecek.
+- Bunları Cenab-ı Hak ümmet-i Muhammed'e lütfetmiş, ikram etmiş.
+- Çünkü Cenab-ı Resulullah Peygamber (Sallallahu Aleyhi ve Sellem) Hazretleri ümmetinin hiçbirisinin de cehennem azabıyla azaplanmasını istemez.
+- Cenab-ı Hak O'nun ümmetine şefkatli ve merhametlidir.
+- Hadis-i şerif.
+- Sabah namazı yani seher vaktine kadar Cenab-ı Hak bütün rahmetiyle yeryüzüne tecelli eder, melekleriyle tecelli eder ve yok mu isteyen diye ne yapar, hepsine de sorar.
+- Allah kendisine tövbe edenlerin tövbelerini kabul eder ve Cenab-ı Hak tövbe edenleri de sever.
+- Allah faizcileri sevmez, Allah rüşvetçileri sevmez, Allah yalancıları sevmez, Allah fuhşa devam edenleri sevmez, Allah anneye babaya asi olanları sevmez, Allah hırsızları sevmez, talancıları sevmez, Allah Kur'an ve sünnet yolundan sapanları sevmez, Allah eşinin ailesinin namusunu şerefini korumayan onların namus ve şereflerine karışmayan -hadis-i şerifte deyyus olarak geçiyor çünkü- deyyusları sevmez, Allah eşcinselleri sevmez, onları lanetler, eşcinselleri sevenleri de lanetler!
+- Tevbe ayet 104: Bilmezler mi ki Allah muhakkak kullarından tövbeyi kabul edecek ve sadakaları alacak olanın kendisidir.
+- Yine hadis-i şerifte: Günahtan tövbe eden bir günah işlememiş gibidir buyurmuştur.
+- Evet, bu hadisler ve ayet-i kerimeler günah işleyen müminleri ümitsizlikten kurtarıp ümide sevk eder.

@@ -1,0 +1,15 @@
+# 1022. bölüm taslak raporu
+
+- Başlık önerisi: **Mevlid Kandili'nde Halife Ziyareti ve Yeniden Canlanan Horasani Ritüelleri**
+- Mevcut yazı(lar): [37213]
+- Bölüm/paragraf/kelime: 13 / 14 / 844
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%97.87**
+- «…» (belirsiz): 0
+- Çıkarılan açılış: ['Selamünaleyküm.', 'Aleykümselam.']
+- Çıkarılan kapanış: ["Amin. [Dinleyici] Üç İhlas, bir Fatiha-i Şerife. [sessizlik] Amin. [Dinleyici] Ya Rabbi, hasıl olan sevabı pirimiz Seyyid Abdülkadir Geylani, Seyyid Ahmed er-Rifai, Seyyid Ahmed el-Bedevi, Seyyid İbrahim Dusuki, Şeyh Ebu'l-Hasan eş-Şazeli, Şah-ı Nakşibend Muhammed Bahaeddin, Şah-ı Mevlana Celaleddin-i Rumi, Şah Hacı Bektaş-ı Veli, Şah-ı Hacı Bayram-ı Veli, Mehmet Muhyiddin Üftade Veli, Veysel Karani, Muhyiddin Arabi, Niyazi-i Mısri ve bütün pir ve piran efendilerimizin ruhlarına da ayrı ayrı hediye eyledik, vasıl ve hissedar eyle ya Rabbi.", 'Amin. [Dinleyici] Haberdar eyle ya Rabbi.', 'Amin.', 'Feyzatlarını, himmetlerini, şefaatlerini, dualarını üzerimizden eksik eyleme ya Rabbi.', "Amin. [Dinleyici] Üç İhlas, bir Fatiha-i Şerife. [sessizlik] Amin. [Dinleyici] Ya Rabbi, hasıl olan sevabı geçmiş üstatlarımızdan Abdürrahim et-Tantavi, Abdürrahim en-Nişabi, el-Hac el-Hafız Ebubekir Sıddık-ı Çorumi, Hacı Ali Haydar Efendi, el-Hac Çorumlu Mustafa Anaç Efendi, Nevşehirli Hacı Abdullah Gürbüz Efendi'nin, Kaçuni Dergâhı'nın, Kabbaşi Dergâhı'nın ve bütün geçmiş mürşid-i kâmillerin, velilerin, evliyaların, dervişlerin, müminlerin ruhlarına...", 'Amin. [Dinleyici] Ya Rabbi, bilhassa üstadımız Bayındırlı Hacı Mustafa Özbağ Beyefendi hazretlerinin ruhaniyetlerine...', 'Amin.', 'Ced ve dedalarının ruhaniyetlerine...', "Amin. [Dinleyici] Yaşayan bütün mürşid-i kâmillerin, velilerin, evliyaların, derviş kardeşlerimizin, ümmet-i Muhammed'in ruhaniyetlerine...", 'Amin.', "Turuk-u Aliyye'den, akraba ve taallukatlarımızdan geçenlerin ruhlarına da hediye eyledik, vasıl ve hissedar eyle ya Rabbi.", 'Amin. [Dinleyici] Haberdar eyle ya Rabbi.', 'Amin.', 'Feyzatlarını, himmetlerini, şefaatlerini, dualarını üzerimizden eksik eyleme ya Rabbi.', 'Amin. [Dinleyici] Amin ve selâmün alel-mürselîn ve âlihim vel-hamdü lillâhi rabbil-âlemîn.', 'Eûzü billâhi mineş-şeytânirracîm.', 'Bismillâhirrahmânirrahîm.', "Efdalü'z-zikri fa'lem ennehû: Lâ ilâhe illallah.", 'Lâ ilâhe illallah.', 'Lâ ilâhe illallah.', '…', "Hak Muhammedün Resulullah, cemî'ul-enbiyâi vel-mürselîn ve âlihim vel-hamdü lillâhi rabbil-âlemîn.", "El-Fatiha ma'a salavat.", 'Allahümme salli alâ seyyidinâ Muhammedin ve alâ âli Muhammed. (Sessiz Fatiha) Amin.', 'Destur.']
+- Özette metinde geçmeyen özel ad: ['Ardından']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Nerede bir Müslümana haksızlık yapılıyorsa, adaletsizlik yapılıyorsa Cenab-ı Hak hepsinin de burunlarını sürttürsün.
+- Aşere-i Mübeşşere'nin, Evlad-ı Resulullah, zevce-i Resulullah, İmam Hasan, İmam Hüseyin, yetmiş iki şühedanın, şehid-i Kerbela'nın, bütün şühedanın, tüm Ashab-ı Resulullah hazretlerinin ruhlarına...

@@ -1,0 +1,52 @@
+# 1028. bölüm taslak raporu
+
+- Başlık önerisi: **Mîrâç Kandili: İki Yay Miktarı Yaklaşma ve Kuluna Vahyedilen Sır**
+- Mevcut yazı(lar): [35673]
+- Bölüm/paragraf/kelime: 20 / 79 / 6485
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.72**
+- «…» (belirsiz): 9
+- Çıkarılan açılış: ['Eûzü billâhi mineşşeytânirracîm.', 'Bismillahirrahmanirrahim.']
+- Çıkarılan kapanış: []
+- Özette metinde geçmeyen özel ad: yok
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Efdalü'z-zikri fa'lem ennehû: [zikir] Hak Muhammeden Resulullah cemî'an enbiyâi ve'l-mürselîn, velhamdülillahi rabbil âlemîn.
+- Cenab-ı Hak enkaz altında can veren kardeşlerimize, halkımıza inşallah şehitlik mertebesini nasip eylesin. [Dinleyici] Amin.
+- Bizlere de hepimize Cenab-ı Hak şehitlik mertebesi nasip eylesin. [Dinleyici] Amin.
+- Ve sonra işte ayet-i kerimeyle sabit olan o üçüncü miraç gerçekleşti.
+- Çünkü peygamberlerin böyle çok sıkıntılı, böyle çok dertli, çok kendi üzerlerinde büyük hadiseler olduğunda Cenab-ı Hak onlara değişik mucizelerle onları desteklemiştir.
+- Ayetle sabittir, Cenab-ı Hak çünkü Adem'den Hazreti Muhammed Mustafa'ya kadar bütün peygamberlerini o göndermiştir.
+- O Cenab-ı Hak tarafından görevlendirilince Mekke dönemi onun için çok hüzünlü, çok sıkıntılı, çok dertli, çok kederli.
+- Üçüncü miraç ayet-i kerimede bahsedilen miraç: İsra, hem gece yolculuğu hem de Cenab-ı Hak'la hususi manada görüşme, konuşma.
+- Bismillah. [Kur'an tilaveti] Cenab-ı Hak bu İsra suresinde, İsra gece yolculuğu demek.
+- Bakın hadis-i şeriflerde bunu görür, okursunuz; bu ikinci miracı.
+- Üçüncü, ayet-i kerimede bildirilen miraç ise yatağına yattı.
+- Çünkü geri döndüğünde henüz daha yatağı sıcaktı hadis-i şerifte.
+- Bu üçüncü miraç, ayet-i kerimelerde belirtilen.
+- Bakın bu hadis-i şerifin naklinde peygamberlere imamlık yaptı yok.
+- İsra ile alakalı bütün hadis-i şeriflerde bir binek var, adı Burak olarak nitelendirilmiş.
+- Be kardeşim, onca hadis var!
+- Onca hadis-i şeriflerin hepsinde de ittifak halinde, ittifak halinde bir binek var.
+- Ve Cenab-ı Hak bu ayet-i kerimede, İsra'da zamanı belirlemiş.
+- O zaman öyle bir şey söylemezdi Cenab-ı Hak.
+- Yok, öyle demiyor Cenab-ı Hak.
+- Cenab-ı Hak diyor ki: Onu ben Mescid-i Haram'dan Mescid-i Aksa'ya yürüttüm, götürdüm.
+- Hadis-i şerifleri ya tahrif ediyorlar ya reddediyorlar.
+- Hem ayet var hem hadis var.
+- Ve diyeceğiz ki Cenab-ı Hak onu bir binek vasıtasıyla, Cebrail'le Mescid-i Haram'dan aldı, ne yaptı?
+- Özür dilerim, Miraç başladı. [Kur'an tilaveti] Necm suresi ayet dokuz, on, on bir, on iki: İki yay kadar yahut daha da yakın oldu.
+- Nasıl göz göre göre ayet-i kerimeleri çarpıtıyorsunuz?!
+- Ayet-i kerime açık!
+- İşte ben o hali, Cenab-ı Hak'la o yaklaşma halini, o yakınlaşma halini, Hazreti Muhammed Mustafa'nın halini anlatmak bize düşmez.
+- İşte Cenab-ı Hak onu öylesine yaklaştırdı kendine, öylesine yaklaştırdı, öylesine yaklaştırdı ki hiçbir şey kalmadı.
+- Çünkü Hazreti Abbas'ın oğlu Abdullah diyor ki —sahabenin büyük alimlerinden birisi, Hazreti Peygamber sallallahu aleyhi ve sellem Hazretlerinin dizinin dibinde yetişmiş, çocukluğundan itibaren onun eğitimini almış, onun tedrisatından geçmiş, dört Abdullah'tan en muhteşem olanlarından birisi; bu dört Abdullah'lar çok önemlidir: birisi Abbas'ın oğlu Abdullah'tır radıyallahu anh, birisi Ömer radıyallahu anh Hazretlerinin oğlu Abdullah'tır, birisi Hazreti Ebubekir radıyallahu anh Hazretlerinin oğlu Abdullah'tır, bu Abdullah'lar çocuk yaşta diyebileceğimiz zaman Müslüman olup Hazreti Muhammed Mustafa'nın tedrisatından geçmiş— o Müslim'in hadis-i şerif sahihinde diyor ki, Müslim rivayet ediyor, Hazreti Abbas'ın oğlu Abdullah diyor ki: O hani Onu tanıdı, kalbi onu tasdik etti bu ayet-i kerimeyi onun yanında okuyunca o diyor ki: O iki sefer onu gördü çünkü.
+- Bu diyor bu ayet-i kerime ikinci görüşüydü.
+- Bu hadis-i şerifleri yok sayıyorlar.
+- Onlar ayet-i kerimede iki sefer geçtiği için onu öyle söylüyorlar.
+- Yani ayet-i kerime, Kur'an iki sefer onu gördüğünü söyleyince onlar da diyorlar ki Resulullah sallallahu aleyhi ve sellem Hazretleri Allah'ı iki sefer gördü.
+- Ve ayet-i kerime net.
+- Cenab-ı Hak diyor ki: Onun gördüğünün üzerine tartışacak mısınız?
+- Cenab-ı Hak ayet-i kerimede tartışmaya son veriyor.
+- Cenab-ı Hak ona da yardım etsin inşallah. [Dinleyici] Amin.
+- Cenab-ı Hak yaptıklarınıza karşılık sayısız versin inşallah. [Dinleyici] Amin.
