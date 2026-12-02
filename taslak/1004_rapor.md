@@ -1,0 +1,64 @@
+# 1004. bölüm taslak raporu
+
+- Başlık önerisi: **Aşk Meydanı, Nefis Terbiyesi ve Musiki Üzerine Sohbet**
+- Mevcut yazı(lar): [37221]
+- Bölüm/paragraf/kelime: 14 / 73 / 6085
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.82**
+- «…» (belirsiz): 35
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: ['El Fatiha … salavat.', 'Amin.']
+- Özette metinde geçmeyen özel ad: ['Konuşmasında']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- [zikir] Hak Muhammeden Resulullah.
+- Cenab-ı Hak kâfirleri mağlup eylesin.
+- Cenab-ı Hak inşallah bizim Bosna ve kardeşlerimizle alakalı bizleri birbirimize inşallah daha fazla sevdirsin, daha fazla birbirimize karşı bizleri iyi ve güzel eylesin.
+- Buyurun hocam.
+- Cenab-ı Hak o kardeşliği devam ettirenlerden eylesin.
+- Hatta daha ileriye gider ölmeden önce ölünüz hadis-i şerifi kendi üzerinde tecelli ettirirse nur âlâ âlâ.
+- Ama yok öyle ettirmezse zaten her nefis ölümü tadıcıdır ayet-i kerimesi mucibince ne yapacak o zaman o mecburi istikamette ölümü tadacak.
+- Ama Cenab-ı Hak Kur'an'da diyor ki biz ateşe dedik ki serin ol, selametli ol.
+- Ama akıl vahye tabi olursa o zaman akıl vahye tabi olduğu için onun olabileceğini hükmeder veyahut da peygamberlerin üzerinde Cenab-ı Hak akıl dışı aklın üstünde mucizeler oluşturur.
+- Yoksa ayet-i kerime oku, hadis oku bunda bir sıkıntı yok.
+- Yoksa o her ayet-i kerimeyi kendince sorgular.
+- Ayet-i kerimenin nüzul sebebi, ayet-i kerimenin indiriliş yılı, ayı, günü, kime indirildi bunlar ilim açısından gerçekten doğrudur, lazımdır.
+- Ruh Cenab-ı Hak kendi ruhundan ve nurundan yarattı, üfledi.
+- Cenab-ı Hak'ın kendi ruhumdan üfledim dedi.
+- Dedi ki Cenab-ı Hak'ın emrini söyledi.
+- Bunlar biraz hadis okusunlar.
+- Doğru kaynaklardan hadis okusunlar.
+- O peygamberlikten önce de Cenab-ı Hak onun gönlüne vahyederdi.
+- Her programdan sonra hadis bilmez, ilim bilmez, hakikat bilmez, Peygamber Sallallahu Aleyhi ve Sellem Hazretleri'nin hayatını bilmez ama bilmediği halde alimdir.
+- Ya bir hadis okusanız bir Kütüb-i Sitte okusanız Buhari okusanız Müslim okusanız okusanız göreceksiniz ya ashab böyle değil.
+- Ya be hadis bilmezler.
+- Ya da bizim okuduğumuz hadis kitaplarıyla sizin vahabilerin yazmış olduğu hadis kitapları farklı demek ki.
+- Evet hadis-i şerif uzun Buhari'de, Müslim'de, Nesa-i'de bakın Buhari, Müslim, Nesa-i.
+- Müslim'de yine 19'da 892'de Nesa-i'de İydeyn'de yine 35 ve 36. hadis-i şerif.
+- Çok özür dilerim 35 hadis kitabının 35'i de bu fakirde var.
+- Muteber 35 hadis kitabı vardır.
+- O muteber 35 hadis kitabının hepsi de bu fakirde var.
+- Sayfa  böyle bir hadis var öyle değil.
+- Nerede geçmiş kaçıncı sayfa kaçıncı hadis-i şerif?
+- Net hadis-i şerif bu da.
+- Ben mi Resulullah Sallallahu Aleyhi ve Sellem'den talep ettim bilmiyorum yoksa o kendiliğinden mi seyretmek ister misin buyurdular.
+- Usandığımı fark edince yeter mi buyurdular.
+- Gelin götürüldükten sonra Resulullah Sallallahu Aleyhi ve Sellem geldi ve orada bulunanlara genç kızı yani gelini damadın evine gönderdiniz mi buyurdu.
+- Def çalıp name ile şiir söyleyecek bir kızcağızı gelinle beraber gönderdiniz mi buyurdu.
+- Def çalıp name ile şiir söyleyecek bir kızcağızı gelinle beraber gönderdiniz mi buyurdu.
+- Bu hadis-i şeriflere cevap verin eğer ilminiz varsa.
+- Ben diyorum ki yaptığımızın haram olduğuna dair hadis-i şeriften ayet-i kerimeden bir delil getirin diyorum.
+- Bakın hadis-i şerif ne diyor?
+- Def çalıp name ile şiir söyleyecek bir kızcağızı gelinle beraber gönderdiniz mi buyurdu.
+- Bunun üzerine Resulullah Sallallahu Aleyhi ve Sellem şöyle dedi.
+- Bari onlara Hazreti Peygamber diyor buna bari onlara size geldik size geldik böylece Allah bize de size de hayırlı ömür versin diyerek onları odalarına gönderdiniz ya buyurdu.
+- İbn Mace'de geçiyor hadis-i şerif.
+- Ki ayet de sabit o heva ve hevesinden konuşmadı.
+- Resulullah Sallallahu Aleyhi ve Sellem Ey Ayşe Ensar muhabbet duygusu olan bir kavimdir.
+- Hadisler burada İbn Mace nikah 21. hadis-i şerif, Müsned 4. cilt 78. hadis-i şerif.
+- Hani meşhur ya hadis-i şerif ne yapıyor Hazreti Ebu Hazreti Ebubekir Efendimizin Ayşe'den sonraki kızı evleniyor.
+- Eğer burada İbn-i Arabi diyor ki Eğer musiki haram olsaydı zahiren Ebubekir'in hoş karşılamadığı halde Resulullah Sallallahu Aleyhi ve Sellem evinde olmaması gerekirdi diyor.
+- O yüzden onlar birbirlerini Allah için severler hadis-i kudsi.
+- Ama Allah için birbirlerini sevenler toplandıklarında Allah'ı zikredenler hadis-i kudsideki ibare o birbirlerini Allah için sevip toplandıklarında Allah'ı zikredenler mahşer yerinde hiçbir gölgenin bulunmadığı bir anda Allah'ın gölgesinde gölgeleneceklerdir.
+- Bakın Allah'ın gölgesi diyor hadis-i kudside.
+- Cenab-ı Hak kendisine aşık habibine aşık aşıklara aşık kullarından eylesin.
