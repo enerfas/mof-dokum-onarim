@@ -1,0 +1,62 @@
+# 1111. bölüm taslak raporu
+
+- Başlık önerisi: **Hoca Ahmet Yesevi: Türkçe Hikmet, Gönül Yolu ve Gariplere Merhem**
+- Mevcut yazı(lar): [4088]
+- Bölüm/paragraf/kelime: 20 / 142 / 11930
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.73**
+- «…» (belirsiz): 42
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: []
+- Özette metinde geçmeyen özel ad: ['Ardından']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- İnşallah Cenab-ı Hak bize anlatma kabiliyeti verir.
+- Ayet, hadis anlamı Türkçe olsa duyarlar, Anlamına erenler başı eğip uyarlar.
+- Bunu destekleyen ayet ve hadisler de var.
+- O İmam Hanbeli Hazretlerinin hadis-i şerifinde geçen 40 tane veli vardır, ondan sonra onun bir tanesi zamanın kutbudur, başka bir rivayette 3 tane daha vardır sağında solunda, başka bir rivayette yediler, başka bir rivayette işte 40 tane, işte bunun 30 tanesi İbrahim gönüllüdür gibi, o değişik hadislerden çıkarılan sonuçlara göre bizim Türklerin içerisinde, sufi dünyanın içerisinde -sadece Türklerde değil, bütün sufi dünyanın doğru olarak kabul ettiği- işte zamanın kutbu, üçler, beşler, yediler, kırklar noktasındaki o büyük zevatın başına oturan kimse, zamanın ehlibeyt, bir tarafı ehlibeytten, bir tarafı da velayet yolundan gelmiş büyük mürşid-i kamildir.
+- Çünkü Yesevi'nin en önemli ölçütü şudur Yesevi'nin: Yesevi ayet, hadis söylerken insanlara ayet ve hadisin Türkçe manasını söyler.
+- Bu hadis-i şerifleri anlatmaya çalışalım.
+- Ve Yusuf Hemedani hadis alimi.
+- Bildiğiniz hadis alimi.
+- Yusuf Hemedani'den sonra gelen Gücdevani falan devam eder, bunlar hadis yolundan devam eder.
+- Mehmet Zahid Kotku Efendi Hazretleri mesela şeyi, hadis kitabı var ya, Ramuz el-Ehadis'i hıfz ederler onlar.
+- O tedrisattan geçenler için önemlidir hadis hıfz etmek.
+- Ama öbür taraftan bakın, bir yol hadis hıfz ettirirken, aynı zatın talebesi olan Ahmet Yesevi gönülle döner.
+- Bunlar sonuçta ayet hadis değildir ama ayet hadis manasıdır.
+- Yeme, içme, oturma, kalkma, kapıyı açma, arabayı çalıştırma, kıyafet giyme, çıkarma, bütün işlemlerinde her işten besmele çekmeye gayret ederler ki Allah'ın emri, Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinin sünnetidir.
+- Cenab-ı Hak ikaz etti: Sen dedi talep edene anlat.
+- Buna şu manayı verebilirsiniz: Ebu Hureyre Radıyallahu Anh Hazretleri diyor ki Biz Resulullah Sallallahu Aleyhi ve Sellem Hazretlerinden iki ilim aldık, iki heybe.
+- Bakın bunların hepsi de sosyal hadis-i şerifler.
+- Ayet ve hadisi her kim dese duyar ol.
+- Birisi ayet hadis anlatıyorsa, her kimden gelirse gelsin sen onu duy, dinle.
+- Yani Cenab-ı Hak ona aşk kapısını açmış, ondan sonra ona karşı boynunu eğmiş, Yağmur gibi melametin oku değdi.
+- Hadisleri, hadis-i şerifleri bana dikte ettiriyor.
+- Doğru diyorum hadis-i şerif.
+- Neden itiraz edeyim, hadis-i şerif bunlar.
+- Ben Aydınlık gazetesinde hadis-i şerifler yazmayacak demiyorum ki dedim.
+- Ben mutluyum dedim, hadis-i şerifleri okuyor Aydınlıkçılar da dedim.
+- Hadis-i şerif bunlar bakın.
+- Ahmet Yesevi hadis şerh ediyor.
+- Buyurun hocam. [Dinleyici] Öncelikle...
+- Buyurun. [Dinleyici] Selamünaleyküm.
+- Çünkü insan normalde Adem Aleyhisselam'a Cenab-ı Hak isimleri zikretti ve Adem Aleyhisselam'a -burası enteresan bir nokta yani böyle bu ulaşılmaz derken- Adem'e isimleri Cenab-ı Hak vahyetti ve öğretti.
+- Buyurun. [Dinleyici] Ben öncelikle konuşmanız için çok teşekkür ediyorum ama bazı kitapları okumamış olsaydım sizin tarihsel … da … askıda kalacaktı.
+- Bu sırrı Cenab-ı Hak, bu hazinesini ortaya saçmamış.
+- Cenab-ı Hak kendince kendi sırrını, kendi sırrına vakıf olmak isteyenlere açıyor.
+- Ve o yolu çığırtkanlarla aslında Cenab-ı Hak çığırtkanlarla o yola davet ediyor insanları.
+- Buyurun. [Dinleyici] Sorumlu olduğum çocuklarımın da ilgili tereddütüm olmadığı müddetçe ben arkasında yer …
+- Efendim iş yeri hakkında ne buyurursunuz? dedim.
+- Bakın Allah ayet-i kerimede diyor ki: Yolumuzda mücahede edenlere yolumuzu açarız.
+- Ayet-i kerime: İman edenler çok azdır.
+- Ha pardon, buyurun. [Dinleyici] Hocam selamünaleyküm.Aleykümselam.[Dinleyici](https://www.google.com/search?q=%5Banla%C5%9F%C4%B1lm%C4%B1yor%5D): Öncelikle çok... gerçekten çok teşekkür ediyoruz buraya kadar gelip bizleri, hepimizi aydınlattığınız için.
+- Allah sizden razı olsun.Estağfurullah.[Dinleyici](https://www.google.com/search?q=%5Banla%C5%9F%C4%B1lm%C4%B1yor%5D): Benim aklıma bir soru takıldı, bir hadis.
+- Hadis şöyle geçiyor, hadis mi, gerçekten doğru mu, yani doğru mu yalan mı olduğunu bilmiyorum, ben inanmıyorum şahsen.
+- Hadis şöyleymiş, hatta sosyal paylaşım sitelerinde de gördüm … bugün de gördüm hocam.
+- Hadis şöyle hocam: Allah'ın doğuda bir ordusu var, o ordunun adı Türk.
+- Ben bir hadis yok demekten böyle hep imtina ederim.
+- Çünkü bir hadis-i şerif varsa onu yok kabul etmeyi çok uygun görmem.
+- Ama ben okumadım böyle bir hadis-i şerif.
+- Bu hadis-i şerif var ama orada kavim yoktur.
+- O hadis-i şerif öyle olması o kadar çok yani namütenahi bir şey değil.
+- O yüzden Türklerin üstün ırk olduğuna dair ayet de bulunur, hadis de bulunur.

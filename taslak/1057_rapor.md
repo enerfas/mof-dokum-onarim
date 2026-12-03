@@ -1,0 +1,104 @@
+# 1057. bölüm taslak raporu
+
+- Başlık önerisi: **Zikrullah, Arı Kovanı, Hakikat-i Muhammediyye ve Hadis İnkârına Cevap**
+- Mevcut yazı(lar): [31063]
+- Bölüm/paragraf/kelime: 20 / 109 / 8786
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.85**
+- «…» (belirsiz): 10
+- Çıkarılan açılış: ['Selamünaleyküm.']
+- Çıkarılan kapanış: ['Be mübarek insanlar, be hadis inkarcıları Mekkeli müşrikler için indirilmiş bir ayet-i kerimeyi la ilahe illallah … diyen bir kimse için nasıl söylersin?', 'Bizim cahil Müslümanların bir başkasının üzerine tebbet okumasına benziyor.', 'Şifa için tebbet okuyorlarmış.', 'Ya dedim ne şifası bu?', 'Sen eli kurusun, cehenneme odun olsun, karısı da o odunları taşısın, taşları taşısın diye okuyorsun dedim.', 'Öyle mi okuyorsun Mustafa Efendi dedi.', 'Ya mübarek insanlar bilmeden okumayın dedim ya.', 'Şifa için tebbet okuyor.', "Kur'an şifaymış diyor.", 'Ya mübarek insan dedim Fatiha oku.', 'Bir Müslümana tebbet okunur mu?', 'Bu da ona benziyor.', "O müşriklere de Allah'ın indirdiğine uyun dediklerinde onlar diyorlar ki biz atalarımızın dinini bırakıp senin dinine mi geleceğiz?", 'Sen kimsin ki daha dün geldin.', 'Bu hesap.', "Ya sen bu ayet-i kerimeyi sen Müslümanlara söylüyorsan bir gerçekten senin Kur'an bilgin yok.", 'İki ayet-i kerimenin kime indirildiğini bilmiyorsun.', 'Üç ayet-i kerimenin Mekki mi Medeni mi olduğunu bilmiyorsun.', 'Bilmiyorsun bunları.', 'Ya biliyorsun ilmi gizliyorsun.', 'Bir Müslümana söylenecek bir ayet-i kerime değil bu.', 'Bir mümine söylenecek bir ayet-i kerime değil bu.', 'Kardes benim atamın dini yok ki ben müşrik çocuğu değilim.', 'Benim atamın dini yok ki.', 'Senin atanın dini varsa söyle bana.', 'Benim atamın dini Müslüman.', 'Ben Müslüman bir anne babadan doğmayım.', 'Benim dedelerim de Müslüman, ninelerim de Müslüman.', 'Ölçümü değil ama benim atam Müslüman.', 'Ceddimin ceddi, onun ceddi, onun ceddi gidebildiğim yere kadar Müslüman.', 'Senin atan kim?', 'Bu bir Müslümana söylenecek bir şey değil.', 'Müslüman kimse der ki kardeşim ben Müslümanım ya.', "Allah'ın dinine uyayım bana nasihat et söyle.", 'Haramları söyle, helalleri söyle.', 'Ben de uyayım ya bitti.', 'Beni neden müşriklere inmiş bir ayet-i kerime ile karşılık veriyorsun demez mi?', 'Bir Müslüman der.', 'Bu ayet-i kerime bana söylenmiş olsa ben derim ki kardeşim sen beni müşrik mi gördün ya?', 'Sen beni kafir mi gördün?', 'Sen beni dinsiz mi gördün?', 'Beni ateist mi gördün?', 'Beni putperest mi gördün?', 'Ben hangi ata dinini savundum sana?', "Ben Kur'an sünnet diyorum.", "Hakikat-i Muhammediye'de de Kur'an'da da sünnette de yeri var.", 'İşte ayet-i kerimeyi söyledim.', 'Alemlere rahmet olarak gönderilmiş bir peygamber.', 'Ayetle sabit.', 'Mana tamamlandı.', 'Bütün alemlere rahmet mana tamamlandı.', 'Hakkında hadis-i kudsi var mı?', 'Var.', 'Hakkında hadis-i şerif var mı bu manada?', 'Var.', 'Bakın hakkında hadis-i kudsi var mı?', 'Var.', 'Hadis-i kudsi.', 'Destekleyen bu noktada ana kök olarak alemlere rahmet olarak gönderilmiş bir peygamber var mı?', 'Evet.', 'Alemlere rahmet bir peygamber.', 'Ayet-i kerime bu.', 'Alemlere aleme değil.', 'Hz.', 'Peygamber sadece dünyalık değil, sadece ahiretlik değil alemlere.', '… alemlere.', 'Alemleri.', 'Aklın yeter mi?', 'Yetmez.', 'Kalbin de yetmez.', 'Aklın yetmediği gibi manan da yetmez senin.', 'Neden?', 'Manası kıtsın sen.', 'Neden manan hiç yok sende?', 'Nereden bileceksin?', 'Hadis inkarcısısın çünkü.', 'Bilmezsin mana sana kapalı.', 'Evet.', 'Hadis inkarcılarına mana kapalıdır.', 'Evet açık açık söylüyorum.', 'Hadis inkarcım evet manası kapalıdır.', 'Bu ayet-i kerime de tekrar söylüyorum bunu orada burada söylüyorlar çünkü.', 'Önüne gelen söylüyor bu ayet-i kerime.', "Ataların işte onlar Allah'ın indirdiğine uyun derseniz derler ki hayır biz atalarımızın dininin üzerinde olacağız.", 'Benim atamın dini yok.', "Kur'an ve sünnet.", "Hakikat-i Muhammediye meselesi de Kur'an sünnette var.", 'O zaman bu hadis inkarcıları bunları söylüyor bu ayet-i kerimeyi söylüyor.', "Evet Allah'ın indirdiğine incem namaz kılıyor musun?", "Allah'ın indirdiği ile hükmedeceğim.", 'Namaz kılıyor musun?', 'Hayır.', 'Güm öldüreceğim seni.', 'Ne yapacaksın?', 'Ses yok.', 'Allah muhafaza eylesin.', 'Sıkıntılı bir şey.', 'Evet.', 'Doğrusu hangisi siz karar verin.', 'Başlayalım.', 'Bunu önümüzdeki hafta başlayacağız.', 'Saat 23.19.', 'Şuradan bir giriş yapayım.', 'Peygamber de tıpkı diğer insanlar gibi birer beşerdir.', 'Kehf ayet 18.110.', 'Evet doğru.', 'Diğer insanlar gibi yaradılışta beşerdir.', 'Yaradılışta beşerdir vücut olarak.', 'Vücut olarak vücut olarak yaradılışta beşerdir.', 'Ama o hiç heva ve hevesinden konuşmadı.', 'Ne söylediyse hak ve hakikatten söyledi.', "Allah'ın istediğini söyledi.", 'Evet yaradılışta beşerdi.', 'Ama o attığında o atmadı Allah attı.', 'O öldürdüğünde Allah öldürdü.', 'Bunu başka bir beşer için söylüyorsa kabul edeceğiz. 23.20.', 'Selamünaleyküm.']
+- Özette metinde geçmeyen özel ad: ["Muhammediyye'yi"]
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Resulullah sallallahu aleyhi ve sellem şöyle buyurdu.
+- Ne kadar hadis düşmanı, Kur'an düşmanı, fıkıh düşmanı varsa sufi düşmanı varsa karşı çıkacağım.
+- Edebül müfrette geçer bu hadis.
+- Yedi büyük günahı kebairin veya 10 büyük günahı kebairin çünkü iki tane hadis var öyle.
+- Bir 10 tane hadis var bir de yedi tane var.
+- Onun sonunu gördü Cenab-ı Hak.
+- Ama Cenab-ı Hak ona bir vazife tevdi etmiş.
+- Cenab-ı Hak onu alemlere rahmet olarak göndermiştir.
+- Hadis-i şerifte der ki ben lanet edici olarak gönderilmedim.
+- Ben alemlere rahmet peygamberi olarak gönderildim der hadis-i şerifte.
+- Ayet-i kerimede de der seni alemlere rahmet olarak gönderdik diye.
+- Hadis inkârcıları çok kızacaklar bu akşamki sohbete ama böyledir.
+- Bu bir hadis-i kudsi.
+- Bu hadis-i kudsi işte Suyuti'de var, … var, Şevkani'de var, İmam-ı Nevevi'de var.
+- Bunu normalde hani hadis kitaplarında bu hadis hadis-i kudsi var.
+- Enbiya ayet 107.
+- Ali'l-Karrî bu direkt karşıtlığı olarak bir ayetin olmadığını ama mana itibariyle doğru olduğunu, mana itibariyle doğru olduğunu ve bu Enbiya ayet 107'nin bu manaya ve başka hadisler de eklerler bununla alakalı, bu manaya karşılık olduğunu söylerler.
+- Bunun hakkında ayet var mı?
+- Yok kardeşim bunun hakkında ayet.
+- Hadis var bu konuda.
+- Hadis var hadis.
+- Yok o beyefendiye özel ayet inecek.
+- Hakkında ayet yok.
+- Hadis hadisleri reddediyorlar çünkü.
+- Hadis-i kudsiyi de reddediyor, hadisleri de reddediyorlar.
+- E peygamber yerine ayet-i kerimeyi yorumluyor ya.
+- Hadis yerine kendi kitaplarını koymuş.
+- Ayet-i kerime içerisinden çekmiş.
+- Veyahut da bizim bugün hadis inkarcısı uyduruklarda yok.
+- Bunun hakkında ayet var mı?
+- Ha ayet yoksa uygulanmaz o zaman.
+- Ayet yoksa uygulanmaz mı?
+- Ayet varsa uygulanacak mı?
+- İyi gavurları gördüğünüz yerde öldürün ayet var.
+- Hadis inkarcıları sizlere söylüyorum.
+- Şimdi buradan bulurum ayet-i kerimeyi size.
+- Kafirleri gördüğünüz yerde öldürün diye ayet-i kerimeyi bulun.
+- Ayet var hakkında.
+- E var işte ayet.
+- Siz kafirleri dost tutmayın ayet var.
+- Tevbe Suresi 5. ayet.
+- Tevbe Suresi ayet 5.
+- Ayet-i kerime.
+- Türkiye'deki hadis inkarcısı, sütsüz, kansız vatan millet düşmanlarına söylüyorum.
+- Birisi kalksa bu ayet-i kerimeyi hadis-i şeriflere bakmadan, fıkıha bakmadan, tefsirlere bakmadan namaz kılmayanı öldürmem lazım deyip öldürürse bunun hesabını kim verecek?
+- Senin hakkında ayet var öldürün diye.
+- Ayet var lan adamı.
+- Hadis inkarcıları sizlere söylüyorum.
+- Bu hakkında ayet var tamam bitti.
+- Ayet-i kerime.
+- Ayet-i kerime.
+- Ne oldu dedim buyur söyle.
+- Dedi ayet-i kerime var ya.
+- Sen dedim nasıl ayet-i kerimenin mealine mealine bakıp da geldin benim yanıma.
+- Hadis.
+- Tövbe eden günah işlememiş gibidir hadis.
+- Öyle ayet-i kerimeler var ki sırf onun açılımı olan, onun tefsiri olan hadise bakmazsanız ya annenizi babanızı öldürmeye kalkarsınız ya.
+- Ya ayet var onlar anne ve babalarınız değildir diye.
+- Onun hakkında ayet var mı?
+- Hakkında ayet yok gözünü çıkarayım senin o zaman.
+- Yani attığınız her adımı ayet mi arayacaksınız?
+- Erkeklerin tesettürü ile alakalı yok ayet-i kerime.
+- Ayet-i kerimeden bunu anladım desin.
+- Hakkında ayet yok çünkü.
+- Erkekler hakkınızda ayet yok.
+- Hocam erkeklerin tesettürü ile alakalı bir ayet var mı?
+- Var mı hakkında ayet yok.
+- Var mı ayet-i kerimede don?
+- Erkekler örtünsün diye ayet-i kerime var mı?
+- Bu hadis inkarcıları memleketin içerisine bomba atıyorlar ya.
+- O ayet-i kerime öyle değil diyecek. ne?
+- Hadis kitaplarına geçen bütün hadisler sahihtir.
+- Neden? 500 yıl sonra o hadis bana lazım olabilir.
+- O hadis Müslümanlara lazım olabilir.
+- Bu hadis inkarcıları var ya bu hadis inkarcıları büyük bir çoğunluğu namaz kılmıyor.
+- Bakın bu hadis inkarcıları var ya namazsızdır, oruçsuzdur.
+- Bu namaz inkarcıları hadis inkarcıları.
+- Onlar çünkü bakın sünnet-i seniyyeyi hadis-i şerifleri kabul etmek hidayettir.
+- Ayet-i kerime.
+- Ayet-i kerime bu hikmeti bana söylersin.
+- Ey hadis inkarcısı zalimler.
+- Ey hadis inkarcısı cahiller, kafirler.
+- Alın Kur'an'dan ayet-i kerimeler açın bunların hepsini de bulun.
+- Nereden çıkardınız siz sünnet inkarını, hadis inkarını?
+- Bu ayet-i kerime müşrikler için indirilmiş ayet-i kerime.
+- Ayet-i kerimenin indiriliş sebebi nerede indirildi?
+- Ya bu ayet-i kerime neye indirilmiş, niçin indirilmiş, neden indirilmiş, hangi olaya münhasır indirilmiş?
+- Bu ayet-i kerime müşriklerle alakalı.
+- Mekke'de indirilmiş bir ayet-i kerime.
+- Cenab-ı Hak ona emretti akrabalarını topla önce onlara tebliğ et, önce onlara anlat.
+- Bu ayet-i kerime onunla alakalı.

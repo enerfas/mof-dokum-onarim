@@ -1,0 +1,51 @@
+# 1106. bölüm taslak raporu
+
+- Başlık önerisi: **Hayretimi Arttır: Nefsine Zulmedenler ve Hayret Mertebesi**
+- Mevcut yazı(lar): [4889]
+- Bölüm/paragraf/kelime: 20 / 113 / 9507
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.57**
+- «…» (belirsiz): 7
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: []
+- Özette metinde geçmeyen özel ad: ['Soru-cevap']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- O yüzden eee Sayın Kutluk hocamızı ve sayın üstadımızı davet ediyorum, buyurun.
+- Yani sadece Orta Asya'da, Doğu Türkistan'da medreseler sadece Kur'an-ı Kerim, hadis-i şerif değildir; edebiyat, tarih, Türk tarihi, İslam tarihi bunlar hepsi çocuklara bilgi veriyor şimdiye kadar.
+- Bu malum Hazreti Pir Fatır Suresi ayet 32'ye atfediyor.
+- Bu Fatır Suresi ayet 32'de Cenab-ı Hak buyuruyor ki: Sonra biz kitabı kullarımızdan seçtiklerimize mirasçı kıldık.
+- Bu Fatır ayet 32.
+- Ben size şimdi bu ayet-i kerimede Hazreti Pir'i daha iyi anlayabilmemiz için herkesin geçtiği, gittiği yoldan ilk önce anlatacağım.
+- Bunlar o hani hadis-i kutside farzları yerine getirip nafilelerle Allah'a yaklaşıp Allah'ı seven, bunlar hayırda önde koşanlar.
+- Bu ayet-i kerimeyi siz normalde ister Tefsir-i Kebir'e bakın, ister Fahrettin Razi'ye bakın, bütün tefsirlere baksanız bütün tefsirlerde bu Fatır Suresi ayet 32 aynı bu minval üzerinde tefsir edildiğini göreceksiniz.
+- Çünkü normalde Hazreti Peygamber sallallahu aleyhi ve sellem hazretleri de tabiri caizse hadis-i şerifte bu tefsirleri destekler nitelikte.
+- İmam-ı Hanbel normalde bu ayet-i kerimenin eee tefsirini yine eee Hadislerle Kur'an Tefsiri'nden bakabilirsiniz, o Hadislerle Kur'an Tefsiri'nde İmam-ı Hanbel'in bu hadis-i şerifini almışlar: Hayırda yarışanlar hesaba çekilmeden cennete gireceklerdir.
+- Orta yolu tutanlar kolay bir hesaba çekilecektir hadis-i şerifte.
+- Ve tabii böyle olunca normalde bu hadis-i şerifin [sessizlik]...Hazreti Pir'e kadar.
+- Hazreti Pir bu ayet-i kerimeyi farklı bakmış.
+- Ayet-i kerimeye farklı bakmış derken Hazreti Pir o dalal, hayrette sözünün üzerine bina etmiş.
+- Tabii Muhyiddin İbn Arabi Hazretleri bu hayretimi arttır sözünü bir hadis olarak alıyor.
+- Ama Muhyiddin İbn Arabi Hazretlerinin tabii hadislerle alakalı veya bir sahih hadis algısı farklıdır.
+- Malum Hazreti Pir eğer ki bir hadis-i şerif manada Peygamber sallallahu aleyhi ve sellem hazretleri o hadis-i şerifi kendisinin sözü olduğunu beyan ederse Muhyiddin İbn Arabi Hazretleri o hadis-i şerifi sahih hadis olarak nitelendirip sahih hadis olarak kabul eder.
+- O yüzden Hazreti Peygamber sallallahu aleyhi ve sellem hazretleri Size iki şey bırakıyorum, kim sımsıkı yapışırsa kurtuluşa erer; bunun birisi Allah'ın kitabı Kur'an, ikincisi de benim sünnetimdir diye buyurmuştur.
+- İşte hani sözümün başında dediydim ya Hazreti Pir bu ayet-i kerimeye tersten bakıyor diye.
+- Bunlar bir hata yaptılar... [sessizlik]...öylesine ağladılar, öylesine feryat ettiler, Cenab-ı Hak da onları ne yaptı?
+- Bu üç taifenin üçü de ehl-i cennettir Hazreti Peygamber sallallahu aleyhi ve sellem hazretlerinin hadis-i şerifi gereğince.
+- İşte Hazreti Pir burada bu ayet-i kerimeyi tersten bakar.
+- Görüş şüphe yok ki yakinden doğar, nitekim hayal de zandan doğmaktadır. [sessizlik]...Rumi Hazretleri bu sözü söylerken bunu da yine bir hadis-i şerife dayandırıyor.
+- Ayet-i kerimede var ya, o yüzden normalde hani Tekvir Suresi ayet-i kerime 6: Denizler kaynatıldığı zaman.
+- Muhyiddin İbn Arabi Hazretleri bu ayet-i kerimeyi yine tersinden yorumluyor.
+- Ve normalde tabii bu kaynatıldığı zaman derken yine Abdullah bin Abbas da bu ayet-i kerimeyi tefsir ederken, yorumlarken Allah güneşi, ayı ve yıldızları dürüp denize gömecek, sonra bir batı rüzgarı estirecek, o rüzgar denizi üfleyerek onu ateşe çevirecektir diye bu ayet-i kerimeyi tefsir etmesi var.
+- Hani bu hadis-i şerif için de çok, hadis-i şerifle de anlatmaya kalkarsak çok ala bir şey: Ahir zamanda iman ateşten bir kor olacak, elinde tutanın eli yanacak, atan dinden imandan olacak.
+- Normalde bir kimsenin zihninin açık olması: Bir, gördüğünü algılayabilmesi, gördüğüne bir anlam vermesi; iki, duyduğuna anlam vermesi; iki, o kimseler hani ayet-i kerimede O insanlar düşündü mü ki?, o insanı düşünmeye sevk etmesi, zihnini açık eylemesi.
+- Hatta Peygamber sallallahu aleyhi ve sellem hazretleri vahiy geldiğinde ayet-i kerimeyle sabit ya tekrar ediyordu hıfz etmek için.
+- Sonra Cenab-ı Hak uyardı, dedi ki: Onu hatırlatacak olan biziz, onu sana biz indirdik, onu koruyacak olan da biziz, onu sana hatırlatacak olan da biziz; dudaklarını kırpıştırma, oynatma dedi.
+- Ama neden yani Cenab-ı Hak eee Cenab-ı Hakk'ın ister sıfatsal tecelliyatı olsun, ister zati tecelliyatı olsun hiçbir zaman aynı şekilde tecelli etmez.
+- Sen çünkü o ayet-i kerimenin sırrına, o ayet-i kerimenin tecelliyatına mazhar değilsin.
+- O ayet-i kerime ne?
+- Cenab-ı Hak kendi zatını, zatının ne olduğunu bilmiyoruz.
+- Bu sufilikte önemli bir şeydir. [sessizlik] Hazreti Peygamber sallallahu aleyhi ve sellem hazretlerinin kardeşlerim dediği hadistir, uzundur o hadis, onun bir kısmını alayım ben.
+- Şimdi İşte onlar benim kardeşlerim, onların da alınlarında nurları vardır diyor hadis-i şerifte.
+- Bütün müminler abdest alıp namaz kıldığı müddetçe —bir hadis-i şerif daha var çünkü Mahşer yerinde onların abdest uzuvları nurludur, parlar, ben onları oradan tanırım diye bir hadis daha var— o zaman abdest alıp namaz kılan, beş vakit namaz kılan müminler nerede olurlarsa olsunlar hem abdest uzuvları nurludur hem de bu noktada alınları nurludur.
+- O yüzden bizim için bir şeyin dini olarak doğru olduğunu varsayabilmemiz için hakkında ayet veya hadis olması lazım.

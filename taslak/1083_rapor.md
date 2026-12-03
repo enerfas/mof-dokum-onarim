@@ -1,12 +1,12 @@
 # 1083. bölüm taslak raporu
 
-- Başlık önerisi: **Vazifeliye İtaat, Nüşûz Âyeti, Sosyal Medya Fitnesi ve Hz. Ömer'in Perdeli Hâli**
+- Başlık önerisi: **Vazifeliye İtaat, Serkeşlik, Sosyal Medya Fitnesi ve Hz. Ömer'in Perdeli Hâli**
 - Mevcut yazı(lar): [26710]
-- Bölüm/paragraf/kelime: 20 / 56 / 4531
+- Bölüm/paragraf/kelime: 20 / 56 / 4529
 - Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.6**
-- «…» (belirsiz): 0
+- «…» (belirsiz): 8
 - Çıkarılan açılış: ['Selamünaleyküm. [Dinleyici] Aleykümselam.']
-- Çıkarılan kapanış: ["Fa'lem ennehû... [zikir] [Dinleyici] Hak Muhammeden Resulullah, cemi'il-enbiyai vel-mürselin, elhamdülillahi rabbil alemin.", "El-Fatiha mea's-salavat. [sessizlik] Amin.", 'Destur.']
+- Çıkarılan kapanış: ['El-Fatiha … [sessizlik] Amin.', 'Destur.']
 - Özette metinde geçmeyen özel ad: ['Hz']
 
 ## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
@@ -21,4 +21,5 @@
 - Allah bu konuda beni serbest bıraktı. diye buyurdu.
 - Hadis-i şerifi okuduğumda.
 - Sordular su dağıtan Hazreti Resulullah'a sallallahu aleyhi ve sellem Hazretlerine: Buranın emiri kim? dediler.
-- Burada aynı dili, aynı harfleri konuşmaları, Hazreti Peygamber sallallahu aleyhi ve sellem Hazretlerinin söylediğinin ve onun gönlüne düşen varidatın -çünkü Ümmetine hizmet eden sözü hadis oldu, ümmete ne oldu?
+- Burada aynı dili, aynı harfleri konuşmaları, Hazreti Peygamber sallallahu aleyhi ve sellem Hazretlerinin söylediğinin ve onun gönlüne düşen varidatı -çünkü Ümmetine hizmet eden sözü hadis oldu, ümmete ne oldu?
+- Fa'lem ennehû... [zikir] [Dinleyici] Hak Muhammeden Resulullah, … rabbil alemin.
