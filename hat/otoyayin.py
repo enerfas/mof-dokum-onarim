@@ -87,9 +87,11 @@ def kapilari_dene(n, envanter, kayit):
         except (KeyError, TypeError, ValueError):
             sebepler.append("envanter pid geçersiz")
 
+    # 04.12.2026 kullanıcı: «belirsiz yerleri ... koyarak devam et.» — taslakta belirsiz yerler zaten «…»; sayı artık yayını
+    # durdurmaz. Yalnız okunamaz taslağı tutan geniş bir akıl sınırı kalır (50 kelimede 1'den sık «…»; eski sınır 5 ve kelime/400).
     belirsiz, kelime = sayi(rapor.get("belirsiz")), sayi(rapor.get("kelime"))
-    if not (0 <= belirsiz <= 5 and kelime > 0 and belirsiz <= kelime / 400):
-        sebepler.append("belirsiz sayısı 5 veya kelime/400 sınırını aşıyor")
+    if not (0 <= belirsiz and kelime > 0 and belirsiz <= kelime / 50):
+        sebepler.append("belirsiz yer 50 kelimede 1'den sık (okunamaz)")
 
     if not (sayi(dokum.get("ortusme_AB_yuzde")) >= 85 and
             sayi(dokum.get("ortusme_AC_yuzde")) >= 85):

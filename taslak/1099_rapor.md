@@ -1,0 +1,63 @@
+# 1099. bölüm taslak raporu
+
+- Başlık önerisi: **Muhyiddin Arabi'de Veli, Kutup ve Aktab: Allah'ın Dostları**
+- Mevcut yazı(lar): [5268]
+- Bölüm/paragraf/kelime: 20 / 100 / 8224
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%99.83**
+- «…» (belirsiz): 13
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: ['El-Fatiha maa salavat. [sessizlik] Amin. [Dinleyici] Mikrofona gerek yok hocam, ses ulaşır.', 'Buyurun. [Dinleyici] Şimdi herkesin kutbu kendi kutbudur, kutbu gibi bilir dediniz.', 'Herkes kendi şeyhini kutup bilir. [Dinleyici] Şeyhini tabii, şeyhini kutup bilir.', 'Şimdi malum hayat var, altın silsile var gelen.', "Hatta Eskişehir Cezaevi'nde Said Nursi ile Şeyh Şerafettin Dağıstani Hazretleri karşılaşmışlar.", 'Şimdi bu noktaya inanç kavramının içerisine girdiğimiz zaman bu insanlara kimin arkasından gideceğimizi nasıl tarif edeceğiz?', 'Bu noktada biz zahiri hükümlere göre hükmederiz. [Dinleyici] Peki böyle hükmedeceğiz.', 'Allah razı olsun iyi niyetli olan [?üstat] hazretleri … ama acaba araya çok da iyi niyetli olmayan kişiler girebilir mi?', 'Girer. [Dinleyici] Bundan halkı nasıl muhafaza edeceğiz?', "Bu normalde zahiri Kur'an, sünnet ve tasavvuf bilgisiyle. [Dinleyici] Peki herkesin kendi şeyhini kutup bilmesi hakiki olan kutbu değiştirir mi?", 'Değiştirmez. [Dinleyici] O kutbun bu konudaki düşüncesi nedir?', "O kutup normalde Allah'a teslimdir ki zaten onun bu noktada... [Dinleyici] … inşallah.", 'E o düşüncesi onun olmaz. [Dinleyici] Ama insanlar şaşırırsa ne olacak?', 'İnsanlar şaşırırsa tekrar toparlanır. [Dinleyici] İnşallah.', 'Teşekkür ederim.', 'Burada bir bayan vardı, gözlüklü bayan. [Dinleyici] Merhaba hocam.', 'Hocam sorum şu namazla ilgili olacak.', 'Bütün namazları hani huşu ile kılamıyoruz yani sizin de tahmin edebileceğiniz gibi.', 'Ve hatta huşuyu geçtim, insanın aklına normalde gelmeyen şeyler bile namazda gelebiliyor çoğu zaman.', 'Hani benim merak ettiğim şey bu aklına gelen şeylere mani olamıyorsan, bütün benliğinle kılamadıktan sonra o namaz yani bir egzersiz yapmaktan farkı ne olabilir ki?', "Hani kendini veremiyorsan, namaz esnasında tam anlamıyla Allah'ı düşünemiyorsan o namazın bir manası olur mu sizce?", 'Bu kadar mı? [Dinleyici] Evet.', 'Muhteşem bir namaz o.', 'Bakın, o namaz kadar muhteşem bir namaz yok.', 'O namaz kadar kıymetli bir namaz yok.', 'Arkandan bin bir tane şey çekiyor senin.', 'Bin bir tane şey çekiyor, sen diyorsun ki: Hayır, ben namazı kılacağım.', 'Onlar çekiyor, sen namazı kılacağım diyorsun.', 'Bu namaz muhteşem bir namaz.', 'Ama bu namazın muhteşemliğini bozan şeytanın sana vesvese ettiği bu şey: Senin namazın namaz olmadı.', 'Ala namaz oldu.', 'Neden?', 'Bataklıkta açan gül müstesnadır.', 'Gül bahçesindeki gülün bir hükmü yoktur.', 'Ama bataklığın içinde açan bir gül nadide bir güldür.', 'Onca karanlığa, onca zulme, onca kapalılığa, onca küfre rağmen bir kimse orada ya Rabbi diyor.', 'Bu muhteşem bir an.', 'Çölde yürüyorsunuz, susuzluktan ölmüş vaziyettesiniz.', 'Perperişan olmuşsunuz.', 'Perperişansınız.', 'Soğuk, buz gibi bir şerbet size hayat verecektir.', 'Ama şerbetçi dükkanındaki soğuk, buz gibi şerbetin sizince hiçbir anlamı olmayacaktır.', 'Çünkü orası şerbetçi dükkanı.', 'Bize çölde susuz kalmış, dudakları susuzluktan patır patır patlamış, dili damağına yapışmış, susuzluktan su dahi diyemeyecek olanın...', 'Bir kadeh şarap mı onun için kıymetlidir?', 'Siz ona mı bir kadeh şarap verirsiniz, şerbetçi dükkanında durana mı? [Dinleyici] Teşekkür ederim.', 'O namaz muhteşem bir namaz.', 'Bitti.', 'Selamünaleyküm.', 'Hakkınızı helal edin.', 'Geceniz hayır olsun inşallah.']
+- Özette metinde geçmeyen özel ad: yok
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Cenab-ı Hak gündüzünüzü hayırlı eylesin.
+- Cenab-ı Hak inşallah tecelliyatını nasip eylesin.
+- Arabi'yi konuşmak, Arabi'yi anlatmak bizim gibi kimselerin haddi değil ama Cenab-ı Hak demek ki bizi bu noktada istihdam etmiş.
+- Bu temeli atalım ki bu temeli attıktan sonra ayet ve hadisle Arabi'nin bu temelin üzerinde yürüdüğünü görelim.
+- Ayet 62, 63, 64: İyi bilin ki Allah'ın dostlarına korku yoktur.
+- Korkmuyorlar, sonraki ayet vasıflandırıyor, çünkü Allah'tan korkuyorlar.
+- Bu ayet-i kerimeden ne anlayacağız, kimleri kastediyor?
+- Ayet-i kerimede zikredilen Allah'ın dostlarından, velilerinden kimlerin kastedildiği hususunda çeşitli görüşler zikredilmiş, ben birkaç tanesini aldım.
+- Bu da hadis-i kudsiye dayanıyor.
+- Hadis-i kudside Hazreti Peygamber sallallahu aleyhi ve sellem Hazretleri naklediyor ki: Allah'ın öyle kulları, öyle dostları vardır ki onlar görüldüğünde Allah hatıra gelir.
+- Hani bu hususta bir Hazreti Peygamber sallallahu aleyhi ve sellem Hazretlerinin meşhur hadis-i şerifi var.
+- Bunu söyleyenler de bu hadis-i şerifi kendilerine baz alıyorlar.
+- Hadis-i şerif aldım buraya ama neyse buradan tamı tamına okuyayım, ilim olsun, bunları sohbete çevirenler var.
+- Ve bunlar -başka bir hadis-i şerifte ilavesi- birbirlerinden menfaatleri de yok, bir ticaretleri de yok.
+- Bu ayet-i kerimenin ikinci vechesi, bu Allah'ın dostlarını tanımlama noktasında ikinci özelliği ne?
+- Bir hadis-i şerifte bunun ilavesi var: Bunlar bir araya geldiklerinde fi sebilillah Allah'ı zikredip dağılan insanlar.
+- Bir hadis-i şerifte de, bir hadis-i şerifte de bunlarla alakalı diyor ki: Bunlar toplanırlar, Allah'ı zikrederler ve bunların -yolda gelirken bunu arkadaşlara faş ettim, şimdi de burada faş edeyim biraz- bunların günahları hayra çevrilenler.
+- Yine hadis-i şerif: Allah'ın zikir meclislerinde bulunun.
+- İşte ayet-i kerime ve hadis-i şerifler mucibince Cenab-ı Hakk'ın velileri var, dostları var.
+- İşte bu veliler öylesine yüksek bir derecededirler ki bunlar zayıf hadis olarak nitelendirilen Ümmetimin velileri Beni İsrail peygamberleri mesabesindedir hadis-i şerifi noktasından bakılaraktan Arabi bu manada yani manevi tecelliyatlara mazhar olma, manevi bilgilere mazhar olma, kalplerine manevi ilham gelme noktasında -manevi ilham gelmesinde, vahiy değil- velileri ve nebileri bir tutar.
+- Cenab-ı Hak bütün bu varlık alemini, varlığı Muhammed-i Mustafa'nın ruhaniyetinden ve nuraniyetinden yaratmıştır.
+- Fütuhat 2. cilt sayfa 60. bunu bu sözün, bu paragrafın temeli Bakara ayet 251: Eğer Allah insanların bir kısmını diğer bir kısmıyla defetmeseydi yeryüzü mutlaka fesada uğrardı.
+- Bu manada yine bir ayet-i kerime daha var.
+- Bunların hepsi de ayet ve hadis meali.
+- O yüzden Cenab-ı Hak dedi ki: Siz onlara ölü demeyiniz, onlar diridir.
+- Cenab-ı Hak ismi fail olarak El-Veli olarak isimlenir.
+- Şafii'ye göre Cenab-ı Hakk'ın 1001'den fazla ismi vardır ama Tirmizi'nin ve İmam-ı Hanbeli'nin naklettiği hadis-i şerifte 99 ismi şerif vardır.
+- Devam ediyor hadis-i şerif: Allah bir kulunu severse Cebrail'e nida eder: Ey Cebrail, filanca kulu sevdim sen de sev, gök halkına nida et.
+- Bu ebdal kelimesi, abdal kelimesi literatüre bir hadis-i şerifle girer.
+- Bazı hadis-i şerifler var da ilk giriş noktası.
+- Mehdi Aleyhisselam'ın zuhuruyla olan uzunca bir hadis-i şerifte hem Hazreti Ali radıyallahu anh Hazretlerinin naklettiği ve aynı zamanda İmam-ı Hanbeli'nin de Tirmizi'nin de Hakim'in de bu noktada rivayet ettiği ama Buhari'nin bu hadis-i şerifi rivayet edip kendince kendi ölçülerinde baz almadığı ama sahih olmadığına dair de bir ölçü koymadığı bir hadis-i şerif var, uzun bir hadis-i şerif.
+- Suyuti, Kütüb-i Sitte'de ebdaldan bahseden bir başka hadis mevcut değildir der.
+- Hadis-i şerif vardır.
+- Bu hadis-i şerifte mesela bununla alakalı bu Mehdi ile alakalıdır bu mesele, Mehdi'nin zuhuruyla alakalıdır.
+- Hadis-i şerif çok uzun, almak istemiyorum asıl konumuz o değil ama çok kısa bir şekilde Mehdi meselesine de girmemiz lazım, bunun için bu uzun bir mesele.
+- Sonra başka hadis-i şeriflerde ebdalların işte 40 tane olduğu, bunların hepsinde birer peygamber gönüllü olduğu ve her birisinin karşılığında bu peygamber olduğu, Musa gönüllü olduğu, bir hadis-i şerifte İbrahim gönüllü olduğu, bir hadis-i şerifte 30 tanesinin İbrahim gönüllü olduğu, bir hadis-i şerifte 30 tanesinin Musa gönüllü olduğuna dair değişik bu noktada bir sürü rivayetler var.
+- İşte başka bir: Her nesilde ümmetimin 500 tane hayırlıları vardır, bunların içerisinden 40 tanesi ebdaldır, ondan sonra gibi değişik bir tane daha hadis-i şerif var.
+- Bu hadis-i şerifleri de böyle aldım.
+- Her ne kadar Arabi bunu gavs olarak isim olarak bunu alsa da hadis-i şeriflerin hiçbirisinde gavs kelimesi yoktur.
+- Hadis-i şeriflerde ebdallık vardır, velilik vardır, Allah'a yakınlık, dostluk vardır, gavs kelimesi yoktur.
+- Hazreti Resulullah sallallahu aleyhi ve sellem Hazretleri vefat edince Hazreti Ebubekir Efendimiz zamanın kutbu makamına oturdu.
+- Bunlara da inanmayan kimse bu noktada hadisle sabit olduğu için ben hadis-i şerifleri bu noktada sahih haber olarak alırım, buna da inanmamayı ben kendimce... [Dinleyici] Peki...
+- Şöyle katılanlardan değilim: Kim Allah yolunda mücahede ederse ayet-i kerime açık, Allah ona yollarını açar.
+- Cenab-ı Hak dedi ki: Ben seni buluşturacağım onunla.
+- Bu ayet miydi hadis miydi hocam ben o kısmı...
+- Ayet.
+- Hadis. [Dinleyici] Tamam.
+- Hem ayet var hem hadis var. [Dinleyici] Tamam.
+- Kibir normalde Üzerinde zerrece kibir bulunan asla cennetime giremez hadis-i kudsi. [Dinleyici] Yani şirk olduğunu bilmiyorum ben bilmiyordum.
+- Allahu Teala kulunu sevdiğinde Cebrail Aleyhisselam'a nida eder hadis-i kudsisinde Allah'ın kulunu sevmesinin farklılığı mı vardır?
