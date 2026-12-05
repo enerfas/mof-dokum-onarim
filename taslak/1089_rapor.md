@@ -1,0 +1,14 @@
+# 1089. bölüm taslak raporu
+
+- Başlık önerisi: **Horasanî Töreni, Ritüellerin Geçmişi ve Dergâhın Geleceği**
+- Mevcut yazı(lar): [26524]
+- Bölüm/paragraf/kelime: 13 / 13 / 686
+- Sadakat (taslak kelimelerinin dökümde aynen bulunma oranı): **%97.38**
+- «…» (belirsiz): 0
+- Çıkarılan açılış: []
+- Çıkarılan kapanış: ['Üç ihlas bir Fatiha-i Şerife.', 'Amin.', "Ya Rabbi hasıl olan sevabı Peygamber Efendimiz Sallallahu Aleyhi ve Sellem hazretlerinin ruhlarına ve bütün geçmiş peygamber efendilerimizin ruhlarına, Cihari Yari Güzin efendilerimiz Ebubekir Sıddık, Ömerül Faruk, Osman-ı Zinnureyn, Ali-yel Murteza Radıyallahu Anh hazretlerinin ruhlarına, Aşere-i Mübeşşere'nin, Evlad-ı Resulullah, Zevce-i Resulullah, İmam-ı Hasan, İmam-ı Hüseyin, 72 şühedanın, Şehid-i Kerbela'nın, bütün şühedanın, tüm ashab-ı Resulullah hazretlerinin ruhlarına, İmamımız İmam-ı Azam Ebu Hanife, İmam-ı Şafi, İmam-ı Maliki, İmam-ı Hanbeli ve bütün mezhep imamlarımızın ruhlarına ayrı ayrı hediye eyledik.", 'Vasıl ve hissedar eyle ya Rabbi.', 'Amin.', 'Haberdar eyle ya Rabbi.', 'Amin.', 'Feyzlerini, himmetlerini, şefaatlerini, dualarını üzerimizden eksik eyleme ya Rabbi. [Dinleyiciler] Âmin.', 'Üç ihlas bir Fatiha-i Şerife.', 'Amin.', 'Ya Rabbi hasıl olan sevabı pirimiz Seyyid Abdülkadir Geylani, Seyyid Ahmed er-Rifa-i, Seyyid Ahmed el-Bedevi, Seyyid İbrahim Desuki, Şeyh Ebul Hasan eş-Şazeli, Şah-ı Nakşibendi Muhammed Bahaeddin, Şah-ı Mevlana Celaleddin-i Rumi, Şah-ı Hacı Bektaş-ı Veli, Şah-ı Hacı Bayram-ı Veli, Mehmet Muhittin Üftade Veli, Veysel Karani, …', 'Arabi, Niyazi Mısri ve bütün pir ve piran efendilerimizin ruhlarına da ayrı ayrı hediye eyledik.', 'Vasıl ve hissedar eyle ya Rabbi. [Dinleyiciler] Âmin.', 'Haberdar eyle ya Rabbi.', '… himmetlerini, şefaatlerini, dualarını üzerimizden eksik eyleme ya Rabbi. [Dinleyiciler] Âmin.', 'Üç ihlas bir Fatiha-i Şerife.', 'Amin.', 'Ya Rabbi hasıl olan sevabı geçmiş üstatlarımızdan …', 'Sıddık-ı Çorum-i, Hacı Alaeddin Efendi, …', "Çorumlu Mustafa Anaç Efendi, Nevşehirli Hacı Abdullah Gürbüz Efendi'nin, Kaccuni dergahının, Kabbaşi dergahının ve bütün geçmiş mürşid-i kamillerin, velilerin, evliyaların, dervişlerin, müminlerin ruhlarına ya Rabbi bilhassa üstadımız Bayındırlı Hacı Mustafa Özbağ Beyefendi hazretlerinin ruhaniyetlerine, ced ve dedelerinin ruhaniyetlerine, yaşayan bütün mürşid-i kamillerin, velilerin, evliyaların, derviş kardeşlerimizin ümmet-i Muhammed'in ruhaniyetlerine, turuk-u aliyyeden akraba-i taallukatlarımızdan geçenlerin ruhlarına hediye eyledik.", 'Vasıl ve hissedar eyle ya Rabbi. [Dinleyiciler] Âmin.', 'Haberdar eyle ya Rabbi.', '… himmetlerini, şefaatlerini, dualarını üzerimizden eksik eyleme ya Rabbi.', 'Amin.', 'Destur.']
+- Özette metinde geçmeyen özel ad: ['Ardından', 'Konuşmada']
+
+## Âyet/hadîs adayı cümleler (Diyanet doğrulaması bekliyor)
+
+- Nerede bir Müslümana haksızlık yapılıyorsa, adaletsizlik yapılıyorsa Cenab-ı Hak hepsinde burunlarını sürttürsün.
